@@ -31,10 +31,19 @@ jobs:
           trap 'kill "$SERVER_PID" || true' EXIT
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           AC_URL=http://127.0.0.1:8765/ AC_SCREENSHOTS="$RUNNER_TEMP/ankercontour-screenshots" node browser-smoke.mjs
+          AC_URL=http://127.0.0.1:8765/ AC_DOCUMENTS="$RUNNER_TEMP/ankercontour-documents" node export-documents.mjs
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ankercontour-browser-screenshots
           path: ${{ runner.temp }}/ankercontour-screenshots
+          if-no-files-found: ignore
+
+      - name: Save technical document exports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ankercontour-technical-documents
+          path: ${{ runner.temp }}/ankercontour-documents
           if-no-files-found: ignore
