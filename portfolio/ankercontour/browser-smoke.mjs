@@ -2,7 +2,7 @@
 // npm install playwright; npx playwright install chromium; node browser-smoke.mjs
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,readFile} from 'node:fs/promises';
 const url=process.env.AC_URL||'https://shabash1744444.github.io/Emul/portfolio/ankercontour/';
 const output=process.env.AC_SCREENSHOTS||'ac-screenshots';
 await mkdir(output,{recursive:true});
@@ -66,6 +66,19 @@ for(const viewport of [{width:1440,height:960},{width:390,height:844},{width:320
  await go('engineer');await click('#engineerReset');await page.locator('#engBase').selectOption('Пустотелый кирпич');check(await visible('#engBaseAlert')&&await page.locator('#engOpenCalc').isDisabled()&&await page.locator('#engAttachCalc').isDisabled(),'unsupported base routes to consultation');
  check(!(await page.locator('#engExport').isDisabled()),'unsupported base can still request advice');
  await go('calc-case-rebar');await page.waitForFunction(()=>location.hash==='#calc');await click('#calcToEngineer');check(await visible('#productDialog'),'conflicting draft protected');await click('#engReplaceDraft');await page.waitForFunction(()=>location.hash==='#engineer');check(await page.locator('#engBase').inputValue()==='Бетон'&&(await text('#engCalcSlot')).includes('10 туб.'),'explicit replacement from calculator');
+ await go('docs');await page.locator('#docSearch').fill('DEMO QC');check(await page.locator('#documents [data-pack-check="DEMO-QC"]').count()===1,'document selection survives search render');
+ await page.locator('#documents [data-pack-check="DEMO-QC"]').check();check(await text('#docPackCount')==='1','select a document');
+ await page.locator('#docSearch').fill('DEMO TP A');await page.locator('#documents [data-pack-check="DEMO-TP-A"]').check();check(await text('#docPackCount')==='2','selection survives filter');
+ await click('#openDocPack');check((await text('#docPackModalStatus')).includes('2'),'bundle contains selected docs');
+ const packDownload=page.waitForEvent('download');await click('#docPackDownload');let bundle=await packDownload;let html=await readFile(await bundle.path(),'utf8');check(bundle.suggestedFilename().endsWith('.html')&&html.includes('pack-DEMO-QC')&&html.includes('pack-DEMO-TP-A')&&!html.includes('pack-DEMO-TP-R')&&html.includes('Не содержит действующих сертификатов'),'offline bundle exact selected docs');
+ check(!/<script\b/i.test(html)&&html.includes('@media print'),'offline standalone print file');await shot('document-pack');
+ await click('[data-pack-remove="DEMO-QC"]');check(await text('#docPackCount')==='1','remove from bundle');await click('#closeDialog');
+ await page.reload();await page.locator('#docPackCount').waitFor();check(await text('#docPackCount')==='1','bundle selection persisted');
+ await click('[data-doc-pack-preset="purchase"]');check(await text('#docPackCount')==='6'&&!(await text('#docPackModalList')).includes('DEMO-QC'),'purchase preset excludes batch passport');
+ await click('#docPackClear');check(await page.locator('#docPackDownload').isDisabled(),'empty bundle cannot export');await click('#closeDialog');
+ await go('DEMO-QC');await click('[data-pack-toggle="DEMO-QC"]');check((await text('[data-pack-toggle="DEMO-QC"]')).includes('В комплекте'),'document page selection');
+ await go('product-AC-EP-0585');await click('[data-pack-product="500"]');check((await text('#docPackModalList')).includes('DEMO-TP-R'),'product-specific bundle');await click('#docPackClear');await click('#closeDialog');
+ await go('docs');await fit('document library with selection');await shot('document-library');
  check(errors.length===0,'no uncaught JavaScript errors: '+errors.join('; '));await context.close();
 }
 console.log('TOTAL PASS',passed);
