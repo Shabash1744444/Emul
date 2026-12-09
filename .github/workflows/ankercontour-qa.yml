@@ -1,0 +1,38 @@
+name: AnkerContour browser QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'portfolio/ankercontour/**'
+      - '.github/workflows/ankercontour-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test dependencies
+        working-directory: portfolio/ankercontour
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Browser regression tests
+        working-directory: portfolio/ankercontour
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/ankercontour-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          AC_URL=http://127.0.0.1:8765/ AC_SCREENSHOTS="$RUNNER_TEMP/ankercontour-screenshots" node browser-smoke.mjs
+      - name: Save browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ankercontour-browser-screenshots
+          path: ${{ runner.temp }}/ankercontour-screenshots
+          if-no-files-found: ignore
