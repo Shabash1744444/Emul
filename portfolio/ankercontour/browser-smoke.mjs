@@ -21,6 +21,7 @@ for(const viewport of [{width:1440,height:960},{width:390,height:844},{width:320
  const fit=async(name)=>check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' no horizontal overflow');
  const shot=async(name)=>page.screenshot({path:output+'/'+viewport.width+'-'+name+'.png',fullPage:true});
  await go();await page.locator('#products .product-card').first().waitFor();
+ await page.waitForFunction(()=>[...document.querySelectorAll('#products img.packshot-image')].length===3&&[...document.querySelectorAll('#products img.packshot-image')].every(i=>i.complete&&i.naturalWidth>0));check(true,'all three packshots decoded');
  check(await page.locator('#products .product-card').count()===3,'catalog initialized');await fit('home');await shot('home');
  await page.locator('#productSearch').fill('AC EP 0585');check(await page.locator('#products .product-card').count()===1,'normalized article search');
  await click('#resetCatalog');await click('[data-filter="ice"]');check(await page.locator('#products .product-card').count()===2,'cold filter');
@@ -33,15 +34,16 @@ for(const viewport of [{width:1440,height:960},{width:390,height:844},{width:320
  await click('[data-cart-remove="brush24"]');check(!(await text('#quoteList')).includes('AC-CL-24'),'remove');await click('#undoCart');check((await text('#quoteList')).includes('AC-CL-24'),'undo');
  await click('#openCheckout');await page.locator('#checkoutCompany').fill('ООО Тест');await click('#checkoutForm button[type=submit]');check(await visible('#checkoutResult'),'local checkout');
  const request=page.waitForEvent('download');await click('#downloadRequest');check((await request).suggestedFilename().endsWith('.txt'),'request download');await fit('cart');await shot('cart');
- await go('calc');await click('#reset');check(await text('#packs')==='12','reference standard');await click('[data-calc-mode="optimal"]');check(await text('#packs')==='10','reference optimal');
+ await go('calc');await click('#reset');check(await text('#packs')==='12','reference standard');
+ await go();await click('#welcomeGuide');await click('[data-guide="rebar"]');await click('[data-guide-calc="rebar"]');await page.waitForFunction(()=>location.hash==='#calc'&&document.getElementById('type').value==='rebar');check(await page.locator('#product').inputValue()==='500','guide transfers rebar and correct product');await click('#reset');await click('[data-calc-mode="optimal"]');check(await text('#packs')==='10','reference optimal');
  await page.locator('#depth').fill('333');await page.locator('#diam').selectOption('20');check(await page.locator('#depth').inputValue()==='333','depth retained');
- await page.locator('#type').selectOption('rebar');await page.locator('#product').selectOption('100');check(await page.locator('#addCalcQuote').isDisabled(),'incompatible rebar blocked');
+ await page.locator('#type').selectOption('rebar');await page.locator('#product').selectOption('100');check(await page.locator('#addCalcQuote').isDisabled(),'incompatible rebar blocked');check(!(await visible('#results'))&&!(await visible('#calcCompare')),'incompatible price and comparison hidden');check(await page.locator('#saveCalc').isDisabled()&&await page.locator('#copyCalc').isDisabled()&&await page.locator('#saveCalcPreset').isDisabled(),'incompatible exports blocked');check(await page.evaluate(()=>specification())==='','incompatible export content absent');
  await click('#calcUseRebar');check(!(await page.locator('#addCalcQuote').isDisabled()),'compatible replacement');
  await click('#saveCalcPreset');check(await visible('#calcHistoryList'),'saved calculation');await fit('calculator');await shot('calculator');
  await go('product-AC-EP-0585');check(await visible('#productPage'),'product route');await click('[data-zoom-product="500"]');check(await visible('#productDialog'),'gallery zoom');await click('#closeDialog');await fit('product');await shot('product');
  await go('DEMO-QC');check((await text('#documentPageBody')).includes('Вместе с отгрузочными документами'),'quality policy');await fit('document');await shot('document');
  await go('docs');await page.locator('#docSearch').fill('DEMO QC');check(await page.locator('#documents .library-row').count()===1,'document search');
- await go('review');check(await visible('#supportFAQ'),'customer support');await go('case');check(await visible('#tests'),'portfolio QA');
+ await go('review');check(await visible('#supportFAQ'),'customer support');await go('case');check(await visible('#tests'),'portfolio QA');check((await text('#caseDemoBody')).includes('10 туб.'),'case example and calculated result');await click('[data-case-demo="quality"]');check((await text('#caseDemoBody')).includes('с отгрузкой'),'quality example');await click('[data-case-demo="brick"]');check((await text('#caseDemoBody')).includes('Не предложен состав'),'unsupported material example');check((await text('#progress')).includes('Ваши отметки на этом устройстве'),'local QA labels');await fit('case');await shot('case');
  check(errors.length===0,'no uncaught JavaScript errors: '+errors.join('; '));await context.close();
 }
 console.log('TOTAL PASS',passed);
