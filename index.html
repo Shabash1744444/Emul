@@ -512,6 +512,8 @@ input, textarea, select {
     transition: opacity 0.3s ease, transform 0.3s ease;
 }
 #screen-edit-panel.show, #pad-edit-panel.show { opacity: 1; transform: translateX(0); }
+/* Keep the existing control sizes; scroll the panel instead of compressing its rows. */
+#pad-edit-panel > *, #pad-general-settings > * { flex-shrink: 0; }
 
 
 /* Ручка для перетаскивания окна */
@@ -5868,6 +5870,9 @@ function deselectAllGamesForDelete() {
     function makePanelDraggable(panelId) {
         const panel = document.getElementById(panelId); if (!panel) return;
         const handle = panel.querySelector('.drag-handle'); if (!handle) return;
+        // These panels are initialized from more than one DOMContentLoaded handler.
+        if (handle.dataset.dragBound === '1') return;
+        handle.dataset.dragBound = '1';
         let isDragging = false; let startX, startY, currentX = 0, currentY = 0;
         
         let baseTransformX = panelId === 'virtualKeyboard' ? '-50%' : '0px';
@@ -5906,6 +5911,44 @@ function deselectAllGamesForDelete() {
         
         const stopDrag = () => { if (isDragging) { isDragging = false; panel.dataset.x = currentX; panel.dataset.y = currentY; panel.style.transition = ''; } };
         document.addEventListener('touchend', stopDrag); document.addEventListener('touchcancel', stopDrag);
+
+        // Add desktop dragging to the settings panels without changing touch handling.
+        if (panelId === 'pad-edit-panel' || panelId === 'screen-edit-panel' || panelId === 'p2p-edit-panel') {
+            let mouseDrag = false, offsetX = 0, offsetY = 0;
+            handle.addEventListener('mousedown', e => {
+                if (e.button !== 0 || isDragging) return;
+                e.preventDefault();
+                mouseDrag = true;
+                panel.style.transition = 'none';
+                currentX = Number(panel.dataset.x) || 0;
+                currentY = Number(panel.dataset.y) || 0;
+                offsetX = e.clientX - currentX;
+                offsetY = e.clientY - currentY;
+            });
+            document.addEventListener('mousemove', e => {
+                if (!mouseDrag) return;
+                if (!(e.buttons & 1)) { stopMouseDrag(); return; }
+                const rect = panel.getBoundingClientRect();
+                const baseLeft = rect.left - currentX;
+                const baseTop = rect.top - currentY;
+                const minX = -baseLeft;
+                const maxX = Math.max(minX, window.innerWidth - rect.width - baseLeft);
+                const minY = -baseTop;
+                const maxY = Math.max(minY, window.innerHeight - Math.min(rect.height, window.innerHeight) - baseTop);
+                currentX = Math.max(minX, Math.min(maxX, e.clientX - offsetX));
+                currentY = Math.max(minY, Math.min(maxY, e.clientY - offsetY));
+                panel.style.transform = `translate(${currentX}px, ${currentY}px)`;
+            });
+            function stopMouseDrag() {
+                if (!mouseDrag) return;
+                mouseDrag = false;
+                panel.dataset.x = currentX;
+                panel.dataset.y = currentY;
+                panel.style.transition = '';
+            }
+            document.addEventListener('mouseup', stopMouseDrag);
+            window.addEventListener('blur', stopMouseDrag);
+        }
     }
     
     document.addEventListener('DOMContentLoaded', () => { 
