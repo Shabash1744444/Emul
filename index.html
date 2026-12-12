@@ -568,6 +568,7 @@ input, textarea, select {
 #gamepad { position: fixed; inset: 0; z-index: 150; display: none; pointer-events: none; }
 .draggable-btn { position: absolute; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; z-index: 20; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; will-change: transform; transform: translateZ(0); }
 .editing-active { outline: 3px dashed #fbbf24; z-index: 200 !important; }
+#gamepad .pad-opacity-zero { opacity: 0 !important; }
 
 #joystick-dpad { bottom: 95px; left: 20px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,0.03) !important; border: 2px solid rgba(255,255,255,0.1) !important; backdrop-filter: none !important; }
 .d-cross { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70%; height: 70%; pointer-events: none; }
@@ -1309,6 +1310,7 @@ input, textarea, select {
 
 <div id="pad-edit-panel">
     <div class="drag-handle"></div>
+    <button class="edit-btn action-btn" id="togglePadVisibilityBtn" onclick="toggleGamepad()" type="button" aria-pressed="false" style="margin-bottom: 5px; width: 100%;">Скрыть геймпад</button>
     <div id="pad-general-settings" class="smart-collapse">
         <button class="edit-btn action-btn" id="toggleAutoStopBtn" onclick="toggleAutoStop()" style="margin-bottom: 5px; width: 100%;">Авто-Тормоз (Гонки/Грузчик): ВЫКЛ</button>
         <button class="edit-btn action-btn" id="toggleFloatBtn" onclick="toggleFloatingDpad()" style="margin-bottom: 5px; width: 100%;">D-Pad: ФИКСИРОВАННЫЙ</button>
@@ -1321,7 +1323,7 @@ input, textarea, select {
     </div>
     <div class="slider-row">
       <label><span id="lbl_pad_opacity">Прозрачность:</span> <span id="opacityVal" style="color:var(--neon-purple); font-weight:bold;">30%</span></label>
-      <input type="range" min="10" max="100" value="30" id="opacitySlider" oninput="updateOpacity(this.value)">
+      <input type="range" min="0" max="100" value="30" id="opacitySlider" oninput="updateOpacity(this.value)">
     </div>
     <div class="slider-row">
       <label><span id="lbl_pad_bright">Яркость:</span> <span id="brightnessVal" style="color:var(--neon-purple); font-weight:bold;">100%</span></label>
@@ -2146,10 +2148,11 @@ input, textarea, select {
     frameDiv.addEventListener('touchmove', (e) => { if(!isEditMode || !isDragging) return; e.preventDefault(); screenX = e.touches[0].clientX - startDragX; screenY = e.touches[0].clientY - startDragY; updateScreenTransform(); }, {passive: false});
     frameDiv.addEventListener('touchend', () => { isDragging = false; if (isEditMode) { screenPanel.style.opacity = ''; screenPanel.style.pointerEvents = ''; } });
 
-    function updateOpacity(val) { const opacity = val / 100; document.getElementById('opacityVal').textContent = val + '%'; if (selectedPadEl) { padConfig[selectedPadEl].o = opacity; applyVisuals(selectedPadEl); } }
-    function updateBrightness(val) { const brightness = val / 100; document.getElementById('brightnessVal').textContent = val + '%'; if (selectedPadEl) { padConfig[selectedPadEl].b = brightness; applyVisuals(selectedPadEl); } }
+    function updateOpacity(val) { const opacity = val / 100; document.getElementById('opacityVal').textContent = val + '%'; if (selectedPadEl && padConfig[selectedPadEl]) { padConfig[selectedPadEl].o = opacity; applyVisuals(selectedPadEl); } }
+    function updateBrightness(val) { const brightness = val / 100; document.getElementById('brightnessVal').textContent = val + '%'; if (selectedPadEl && padConfig[selectedPadEl]) { padConfig[selectedPadEl].b = brightness; applyVisuals(selectedPadEl); } }
     function applyVisuals(id) {
         const el = document.getElementById(id === 'dpad' ? 'joystick-dpad' : 'btn-' + id); if (!el) return; const cfg = padConfig[id];
+        el.classList.toggle('pad-opacity-zero', Number(cfg.o) === 0);
         if (id === 'dpad') { el.style.backgroundColor = `rgba(255,255,255,${cfg.o * 0.1})`; el.style.borderColor = `rgba(255,255,255,${cfg.o})`; const cross = el.querySelector('.d-cross'); if (cross) { cross.style.opacity = cfg.o; cross.style.filter = `brightness(${cfg.b})`; } } 
         else {
             let baseColor, borderColor;
@@ -2410,6 +2413,8 @@ input, textarea, select {
         btnPadEdit.classList.toggle('active-tool', isPadEditMode); 
         
         if (isPadEditMode) {
+            updatePadVisibilityBtn();
+            syncSelectedPadSliders();
             padPanel.style.display = 'flex';
             setTimeout(() => padPanel.classList.add('show'), 10);
             const genSet = document.getElementById('pad-general-settings');
@@ -2444,24 +2449,44 @@ input, textarea, select {
 
 
 
+    function syncSelectedPadSliders() {
+        const cfg = padConfig[selectedPadEl];
+        if (!cfg) return;
+        const opacity = Math.round((cfg.o ?? 0.3) * 100);
+        const brightness = Math.round((cfg.b ?? 1) * 100);
+        const opacitySlider = document.getElementById('opacitySlider');
+        const brightnessSlider = document.getElementById('brightnessSlider');
+        opacitySlider.value = opacity;
+        brightnessSlider.value = brightness;
+        document.getElementById('opacityVal').textContent = opacity + '%';
+        document.getElementById('brightnessVal').textContent = brightness + '%';
+        [opacitySlider, brightnessSlider].forEach(slider => {
+            const percent = (Number(slider.value) - Number(slider.min)) / (Number(slider.max) - Number(slider.min)) * 100;
+            slider.style.setProperty('--val', percent + '%');
+            slider.style.setProperty('--val-num', percent);
+        });
+    }
+
+    function selectPadForEdit(el) {
+        if (!padConfig[el.dataset.id]) return false;
+        document.querySelectorAll('.draggable-btn').forEach(b => b.classList.remove('editing-active'));
+        selectedPadEl = el.dataset.id;
+        el.classList.add('editing-active');
+        syncSelectedPadSliders();
+        const genSet = document.getElementById('pad-general-settings');
+        if (genSet) genSet.classList.add('hidden');
+        return true;
+    }
+
     document.querySelectorAll('.draggable-btn').forEach(el => {
+        el.addEventListener('mousedown', e => {
+            if (!isPadEditMode || e.button !== 0 || !selectPadForEdit(el)) return;
+            e.preventDefault();
+        });
         el.addEventListener('touchstart', e => {
             if (!isPadEditMode) return; e.preventDefault(); 
-            document.querySelectorAll('.draggable-btn').forEach(b => b.classList.remove('editing-active'));
-            selectedPadEl = el.dataset.id; el.classList.add('editing-active'); const cfg = padConfig[selectedPadEl];
-            document.getElementById('opacitySlider').value = (cfg.o || 0.3) * 100; document.getElementById('opacityVal').textContent = Math.round((cfg.o || 0.3) * 100) + '%';
-            document.getElementById('brightnessSlider').value = (cfg.b || 1) * 100; document.getElementById('brightnessVal').textContent = Math.round((cfg.b || 1) * 100) + '%';
-            
-            const eventObj = new Event('input');
-            document.getElementById('opacitySlider').dispatchEvent(eventObj);
-            document.getElementById('brightnessSlider').dispatchEvent(eventObj);
-            
+            if (!selectPadForEdit(el)) return;
             padDragTarget = selectedPadEl; padDragStartX = e.touches[0].clientX - padConfig[padDragTarget].x; padDragStartY = e.touches[0].clientY - padConfig[padDragTarget].y;
-            
-            // --- УМНОЕ МЕНЮ: Прячем общие настройки при выделении кнопки ---
-            const genSet = document.getElementById('pad-general-settings');
-            if (genSet) genSet.classList.add('hidden');
-            
         }, {passive: false});
 
         document.addEventListener('touchmove', e => { 
@@ -2473,6 +2498,15 @@ input, textarea, select {
         document.addEventListener('touchend', () => padDragTarget = null);
     });
 
+
+    document.addEventListener('mousedown', e => {
+        if (!isPadEditMode || e.button !== 0) return;
+        if (!e.target.closest('.draggable-btn, #pad-edit-panel, #toolbar')) {
+            document.querySelectorAll('.draggable-btn').forEach(b => b.classList.remove('editing-active'));
+            const genSet = document.getElementById('pad-general-settings');
+            if (genSet) genSet.classList.remove('hidden');
+        }
+    });
 
     // --- УМНОЕ МЕНЮ: Возвращаем меню при тапе в пустоту экрана ---
     document.addEventListener('touchstart', (e) => {
@@ -2491,7 +2525,8 @@ input, textarea, select {
     function updatePadTransforms() {
         ['dpad', 'select', 'start', 'b', 'a', 'x', 'y', 'l', 'r'].forEach(id => {
             const el = document.getElementById(id === 'dpad' ? 'joystick-dpad' : 'btn-' + id); if(!el) return; const c = padConfig[id];
-            if (id === 'dpad' && isFloatingDpad && !isPadEditMode) { 
+            if (id === 'dpad' && isFloatingDpad && !isPadEditMode) {
+                applyVisuals(id); 
                 el.style.opacity = '0'; el.style.pointerEvents = 'none'; document.getElementById('dpad-catch-zone').style.display = 'block'; 
             } else {
                 const baseTransform = (id === 'start' || id === 'select') ? 'translateX(-50%)' : '';
@@ -2505,6 +2540,7 @@ input, textarea, select {
                 else if (id === 'select') { el.style.bottom = '57px'; el.style.left = 'calc(50% - 40px)'; el.style.top = 'auto'; } 
                 else if (id === 'start') { el.style.bottom = '57px'; el.style.left = 'calc(50% + 40px)'; el.style.top = 'auto'; } 
                 el.style.transform = baseTransform + ` translate(${c.x}px, ${c.y}px) scale(${c.s})`; el.style.pointerEvents = 'auto'; 
+                if (id === 'dpad' && !isPadEditMode) el.style.opacity = '';
                 applyVisuals(id); if (id === 'dpad') document.getElementById('dpad-catch-zone').style.display = 'none';
             }
         });
@@ -2512,7 +2548,7 @@ input, textarea, select {
     }
 
     function scaleSelectedPad(d) { padConfig[selectedPadEl].s = Math.max(0.3, Math.min(3, padConfig[selectedPadEl].s + d)); updatePadTransforms(); }
-    function resetPad() { padConfig = {}; sanitizePadConfig(); updateFloatingBtnUI(); updateModeBtnUI(); updatePadTransforms(); }
+    function resetPad() { padConfig = {}; sanitizePadConfig(); updateFloatingBtnUI(); updateModeBtnUI(); updatePadTransforms(); syncSelectedPadSliders(); }
 
     const dpadZone = document.getElementById('joystick-dpad'); const catchZone = document.getElementById('dpad-catch-zone'); 
     let activeDpadKeys = new Set(); let dpadTouchId = null; let dpadCenter = {x:0, y:0}; let dpadRadius = 75;
@@ -2750,10 +2786,28 @@ input, textarea, select {
         }, {passive: false});
     });
 
-    function toggleGamepad(force = null) { 
-        isGamepadVisible = force !== null ? force : !isGamepadVisible; 
-        gamepad.style.display = isGamepadVisible ? 'block' : 'none'; 
-        updateModeBtnUI(); 
+    function updatePadVisibilityBtn() {
+        const btn = document.getElementById('togglePadVisibilityBtn');
+        if (!btn) return;
+        const visible = gamepad.style.display === 'block';
+        const ru = localStorage.getItem('app_lang') === 'RU';
+        btn.textContent = visible ? (ru ? 'Скрыть геймпад' : 'Hide gamepad') : (ru ? 'Показать геймпад' : 'Show gamepad');
+        btn.setAttribute('aria-pressed', String(!visible));
+        btn.classList.toggle('neon-on-purple', !visible);
+    }
+
+    function restoreGamepadVisibility() {
+        toggleGamepad(localStorage.getItem('arcade_virtual_pad_hidden') !== '1');
+    }
+
+    function toggleGamepad(force = null) {
+        isGamepadVisible = force !== null ? force : gamepad.style.display !== 'block';
+        gamepad.style.display = isGamepadVisible ? 'block' : 'none';
+        if (force === null && !window.isP2PGuestCapturing) {
+            localStorage.setItem('arcade_virtual_pad_hidden', isGamepadVisible ? '0' : '1');
+        }
+        updateModeBtnUI();
+        updatePadVisibilityBtn();
     }
     
     function toggleKeysPanel() { 
@@ -3228,7 +3282,7 @@ input, textarea, select {
         btnGamepad.style.display = 'flex'; 
         btnPadEdit.style.display = 'flex'; 
         btnScreen.style.display = 'flex'; 
-        toggleGamepad(true);
+        restoreGamepadVisibility();
         
         const sp = localStorage.getItem('padV4_' + game.n); 
         if(sp) { try { padConfig = JSON.parse(sp); } catch(e) { padConfig = {}; } } else { padConfig = {}; }
@@ -3335,7 +3389,7 @@ input, textarea, select {
         btnGamepad.style.display = 'flex'; 
         btnPadEdit.style.display = 'flex'; 
         btnScreen.style.display = 'flex'; 
-        toggleGamepad(true);
+        restoreGamepadVisibility();
         
         const sp = localStorage.getItem('padV4_' + game.n); 
         if(sp) { 
@@ -3442,7 +3496,7 @@ input, textarea, select {
         if(game.m === 'pad' || game.m === 'touch_hover') { 
             btnGamepad.style.display = 'flex'; 
             btnPadEdit.style.display = 'flex'; 
-            toggleGamepad(true); 
+            restoreGamepadVisibility(); 
             const sp = localStorage.getItem('padV4_' + game.n);
             if(sp) { 
                 try { padConfig = JSON.parse(sp); } catch(e) { padConfig = {}; } 
@@ -3522,7 +3576,7 @@ input, textarea, select {
         btnGamepad.style.display = 'flex'; 
         btnPadEdit.style.display = 'flex'; 
         btnScreen.style.display = 'flex'; 
-        toggleGamepad(true);
+        restoreGamepadVisibility();
         
         const sp = localStorage.getItem('padV4_' + game.n); 
         if(sp) { 
@@ -8272,6 +8326,7 @@ function deselectAllGamesForDelete() {
         
         trySet('lbl_pad_size', d.pad_size); trySet('lbl_pad_opacity', d.pad_opac); trySet('lbl_pad_bright', d.pad_bright); trySet('lbl_pad_vibe', d.pad_vibe);
         trySet('btn_reset_pad', d.btn_reset_pad);
+        updatePadVisibilityBtn();
         
         trySet('opt_sort_newest', d.newest); trySet('opt_sort_sys', d.sys); trySet('opt_sort_random', d.random);
         
@@ -9910,7 +9965,8 @@ function deselectAllGamesForDelete() {
 
             
 
-            if (id === 'dpad' && isFloatingDpad && !isPadEditMode) { 
+            if (id === 'dpad' && isFloatingDpad && !isPadEditMode) {
+                applyVisuals(id); 
 
                 el.style.opacity = '0'; 
 
@@ -9974,6 +10030,7 @@ function deselectAllGamesForDelete() {
 
                 
 
+                if (id === 'dpad' && !isPadEditMode) el.style.opacity = '';
                 if (typeof applyVisuals === 'function') applyVisuals(id); 
 
                 
