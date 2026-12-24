@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arcade-hub-v6';
+const CACHE_NAME = 'arcade-hub-v7-filter-fix';
 
 // Список файлов, которые мы намертво прибиваем к памяти устройства
 const ASSETS_TO_CACHE = [

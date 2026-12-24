@@ -1061,8 +1061,9 @@ input, textarea, select {
                             p = p.filter(s => s !== sys); p.unshift(sys);
                             localStorage.setItem('sysPriority', JSON.stringify(p));
                         }
-                        document.querySelectorAll('.sys-filter-btn').forEach(b => b.classList.remove('active'));
+                        document.querySelectorAll('button[id^="btn_f_"]').forEach(b => b.classList.remove('active'));
                         if(el) el.classList.add('active');
+                        localStorage.setItem('librarySystemFilter', sys);
                         if(typeof renderAllGames === 'function') renderAllGames();
                     }
                 </script>
@@ -3144,8 +3145,10 @@ input, textarea, select {
         }, 400); 
     }
 
-        function renderAllGames() {
-        const activeBtn = document.querySelector('.sys-filter-btn.active');
+        let libraryRenderGeneration = 0;
+    function renderAllGames() {
+        const renderGeneration = ++libraryRenderGeneration;
+        const activeBtn = document.querySelector('button[id^="btn_f_"].active');
         let activeSys = null;
         if (activeBtn && activeBtn.id) {
             activeSys = activeBtn.id.replace('btn_f_', '');
@@ -3169,8 +3172,9 @@ input, textarea, select {
         const tx = db.transaction(["games"], "readonly"); 
         const store = tx.objectStore("games"); 
         const req = store.getAll();
-        req.onsuccess = () => { 
-            let customGames = req.result; 
+        req.onsuccess = () => {
+            if (renderGeneration !== libraryRenderGeneration) return;
+            let customGames = req.result.filter(g => !activeSys || g.sys === activeSys); 
             
             customGames.sort((a, b) => {
                 if (a.fav && !b.fav) return -1;
@@ -3205,7 +3209,8 @@ input, textarea, select {
             customGames = customGames.filter(g => !term || g.n.toLowerCase().includes(term));
             
             if (customGames.length === 0) { 
-                gameGrid.innerHTML = '<div id="empty-library-msg">Библиотека пуста. Жми огромную синюю кнопку и загружай игры!</div>'; 
+                gameGrid.innerHTML = '<div id="empty-library-msg"></div>';
+                document.getElementById('empty-library-msg').textContent = window.L?.empty || 'Библиотека пуста. Загружай игры!'; 
             } else { 
                 let currentSysGroup = null;
                 customGames.forEach(gameData => { 
@@ -4139,6 +4144,18 @@ input, textarea, select {
         const sortSelectEl = document.getElementById('sortSelect');
         if (savedSort && sortSelectEl) {
             sortSelectEl.value = savedSort;
+        }
+        // Restore the visible console filter together with its list mode.
+        let savedSystem = localStorage.getItem('librarySystemFilter');
+        if (!savedSystem && savedSort === 'random') savedSystem = 'random';
+        if (!savedSystem && savedSort === 'sys') {
+            try { savedSystem = JSON.parse(localStorage.getItem('sysPriority') || '[]')[0]; } catch(e) {}
+        }
+        const savedFilter = savedSystem && document.getElementById('btn_f_' + savedSystem);
+        if (savedFilter) {
+            document.querySelectorAll('button[id^="btn_f_"]').forEach(b => b.classList.remove('active'));
+            savedFilter.classList.add('active');
+            if (sortSelectEl) sortSelectEl.value = savedSystem === 'random' ? 'random' : 'sys';
         }
 
         renderAllGames(); 
