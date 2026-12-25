@@ -132,6 +132,81 @@ input[type="text"]{background:#212b36;border:1px solid #3c4b5a;border-radius:7px
  .slider-row{gap:6px}.slider-row input[type="number"]{width:56px;flex-basis:56px}
 }
 
+
+/* Compact document workspace. PDF rendering and export handlers remain unchanged. */
+:root{color-scheme:dark;--accent:#77b7e7;--green:#84cfad;--surface:#1b222b;--edge:#334250;--label:#dce7ef}
+body{padding:22px 18px 36px}
+.header{margin-bottom:20px;display:flex;align-items:end;justify-content:space-between;gap:12px}
+.header h1{font-size:clamp(23px,3vw,30px);letter-spacing:-.02em}
+.subtitle{margin-top:5px;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start;gap:18px}
+.panel,.preview-panel{width:100%;max-width:none;min-width:0;padding:16px;border-radius:12px}
+.preview-panel{display:flex;padding:16px}
+.form-group{background:#161d25;border-color:var(--edge);margin:0 0 12px}
+.form-group>label:first-child{font-size:13px;font-weight:650;margin-bottom:8px;color:var(--label)}
+.demo-section{background:#202d39;border-color:#435f76;padding:12px;margin:0 0 12px}
+.eyebrow{display:flex;justify-content:space-between;align-items:center;color:#bed3e4;font-size:11px;letter-spacing:.02em;margin-bottom:10px}
+.demo-tag{color:#eac48b;background:#463b28;border:1px solid #6a5330;border-radius:4px;padding:3px 6px;font-weight:650;font-size:10px}
+.demo-start{background:#45789f;min-height:42px}
+.demo-start:hover{background:#568fb7}
+.demo-info{line-height:1.45;margin:8px 0 0;color:#bdcbd6}
+.demo-batch-label{font-size:12px;text-transform:none}
+.upload-control{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;width:100%;background:#202b36;border:1px solid #475b6d;border-radius:8px;cursor:pointer;overflow:hidden;padding:7px;line-height:1.3}
+.upload-control:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.upload-control input[type=file]{position:absolute;inset:0;opacity:0;margin:0;padding:0;z-index:1;cursor:pointer;width:100%;height:100%}
+.upload-button{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #6889a2;border-radius:5px;background:#324e64;color:#f4f8fc;min-height:30px;padding:5px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.upload-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#c0cfdb}
+.upload-help{font-size:11px;margin:8px 0 0;color:#a8b8c5}
+.source-files{gap:9px}
+.source-file{flex:1 1 160px}
+.source-file .upload-control{flex-wrap:wrap;gap:5px;align-content:center}
+.source-file .upload-name{width:100%;padding:0 2px}
+#fioInput{margin-top:10px}
+.btn-generate{padding:13px;min-height:44px;background:#357a60}
+.status{min-height:28px;line-height:1.4;margin:8px 0 10px}
+.adjustment-title{display:block;color:#aabbca;margin:8px 0 10px;font-size:12px;font-weight:650}
+.preview-header{margin-bottom:12px}
+.preview-header h3{font-size:16px}
+#previewContainer[hidden],#previewPlaceholder[hidden],#previewHint[hidden]{display:none!important}
+.preview-placeholder{width:100%;min-height:410px;background:#111820;border:1px solid var(--edge);border-radius:8px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
+.paper-example{color:#26354b;background:#f8fafc;max-width:380px;width:100%;padding:28px;border:1px solid #b7c8da;box-shadow:0 8px 20px #0006;position:relative;overflow:hidden}
+.paper-example::before{content:"DEMO";position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-24deg);font-size:64px;letter-spacing:5px;font-weight:700;color:#dfe6ee70;pointer-events:none}
+.paper-example>*{position:relative}
+.paper-tag{display:inline-block;font-size:10px;font-weight:700;color:#a63243;border:1px solid #cf7f89;letter-spacing:.05em;padding:4px 6px;border-radius:4px;margin-bottom:18px}
+.paper-title{font-size:18px;font-weight:700;margin:0 0 10px;letter-spacing:-.015em}
+.paper-detail{font-size:12px;color:#506178;line-height:1.6;border-top:1px solid #c9d5e0;padding-top:12px;margin:0 0 35px}
+.paper-targets{display:grid;grid-template-columns:1fr .8fr;align-items:end;gap:12px;padding:14px 0;border-top:1px solid #c9d5e0}
+.paper-sign{font-size:11px;line-height:1.5;text-align:center;padding:11px 6px 6px;border-bottom:1px solid #8e9dae;color:#546176}
+.paper-stamp{width:82px;height:82px;border:2px dashed #ca7986;border-radius:50%;display:grid;place-content:center;justify-self:center;text-align:center;font-size:12px;font-weight:700;color:#a63243}
+.paper-caption{color:#a8b8c5;font-size:12px;text-align:center;line-height:1.5;margin:0}
+.paper-caption strong{color:#e8f0f8;font-weight:600}
+.preview-container{border-radius:6px;max-height:76vh}
+@media(min-width:781px){.preview-panel{position:sticky;top:14px}}
+@media(max-width:780px){
+ body{padding:14px 10px 24px}
+ .header{display:block;margin-bottom:14px}
+ .header .subtitle{margin-top:5px}
+ .layout{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+ .panel{display:contents}
+ .demo-section{order:0;margin:0}
+ .preview-panel{order:1;padding:12px}
+ .panel>.form-group{order:2;margin:0}
+ #btnGenerate{order:3;margin:0}
+ #workStatus{order:4;margin:0;min-height:18px}
+ #controlsBlock{order:5}
+ .preview-placeholder{min-height:auto;padding:12px;gap:8px}
+ .paper-example{max-width:285px;padding:18px}
+ .paper-title{font-size:16px}.paper-detail{font-size:11px;padding-top:8px;margin-bottom:13px}
+ .paper-tag{margin-bottom:10px}
+ .paper-targets{padding:8px 0 0}
+ .paper-stamp{height:56px;width:56px;font-size:10px}
+ .paper-sign{padding:7px 3px 3px;font-size:10px}
+ .paper-caption{font-size:11px}
+ .preview-container{max-height:58vh}
+ .source-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .source-file{width:auto}
+}
+@media(max-width:360px){.source-files{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -148,17 +223,17 @@ input[type="text"]{background:#212b36;border:1px solid #3c4b5a;border-radius:7px
         <div class="panel">
         <!-- Public portfolio demonstration: synthetic documents and visibly invalid marks only -->
         <section class="demo-section">
-            <div class="eyebrow">Демонстрация · вымышленные данные</div>
+            <div class="eyebrow">Демонстрация <span class="demo-tag">DEMO · пример</span></div>
             <button type="button" class="btn demo-start" id="btnDemo">Запустить демо</button>
             <label class="demo-batch-label">
-                <input type="checkbox" id="demoBatch"> Проверить пакетную обработку (3 PDF)
+                <input type="checkbox" id="demoBatch"> Пакетный режим (3 PDF)
             </label>
-            <p id="demoInfo" class="demo-info">Создаст вымышленный PDF, образец подписи и печать с маркировкой DEMO. Затем можно перемещать элементы в предпросмотре и нажать «ПОДПИСАТЬ И СКАЧАТЬ». Собственные PDF по-прежнему можно загружать ниже.</p>
+            <p id="demoInfo" class="demo-info">Вымышленные документы и отметки. Нажмите, чтобы открыть пример.</p>
         </section>
             
-            <div class="form-group" style="border-color: #10b981; background: rgba(16, 185, 129, 0.05);">
-                <label style="color: #10b981;">1. Загрузить PDF (можно несколько)</label>
-                <input type="file" id="pdfInput" accept=".pdf" multiple>
+            <div class="form-group">
+                <label for="pdfInput">1. Документы для обработки</label>
+                <div class="upload-control"><input type="file" id="pdfInput" accept=".pdf" multiple aria-describedby="pdfFileName"><span class="upload-button">Выбрать PDF</span><span class="upload-name" id="pdfFileName">Файлы не выбраны</span></div><p class="upload-help">Можно выбрать один или несколько PDF.</p>
             </div>
 
             <div class="form-group">
@@ -167,14 +242,17 @@ input[type="text"]{background:#212b36;border:1px solid #3c4b5a;border-radius:7px
                     <span id="badgeSign" class="cache-badge">Подпись загружена</span> 
                     <span id="badgeStamp" class="cache-badge">Печать загружена</span>
                 </div>
-                <div class="source-files"><div class="source-file"><label for="signInput">Изображение подписи</label><input type="file" id="signInput" accept=".png, .jpg, .jpeg" title="Подпись"></div><div class="source-file"><label for="stampInput">Изображение печати</label><input type="file" id="stampInput" accept=".png, .jpg, .jpeg" title="Печать"></div></div>
+                <div class="source-files"><div class="source-file"><label for="signInput">Изображение подписи</label><div class="upload-control"><input type="file" id="signInput" accept=".png, .jpg, .jpeg" title="Подпись" aria-describedby="signFileName"><span class="upload-button">Выбрать</span><span class="upload-name" id="signFileName">Нет файла</span></div></div><div class="source-file"><label for="stampInput">Изображение печати</label><div class="upload-control"><input type="file" id="stampInput" accept=".png, .jpg, .jpeg" title="Печать" aria-describedby="stampFileName"><span class="upload-button">Выбрать</span><span class="upload-name" id="stampFileName">Нет файла</span></div></div></div>
                 <input type="text" id="fioInput" placeholder="Текст ФИО (Иванов И.И.)">
                 <label class="checkbox-label">
                     <input type="checkbox" id="transparentToggle" checked> Убрать белый фон изображений
                 </label>
             </div>
 
+            <button class="btn btn-generate" id="btnGenerate" disabled>Обработать и скачать PDF</button>
+            <div id="workStatus" class="status" role="status">Выберите PDF, чтобы начать.</div>
             <div id="controlsBlock" style="display: none;">
+                <span class="adjustment-title">Точная настройка размещения</span>
                 <div class="two-cols">
                     <div class="form-group compact-group">
                         <div class="section-title">Подпись</div>
@@ -202,16 +280,24 @@ input[type="text"]{background:#212b36;border:1px solid #3c4b5a;border-radius:7px
                 <button class="btn btn-save" id="btnSaveConfig" style="padding: 10px; font-size: 11px; background: #3f3f46;">Сохранить настройки</button>
             </div>
 
-            <button class="btn btn-generate" id="btnGenerate" disabled>Обработать и скачать PDF</button>
-            <div id="workStatus" class="status">Загрузите PDF для начала...</div>
+
         </div>
 
         <div class="preview-panel" id="previewPanel">
             <div class="preview-header">
                 <h3>Предпросмотр</h3>
-                <span class="hint">Перетаскивайте мышью или пальцем</span>
+                <span class="hint" id="previewHint" hidden>Перетаскивайте мышью или пальцем</span>
             </div>
-            <div class="preview-container" id="previewContainer">
+            <div id="previewPlaceholder" class="preview-placeholder">
+                <div class="paper-example" aria-label="Иллюстрация вымышленного документа, не действительного для подписи">
+                    <span class="paper-tag">DEMO • НЕ ДЕЙСТВИТЕЛЬНО</span>
+                    <p class="paper-title">Пример документа</p>
+                    <p class="paper-detail">Учебные данные<br>Позиция 01 · условная запись</p>
+                    <div class="paper-targets"><span class="paper-sign">Зона подписи</span><span class="paper-stamp">DEMO</span></div>
+                </div>
+                <p class="paper-caption"><strong>Откройте демо или свой PDF</strong><br>Здесь появится рабочий предпросмотр.</p>
+            </div>
+            <div class="preview-container" id="previewContainer" hidden>
                 <div id="pdfWrapper">
                     <canvas id="pdfCanvas"></canvas>
                     <div class="anchor-point" id="anchorPoint" style="display:none;" title="Якорь"></div>
@@ -365,7 +451,11 @@ input[type="text"]{background:#212b36;border:1px solid #3c4b5a;border-radius:7px
             DOM.pdfCanvas.width = viewport.width; DOM.pdfCanvas.height = viewport.height;
             await anchorData.pageObj.render({canvasContext: DOM.pdfCanvas.getContext('2d'), viewport: viewport}).promise;
 
-            DOM.previewPanel.style.display = 'flex'; DOM.controlsBlock.style.display = 'block'; DOM.btnGenerate.disabled = false;
+            DOM.previewPanel.style.display = 'flex';
+            document.getElementById('previewPlaceholder').hidden = true;
+            DOM.previewContainer.hidden = false;
+            document.getElementById('previewHint').hidden = false;
+            DOM.controlsBlock.style.display = 'block'; DOM.btnGenerate.disabled = false;
             DOM.workStatus.style.color = '#10b981'; DOM.workStatus.textContent = `Документ открыт в предпросмотре`;
             
             // Скроллим в самый низ контейнера
@@ -499,6 +589,14 @@ input[type="text"]{background:#212b36;border:1px solid #3c4b5a;border-radius:7px
         }
     });
 
+    // Localized file picker presentation; the original file input elements remain in use.
+    [['pdfInput','pdfFileName'], ['signInput','signFileName'], ['stampInput','stampFileName']].forEach(([inputId, labelId]) => {
+        const input = document.getElementById(inputId);
+        input.addEventListener('change', () => {
+            const count = input.files.length;
+            document.getElementById(labelId).textContent = count > 1 ? 'Файлов: ' + count : count === 1 ? input.files[0].name : 'Нет файла';
+        });
+    });
     initFromCache();
 </script>
 
@@ -508,6 +606,24 @@ input[type="text"]{background:#212b36;border:1px solid #3c4b5a;border-radius:7px
   'use strict';
   const trigger = document.getElementById('btnDemo');
   if (!trigger) return;
+
+  // Arrange only the fictitious example; restore the user's previous placement
+  // on the next genuine file selection. The original form defaults are unchanged.
+  const demoLayout = {signX:10, signY:5, signW:120, stampX:180, stampY:-25, stampW:95};
+  let previousPlacement = null;
+  let dispatchingDemo = false;
+  function setPlacement(values) {
+    Object.entries(values).forEach(([id,value]) => {
+      document.getElementById(id).value = value;
+      document.getElementById(id + '_slider').value = value;
+    });
+  }
+  DOM.pdfInput.addEventListener('change', () => {
+    if (!dispatchingDemo && DOM.pdfInput.files.length && previousPlacement) {
+      setPlacement(previousPlacement);
+      previousPlacement = null;
+    }
+  }, true);
 
   function imageDataUrl(kind) {
     const canvas = document.createElement('canvas');
@@ -583,9 +699,17 @@ input[type="text"]{background:#212b36;border:1px solid #3c4b5a;border-radius:7px
       DOM.badgeSign.style.display = 'inline-block';
       DOM.badgeStamp.style.display = 'inline-block';
       DOM.fioInput.value = '';  // Skips optional network font download for the synthetic demo.
-      DOM.pdfInput.dispatchEvent(new Event('change', {bubbles:true}));
+      document.getElementById('signFileName').textContent = 'Пример DEMO';
+      document.getElementById('stampFileName').textContent = 'Пример DEMO';
+      if (!previousPlacement) {
+        previousPlacement = Object.fromEntries(Object.keys(demoLayout).map(id => [id, document.getElementById(id).value]));
+      }
+      setPlacement(demoLayout);
+      dispatchingDemo = true;
+      try { DOM.pdfInput.dispatchEvent(new Event('change', {bubbles:true})); }
+      finally { dispatchingDemo = false; }
       document.getElementById('demoInfo').textContent =
-        'Загружено тестовых PDF: ' + count + '. После открытия предпросмотра переместите отметки при необходимости и нажмите «ПОДПИСАТЬ И СКАЧАТЬ». В пакетном режиме браузер может запросить разрешение на несколько скачиваний.';
+        'Учебных PDF: ' + count + '. Проверьте размещение отметок и обработайте файлы.' + (count > 1 ? ' Браузер может запросить разрешение скачивания.' : '');
     } catch (error) {
       DOM.workStatus.style.color = '#ef4444';
       DOM.workStatus.textContent = 'Ошибка подготовки демо: ' + error.message;
