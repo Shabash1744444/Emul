@@ -3,3 +3,6 @@ window.PORTFOLIO_MEDIA = {"studio":"data:image/webp;base64,UklGRt6fAABXRUJQVlA4I
 
 window.PORTFOLIO_MEDIA["battle-cat-android-landscape"]="assets/battle-cat-android-landscape.png";
 window.PORTFOLIO_MEDIA["battle-cat-android-portrait"]="assets/battle-cat-android-portrait.png";
+
+window.PORTFOLIO_MEDIA["html-launcher-android-game"]="assets/html-launcher-android-game.png";
+window.PORTFOLIO_MEDIA["html-launcher-android-export"]="assets/html-launcher-android-export.png";
