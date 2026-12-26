@@ -1,0 +1,138 @@
+{
+  "source_sha256": "223284b365debd4bec2ab04a94c68be0882004c6943be35072554ba381aa3da0",
+  "scope": "independent synthetic fixtures frozen before actual installed-Qwen model call; no manual code changes; read-only input, isolated output, no network",
+  "cases": {
+    "sample": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0749,
+      "stderr": "",
+      "stdout": "synthetic reconciliation complete: 3 valid PO, 6 invoice actions, 0 rejected rows (po=0, receipts=0, invoices=0)\n",
+      "before": {},
+      "after": {
+        "invoice_actions.csv": "58d2876de3be256c87f798a6c1693cc67ea49c7620629bec909a84a71656ff21",
+        "po_ledger.csv": "c3cb2241b5185d1454aa6ee676060d9fd23658d4a4c3e6ba98e3d1d234bad7ba",
+        "audit.json": "2801426448160946145f31916407a9fff42b4771df953d48cd3df02fc5c3484c"
+      },
+      "matches": {
+        "invoice_actions.csv": true,
+        "po_ledger.csv": true,
+        "rejected_po_rows": true,
+        "rejected_receipt_rows": true,
+        "rejected_invoice_rows": true,
+        "source_sha256": true,
+        "disclaimer": true,
+        "output_file_set": true
+      },
+      "preserved": null,
+      "error": null
+    },
+    "holdout": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0643,
+      "stderr": "",
+      "stdout": "synthetic reconciliation complete: 4 valid PO, 9 invoice actions, 0 rejected rows (po=0, receipts=0, invoices=0)\n",
+      "before": {},
+      "after": {
+        "invoice_actions.csv": "51feb65cfd55d31127042aff34d2c54347ce483863533617cb90a4d71cdbfbf8",
+        "po_ledger.csv": "338285969ade76841471ed04c036fd05703d7c779a70ace1e901f6b9752f2530",
+        "audit.json": "19f100325a26ef02395c14a5ca1cbd0b8974a5ba5addeb2d7aa6399ca8068461"
+      },
+      "matches": {
+        "invoice_actions.csv": true,
+        "po_ledger.csv": true,
+        "rejected_po_rows": true,
+        "rejected_receipt_rows": true,
+        "rejected_invoice_rows": true,
+        "source_sha256": true,
+        "disclaimer": true,
+        "output_file_set": true
+      },
+      "preserved": null,
+      "error": null
+    },
+    "edge": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0648,
+      "stderr": "",
+      "stdout": "synthetic reconciliation complete: 3 valid PO, 7 invoice actions, 14 rejected rows (po=4, receipts=5, invoices=5)\n",
+      "before": {},
+      "after": {
+        "invoice_actions.csv": "5ab3bae2727d54f74d5990b8a3387d574bf865175e3d9997bb082d2db6baec84",
+        "po_ledger.csv": "3f965a79480bec0f0ab52f55a1bf2070dd5f72ca1bc02559169767ed82b5d23b",
+        "audit.json": "a2bab6ef37744108146da56096c659d2a231641aa9414e9d1c88c87d64f9e55d"
+      },
+      "matches": {
+        "invoice_actions.csv": true,
+        "po_ledger.csv": true,
+        "rejected_po_rows": true,
+        "rejected_receipt_rows": true,
+        "rejected_invoice_rows": true,
+        "source_sha256": true,
+        "disclaimer": true,
+        "output_file_set": true
+      },
+      "preserved": null,
+      "error": null
+    },
+    "malformed-fresh": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0704,
+      "stderr": "error: invoices.csv: header must be exactly invoice_line,supplier,po_line,qty,unit_cents\n",
+      "stdout": "",
+      "before": {},
+      "after": {},
+      "matches": {},
+      "preserved": true,
+      "error": null
+    },
+    "reused-valid": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0739,
+      "stderr": "error: output directory must be empty or absent: /output\n",
+      "stdout": "",
+      "before": {
+        "owner-note.txt": "a8d83e411cc0efc2205d544bcffd2f0afd89ebf7846caa96a3c6b5372c5b8dc4",
+        "invoice_actions.csv": "58d2876de3be256c87f798a6c1693cc67ea49c7620629bec909a84a71656ff21",
+        "po_ledger.csv": "c3cb2241b5185d1454aa6ee676060d9fd23658d4a4c3e6ba98e3d1d234bad7ba",
+        "audit.json": "2801426448160946145f31916407a9fff42b4771df953d48cd3df02fc5c3484c"
+      },
+      "after": {
+        "owner-note.txt": "a8d83e411cc0efc2205d544bcffd2f0afd89ebf7846caa96a3c6b5372c5b8dc4",
+        "invoice_actions.csv": "58d2876de3be256c87f798a6c1693cc67ea49c7620629bec909a84a71656ff21",
+        "po_ledger.csv": "c3cb2241b5185d1454aa6ee676060d9fd23658d4a4c3e6ba98e3d1d234bad7ba",
+        "audit.json": "2801426448160946145f31916407a9fff42b4771df953d48cd3df02fc5c3484c"
+      },
+      "matches": {},
+      "preserved": true,
+      "error": null
+    },
+    "reused-malformed": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.071,
+      "stderr": "error: output directory must be empty or absent: /output\n",
+      "stdout": "",
+      "before": {
+        "owner-note.txt": "a8d83e411cc0efc2205d544bcffd2f0afd89ebf7846caa96a3c6b5372c5b8dc4",
+        "invoice_actions.csv": "58d2876de3be256c87f798a6c1693cc67ea49c7620629bec909a84a71656ff21",
+        "po_ledger.csv": "c3cb2241b5185d1454aa6ee676060d9fd23658d4a4c3e6ba98e3d1d234bad7ba",
+        "audit.json": "2801426448160946145f31916407a9fff42b4771df953d48cd3df02fc5c3484c"
+      },
+      "after": {
+        "owner-note.txt": "a8d83e411cc0efc2205d544bcffd2f0afd89ebf7846caa96a3c6b5372c5b8dc4",
+        "invoice_actions.csv": "58d2876de3be256c87f798a6c1693cc67ea49c7620629bec909a84a71656ff21",
+        "po_ledger.csv": "c3cb2241b5185d1454aa6ee676060d9fd23658d4a4c3e6ba98e3d1d234bad7ba",
+        "audit.json": "2801426448160946145f31916407a9fff42b4771df953d48cd3df02fc5c3484c"
+      },
+      "matches": {},
+      "preserved": true,
+      "error": null
+    }
+  },
+  "all_pass": true
+}

@@ -1,0 +1,10 @@
+﻿invoice_line,supplier,po_line,qty,unit_cents
+B2,V2,X2,8,125
+A2,V2,X2,2,124
+A1,V1,X9,6,999
+A3,V1,X9,2,999
+C1,V2,X2,3,125
+C2,V2,X2,4,125
+D1,V1,X1,2,0
+D2,V3,X5,1,30
+E1,V2,NONE,1,1

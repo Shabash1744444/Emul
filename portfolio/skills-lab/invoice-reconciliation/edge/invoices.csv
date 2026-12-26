@@ -1,0 +1,13 @@
+﻿invoice_line,supplier,po_line,qty,unit_cents
+A,S1,G,1,500
+ A ,S2,H,1,0
+B,S1,G,2,501
+C,S1,G,3,500
+D,S1,G,1,500
+E,S2,H,2,0
+F,S1,D,1,100
+G,S1,J,1,400
+H,S2,H,0,0
+=bad,S2,H,1,0
+I,S2,H,01,0
+J,S1,H,1,100

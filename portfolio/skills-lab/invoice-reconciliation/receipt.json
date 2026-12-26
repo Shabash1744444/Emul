@@ -1,0 +1,48 @@
+{
+  "scope": "separate direct local-runtime capacity experiment, not Studio integration; synthetic fixtures frozen before inference; no installed runtime config change",
+  "target_context": 32768,
+  "before_gib": 3.1080322265625,
+  "load_s": 10.009,
+  "loaded_gib": 16.370525360107422,
+  "long_context": {
+    "usage": {
+      "prompt_tokens": 23381,
+      "completion_tokens": 51,
+      "total_tokens": 23432,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 33
+      },
+      "service_tier": "standard"
+    },
+    "finish": "stop",
+    "answer": "ALPHA_71842 OMEGA_29317",
+    "seconds": 14.704,
+    "pass": true
+  },
+  "invoice_response": {
+    "usage": {
+      "prompt_tokens": 871,
+      "completion_tokens": 11823,
+      "total_tokens": 12694,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 9016
+      },
+      "service_tier": "standard"
+    },
+    "finish": "stop",
+    "seconds": 69.936,
+    "source_sha256": "223284b365debd4bec2ab04a94c68be0882004c6943be35072554ba381aa3da0"
+  },
+  "stage": "model_complete",
+  "gpu_peak_gib": 16.387405395507812,
+  "gpu_after_gib": 3.1080360412597656,
+  "gpu_released": true,
+  "abort_over22_gib": [],
+  "original_config_unchanged": true
+}

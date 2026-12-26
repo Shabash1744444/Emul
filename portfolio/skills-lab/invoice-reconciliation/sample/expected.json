@@ -1,0 +1,99 @@
+{
+  "invoice_actions.csv": [
+    {
+      "invoice_line": "I1",
+      "supplier": "S1",
+      "po_line": "P1",
+      "qty": "4",
+      "unit_cents": "350",
+      "approved_qty": "4",
+      "approved_cents": "1400",
+      "status": "approved"
+    },
+    {
+      "invoice_line": "I2",
+      "supplier": "S1",
+      "po_line": "P1",
+      "qty": "2",
+      "unit_cents": "350",
+      "approved_qty": "2",
+      "approved_cents": "700",
+      "status": "approved"
+    },
+    {
+      "invoice_line": "I3",
+      "supplier": "S1",
+      "po_line": "P1",
+      "qty": "5",
+      "unit_cents": "350",
+      "approved_qty": "0",
+      "approved_cents": "0",
+      "status": "over_receipt"
+    },
+    {
+      "invoice_line": "I4",
+      "supplier": "S2",
+      "po_line": "P2",
+      "qty": "5",
+      "unit_cents": "700",
+      "approved_qty": "5",
+      "approved_cents": "3500",
+      "status": "approved"
+    },
+    {
+      "invoice_line": "I5",
+      "supplier": "S1",
+      "po_line": "P3",
+      "qty": "1",
+      "unit_cents": "120",
+      "approved_qty": "0",
+      "approved_cents": "0",
+      "status": "over_receipt"
+    },
+    {
+      "invoice_line": "I6",
+      "supplier": "S2",
+      "po_line": "P1",
+      "qty": "1",
+      "unit_cents": "350",
+      "approved_qty": "0",
+      "approved_cents": "0",
+      "status": "supplier_mismatch"
+    }
+  ],
+  "po_ledger.csv": [
+    {
+      "po_line": "P1",
+      "supplier": "S1",
+      "sku": "A",
+      "ordered_qty": "10",
+      "accepted_qty": "9",
+      "eligible_qty": "9",
+      "approved_qty": "6",
+      "remaining_qty": "3"
+    },
+    {
+      "po_line": "P2",
+      "supplier": "S2",
+      "sku": "B",
+      "ordered_qty": "5",
+      "accepted_qty": "7",
+      "eligible_qty": "5",
+      "approved_qty": "5",
+      "remaining_qty": "0"
+    },
+    {
+      "po_line": "P3",
+      "supplier": "S1",
+      "sku": "C",
+      "ordered_qty": "4",
+      "accepted_qty": "0",
+      "eligible_qty": "0",
+      "approved_qty": "0",
+      "remaining_qty": "0"
+    }
+  ],
+  "rejected_po_rows": [],
+  "rejected_receipt_rows": [],
+  "rejected_invoice_rows": []
+}

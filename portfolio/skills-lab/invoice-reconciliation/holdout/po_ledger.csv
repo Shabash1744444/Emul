@@ -1,0 +1,5 @@
+po_line,supplier,sku,ordered_qty,accepted_qty,eligible_qty,approved_qty,remaining_qty
+X1,V1,N,3,2,2,2,0
+X2,V2,K,12,7,7,7,0
+X5,V3,K,9,0,0,0,0
+X9,V1,K,7,9,7,6,1

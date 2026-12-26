@@ -1,0 +1,7 @@
+invoice_line,supplier,po_line,qty,unit_cents,approved_qty,approved_cents,status
+I1,S1,P1,4,350,4,1400,approved
+I2,S1,P1,2,350,2,700,approved
+I3,S1,P1,5,350,0,0,over_receipt
+I4,S2,P2,5,700,5,3500,approved
+I5,S1,P3,1,120,0,0,over_receipt
+I6,S2,P1,1,350,0,0,supplier_mismatch

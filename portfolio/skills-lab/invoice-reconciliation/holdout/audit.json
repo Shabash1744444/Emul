@@ -1,0 +1,11 @@
+{
+  "rejected_po_rows": [],
+  "rejected_receipt_rows": [],
+  "rejected_invoice_rows": [],
+  "source_sha256": {
+    "po.csv": "ef6871f8ceadf5cfb8bf71ddfd0f5fe96bba04116d6ea2d66015eea835275ae4",
+    "receipts.csv": "0e27153727b1807b5f1cec99fa34535b9229dfe9e6957859dbc014378965898c",
+    "invoices.csv": "94195890c1370c01518313ac523ebd63530d23241cde8b00d256b554a5cfa69b"
+  },
+  "disclaimer": "Synthetic offline reconciliation workflow for training use only: every record is generated sample data, not a real purchase, receipt or invoice; no payment is executed, no ERP or accounting system is touched, and no network, shell or subprocess access is used."
+}

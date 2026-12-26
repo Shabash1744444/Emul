@@ -1,0 +1,405 @@
+{
+  "sample": {
+    "actions": [
+      {
+        "invoice_line": "I1",
+        "supplier": "S1",
+        "po_line": "P1",
+        "qty": "4",
+        "unit_cents": "350",
+        "approved_qty": "4",
+        "approved_cents": "1400",
+        "status": "approved"
+      },
+      {
+        "invoice_line": "I2",
+        "supplier": "S1",
+        "po_line": "P1",
+        "qty": "2",
+        "unit_cents": "350",
+        "approved_qty": "2",
+        "approved_cents": "700",
+        "status": "approved"
+      },
+      {
+        "invoice_line": "I3",
+        "supplier": "S1",
+        "po_line": "P1",
+        "qty": "5",
+        "unit_cents": "350",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "over_receipt"
+      },
+      {
+        "invoice_line": "I4",
+        "supplier": "S2",
+        "po_line": "P2",
+        "qty": "5",
+        "unit_cents": "700",
+        "approved_qty": "5",
+        "approved_cents": "3500",
+        "status": "approved"
+      },
+      {
+        "invoice_line": "I5",
+        "supplier": "S1",
+        "po_line": "P3",
+        "qty": "1",
+        "unit_cents": "120",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "over_receipt"
+      },
+      {
+        "invoice_line": "I6",
+        "supplier": "S2",
+        "po_line": "P1",
+        "qty": "1",
+        "unit_cents": "350",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "supplier_mismatch"
+      }
+    ],
+    "ledger": [
+      {
+        "po_line": "P1",
+        "supplier": "S1",
+        "sku": "A",
+        "ordered_qty": "10",
+        "accepted_qty": "9",
+        "eligible_qty": "9",
+        "approved_qty": "6",
+        "remaining_qty": "3"
+      },
+      {
+        "po_line": "P2",
+        "supplier": "S2",
+        "sku": "B",
+        "ordered_qty": "5",
+        "accepted_qty": "7",
+        "eligible_qty": "5",
+        "approved_qty": "5",
+        "remaining_qty": "0"
+      },
+      {
+        "po_line": "P3",
+        "supplier": "S1",
+        "sku": "C",
+        "ordered_qty": "4",
+        "accepted_qty": "0",
+        "eligible_qty": "0",
+        "approved_qty": "0",
+        "remaining_qty": "0"
+      }
+    ],
+    "audit": {
+      "rejected_po_rows": [],
+      "rejected_receipt_rows": [],
+      "rejected_invoice_rows": [],
+      "source_sha256": {
+        "po.csv": "d463a56ec12007f33361c9688a05b0248f1105bb0f1da740d206f07fc6430cb6",
+        "receipts.csv": "c06aab47b6f00698bed922c4bdd5e52079386fe513b5b8abb7465e6543e63d33",
+        "invoices.csv": "8bb64ef27e3ba2be3cceef750706e8d67af52d04a6797f4d4767f54b73c495ef"
+      },
+      "disclaimer": "Synthetic offline reconciliation workflow for training use only: every record is generated sample data, not a real purchase, receipt or invoice; no payment is executed, no ERP or accounting system is touched, and no network, shell or subprocess access is used."
+    },
+    "approved": 3,
+    "review": 3,
+    "rejected": 0,
+    "units": 11,
+    "cents": 5600
+  },
+  "holdout": {
+    "actions": [
+      {
+        "invoice_line": "A1",
+        "supplier": "V1",
+        "po_line": "X9",
+        "qty": "6",
+        "unit_cents": "999",
+        "approved_qty": "6",
+        "approved_cents": "5994",
+        "status": "approved"
+      },
+      {
+        "invoice_line": "A2",
+        "supplier": "V2",
+        "po_line": "X2",
+        "qty": "2",
+        "unit_cents": "124",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "price_mismatch"
+      },
+      {
+        "invoice_line": "A3",
+        "supplier": "V1",
+        "po_line": "X9",
+        "qty": "2",
+        "unit_cents": "999",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "over_receipt"
+      },
+      {
+        "invoice_line": "B2",
+        "supplier": "V2",
+        "po_line": "X2",
+        "qty": "8",
+        "unit_cents": "125",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "over_receipt"
+      },
+      {
+        "invoice_line": "C1",
+        "supplier": "V2",
+        "po_line": "X2",
+        "qty": "3",
+        "unit_cents": "125",
+        "approved_qty": "3",
+        "approved_cents": "375",
+        "status": "approved"
+      },
+      {
+        "invoice_line": "C2",
+        "supplier": "V2",
+        "po_line": "X2",
+        "qty": "4",
+        "unit_cents": "125",
+        "approved_qty": "4",
+        "approved_cents": "500",
+        "status": "approved"
+      },
+      {
+        "invoice_line": "D1",
+        "supplier": "V1",
+        "po_line": "X1",
+        "qty": "2",
+        "unit_cents": "0",
+        "approved_qty": "2",
+        "approved_cents": "0",
+        "status": "approved"
+      },
+      {
+        "invoice_line": "D2",
+        "supplier": "V3",
+        "po_line": "X5",
+        "qty": "1",
+        "unit_cents": "30",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "over_receipt"
+      },
+      {
+        "invoice_line": "E1",
+        "supplier": "V2",
+        "po_line": "NONE",
+        "qty": "1",
+        "unit_cents": "1",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "unknown_po"
+      }
+    ],
+    "ledger": [
+      {
+        "po_line": "X1",
+        "supplier": "V1",
+        "sku": "N",
+        "ordered_qty": "3",
+        "accepted_qty": "2",
+        "eligible_qty": "2",
+        "approved_qty": "2",
+        "remaining_qty": "0"
+      },
+      {
+        "po_line": "X2",
+        "supplier": "V2",
+        "sku": "K",
+        "ordered_qty": "12",
+        "accepted_qty": "7",
+        "eligible_qty": "7",
+        "approved_qty": "7",
+        "remaining_qty": "0"
+      },
+      {
+        "po_line": "X5",
+        "supplier": "V3",
+        "sku": "K",
+        "ordered_qty": "9",
+        "accepted_qty": "0",
+        "eligible_qty": "0",
+        "approved_qty": "0",
+        "remaining_qty": "0"
+      },
+      {
+        "po_line": "X9",
+        "supplier": "V1",
+        "sku": "K",
+        "ordered_qty": "7",
+        "accepted_qty": "9",
+        "eligible_qty": "7",
+        "approved_qty": "6",
+        "remaining_qty": "1"
+      }
+    ],
+    "audit": {
+      "rejected_po_rows": [],
+      "rejected_receipt_rows": [],
+      "rejected_invoice_rows": [],
+      "source_sha256": {
+        "po.csv": "ef6871f8ceadf5cfb8bf71ddfd0f5fe96bba04116d6ea2d66015eea835275ae4",
+        "receipts.csv": "0e27153727b1807b5f1cec99fa34535b9229dfe9e6957859dbc014378965898c",
+        "invoices.csv": "94195890c1370c01518313ac523ebd63530d23241cde8b00d256b554a5cfa69b"
+      },
+      "disclaimer": "Synthetic offline reconciliation workflow for training use only: every record is generated sample data, not a real purchase, receipt or invoice; no payment is executed, no ERP or accounting system is touched, and no network, shell or subprocess access is used."
+    },
+    "approved": 4,
+    "review": 5,
+    "rejected": 0,
+    "units": 15,
+    "cents": 6869
+  },
+  "edge": {
+    "actions": [
+      {
+        "invoice_line": "B",
+        "supplier": "S1",
+        "po_line": "G",
+        "qty": "2",
+        "unit_cents": "501",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "price_mismatch"
+      },
+      {
+        "invoice_line": "C",
+        "supplier": "S1",
+        "po_line": "G",
+        "qty": "3",
+        "unit_cents": "500",
+        "approved_qty": "3",
+        "approved_cents": "1500",
+        "status": "approved"
+      },
+      {
+        "invoice_line": "D",
+        "supplier": "S1",
+        "po_line": "G",
+        "qty": "1",
+        "unit_cents": "500",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "over_receipt"
+      },
+      {
+        "invoice_line": "E",
+        "supplier": "S2",
+        "po_line": "H",
+        "qty": "2",
+        "unit_cents": "0",
+        "approved_qty": "2",
+        "approved_cents": "0",
+        "status": "approved"
+      },
+      {
+        "invoice_line": "F",
+        "supplier": "S1",
+        "po_line": "D",
+        "qty": "1",
+        "unit_cents": "100",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "unknown_po"
+      },
+      {
+        "invoice_line": "G",
+        "supplier": "S1",
+        "po_line": "J",
+        "qty": "1",
+        "unit_cents": "400",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "over_receipt"
+      },
+      {
+        "invoice_line": "J",
+        "supplier": "S1",
+        "po_line": "H",
+        "qty": "1",
+        "unit_cents": "100",
+        "approved_qty": "0",
+        "approved_cents": "0",
+        "status": "supplier_mismatch"
+      }
+    ],
+    "ledger": [
+      {
+        "po_line": "G",
+        "supplier": "S1",
+        "sku": "Y",
+        "ordered_qty": "4",
+        "accepted_qty": "3",
+        "eligible_qty": "3",
+        "approved_qty": "3",
+        "remaining_qty": "0"
+      },
+      {
+        "po_line": "H",
+        "supplier": "S2",
+        "sku": "Z",
+        "ordered_qty": "4",
+        "accepted_qty": "2",
+        "eligible_qty": "2",
+        "approved_qty": "2",
+        "remaining_qty": "0"
+      },
+      {
+        "po_line": "J",
+        "supplier": "S1",
+        "sku": "J",
+        "ordered_qty": "3",
+        "accepted_qty": "0",
+        "eligible_qty": "0",
+        "approved_qty": "0",
+        "remaining_qty": "0"
+      }
+    ],
+    "audit": {
+      "rejected_po_rows": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "rejected_receipt_rows": [
+        1,
+        2,
+        5,
+        6,
+        8
+      ],
+      "rejected_invoice_rows": [
+        1,
+        2,
+        9,
+        10,
+        11
+      ],
+      "source_sha256": {
+        "po.csv": "9e916a2bd6b39f536b5241ffa9ce5a85e077c4307a98faa7409afe9cf4f9a767",
+        "receipts.csv": "3eecfc0984db4afabe5358578b6025e7f2fd27fe2d7d7fd37be8f116ad598883",
+        "invoices.csv": "a13be8aa40d40a61bb46a7f9da5a3df6284968fd7b4204f14aa6c84f21500d9b"
+      },
+      "disclaimer": "Synthetic offline reconciliation workflow for training use only: every record is generated sample data, not a real purchase, receipt or invoice; no payment is executed, no ERP or accounting system is touched, and no network, shell or subprocess access is used."
+    },
+    "approved": 2,
+    "review": 5,
+    "rejected": 14,
+    "units": 5,
+    "cents": 1500
+  }
+}

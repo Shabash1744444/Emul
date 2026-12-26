@@ -1,0 +1,10 @@
+invoice_line,supplier,po_line,qty,unit_cents,approved_qty,approved_cents,status
+A1,V1,X9,6,999,6,5994,approved
+A2,V2,X2,2,124,0,0,price_mismatch
+A3,V1,X9,2,999,0,0,over_receipt
+B2,V2,X2,8,125,0,0,over_receipt
+C1,V2,X2,3,125,3,375,approved
+C2,V2,X2,4,125,4,500,approved
+D1,V1,X1,2,0,2,0,approved
+D2,V3,X5,1,30,0,0,over_receipt
+E1,V2,NONE,1,1,0,0,unknown_po

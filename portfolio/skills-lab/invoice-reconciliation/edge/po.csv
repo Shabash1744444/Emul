@@ -1,0 +1,8 @@
+﻿po_line,supplier,sku,ordered_qty,unit_cents
+D,S1,X,8,100
+ D ,S2,X,3,100
+G,S1,Y,4,500
+H,S2,Z,4,0
+BAD,S1,Y,01,500
+=unsafe,S1,Y,5,500
+J,S1,J,3,400
