@@ -1,0 +1,7 @@
+﻿request_id,order_id,sku,return_qty,condition
+P1,B1,AB,2,sealed
+P2,B1,AB,2,sealed
+P3,B2,AB,5,opened
+P4,B3,C,1,sealed
+P5,B9,C,1,sealed
+P6,B3,AB,1,sealed

@@ -1,0 +1,9 @@
+﻿order_id,sku,sold_qty,unit_price_cents
+D1,Z,4,200
+ D1 ,Z,4,200
+D2,Z,5,200
+D3,Y,2,100
+D4,Y,1,100
+D5,Q,0,200
+D6,F,1,1.1
+D7,F,3,20

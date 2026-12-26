@@ -1,0 +1,100 @@
+{
+  "orders": [
+    {
+      "line_id": "H01",
+      "status": "ready",
+      "reason": "",
+      "sources": [
+        "A.jpg",
+        "B.jpg"
+      ],
+      "delivered_qty": 15,
+      "damaged_qty": 2
+    },
+    {
+      "line_id": "H02",
+      "status": "review",
+      "reason": "source 'D.jpg' on review for this pair: source present in review JSON only; must appear exactly once in both files"
+    },
+    {
+      "line_id": "H03",
+      "status": "review",
+      "reason": "source 'E.jpg' on review for this pair: qty mismatch: CSV=70 JSON=6"
+    },
+    {
+      "line_id": "H04",
+      "status": "review",
+      "reason": "source 'F.jpg' on review for this pair: duplicate source_file in accepted CSV (2 entries)"
+    },
+    {
+      "line_id": "H05",
+      "status": "review",
+      "reason": "damaged_qty 3 invalid (must be 0..2)"
+    },
+    {
+      "line_id": "H06",
+      "status": "review",
+      "reason": "no accepted source labels for this (SKU,LOT)"
+    }
+  ],
+  "sources": [
+    {
+      "source_file": "A.jpg",
+      "status": "used",
+      "reason": "valid accepted source exported to matched order",
+      "sku": "ST-1111",
+      "lot": "L-1111",
+      "source_sha256": "synthetic"
+    },
+    {
+      "source_file": "B.jpg",
+      "status": "used",
+      "reason": "valid accepted source exported to matched order",
+      "sku": "ST-1111",
+      "lot": "L-1111",
+      "source_sha256": "synthetic"
+    },
+    {
+      "source_file": "C.jpg",
+      "status": "unmatched",
+      "reason": "valid accepted source but no matching ready order exported",
+      "sku": "ST-2222",
+      "lot": "L-2222",
+      "source_sha256": "synthetic"
+    },
+    {
+      "source_file": "D.jpg",
+      "status": "review",
+      "reason": "source present in review JSON only; must appear exactly once in both files"
+    },
+    {
+      "source_file": "E.jpg",
+      "status": "review",
+      "reason": "qty mismatch: CSV=70 JSON=6",
+      "sku": "ST-3333",
+      "lot": "L-3333",
+      "source_sha256": "synthetic"
+    },
+    {
+      "source_file": "F.jpg",
+      "status": "review",
+      "reason": "duplicate source_file in accepted CSV (2 entries)"
+    },
+    {
+      "source_file": "G.jpg",
+      "status": "unmatched",
+      "reason": "valid accepted source but no matching ready order exported",
+      "sku": "ST-5555",
+      "lot": "L-5555",
+      "source_sha256": "synthetic"
+    },
+    {
+      "source_file": "H.jpg",
+      "status": "unmatched",
+      "reason": "valid accepted source but no matching ready order exported",
+      "sku": "ST-6666",
+      "lot": "L-6666",
+      "source_sha256": "synthetic"
+    }
+  ]
+}

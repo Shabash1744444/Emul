@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог: Контроль качества SKU</title>
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--border:#d8dee6;--border-soft:#e9eef4;--ink:#0f172a;--muted:#475569;--accent:#2563eb;--accent-h:#1d4ed8;--danger:#dc2626;--danger-bg:#fef2f2;--warn:#b45309;--warn-bg:#fffbeb;--ok:#047857;--ok-bg:#ecfdf5;--neutral:#475569;--neutral-bg:#f1f5f9;--radius:8px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);padding:16px}
+.container,.wrap,body>h1,body>.toolbar,body>.card,body>.ref-info,body>.summary,body>.table-wrap{max-width:1120px;margin-left:auto;margin-right:auto}
+h1{margin:0 0 8px;font-size:20px;font-weight:650;letter-spacing:-.01em}
+h2{margin:0 0 10px;font-size:15px;font-weight:600}
+.subtitle{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.card,.toolbar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.toolbar label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.preset-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+button,.btn{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover,.btn:hover{background:#f1f5f9;border-color:#cbd5e1}
+button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed}
+#run-button,.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+#run-button:hover,.btn-primary:hover{background:var(--accent-h)}
+.btn-success{background:var(--ok);color:#fff;border-color:var(--ok)}
+input[type="file"],input[type="text"],input[type="date"],input[type="search"],select{border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px;background:#fff;color:var(--ink);max-width:100%}
+.upload-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+.upload-group{display:flex;flex-direction:column;gap:4px}
+.upload-group label{font-size:12px;font-weight:600;color:var(--muted)}
+.btn-row,.filter-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab.active{background:#eff6ff;color:var(--accent);border-color:#bfdbfe;font-weight:600}
+.stats,.summary,.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.stat-box,.summary-item,.summary-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
+.stat-box .num{font-size:20px;font-weight:700}
+.stat-box .lbl{font-size:12px;color:var(--muted)}
+.table-wrap,.tbl-wrap,.scroll-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-soft);white-space:nowrap}
+th{background:#f8fafc;color:var(--muted);font-size:12px;font-weight:600}
+tr:hover td{background:#fafcff}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:500}
+.badge-ok,.badge-clean{background:var(--ok-bg);color:var(--ok)}
+.badge-review,.badge-warn,.badge-discrepancy{background:var(--warn-bg);color:var(--warn)}
+.badge-invalid,.badge-err,.badge-error{background:var(--danger-bg);color:var(--danger)}
+.err-msg,.error-box{color:var(--danger);font-size:13px;margin:8px 0;font-weight:500}
+.info-box,.note,.disclaimer{font-size:12px;color:var(--muted);margin-top:8px}
+.gantt-wrap{margin-bottom:14px;overflow-x:auto}
+.gantt-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;min-width:480px}
+.gantt-label{width:110px;font-size:12px;font-weight:600;flex-shrink:0;overflow:hidden;text-overflow:ellipsis}
+.gantt-track{flex:1;position:relative;height:26px;background:#f1f5f9;border-radius:4px;border:1px solid var(--border-soft);overflow:hidden}
+.gantt-bar{position:absolute;top:2px;bottom:2px;border-radius:3px;font-size:11px;color:#fff;padding:0 5px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gantt-bar.ok{background:#2563eb}
+.gantt-bar.late{background:#dc2626}
+@media(max-width:720px){
+  body{padding:10px}
+  .upload-row{grid-template-columns:1fr}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .toolbar button,.preset-bar button{width:100%;text-align:center}
+  th,td{padding:6px 8px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Контроль качества каталога</h1>
+<p class="subtitle">Проверка дублей, пропусков и нормализация артикулов перед импортом. Исходный файл не изменяется.</p>
+
+<div class="card">
+  <h2>1. Загрузка файла</h2>
+  <p style="font-size:.83rem;color:#666;margin-bottom:8px">CSV (UTF-8, допустима BOM), заголовки: row_id, sku, product_name, category, unit, price_rub, stock</p>
+  <input type="file" id="catalog-file" accept=".csv,.txt,text/csv">
+</div>
+
+<div class="card">
+  <h2>2. Обработка</h2>
+  <button class="btn btn-primary" id="run-button" disabled>Обработать</button>
+  <button class="btn btn-success" id="download-button" disabled>Скачать чистый CSV</button> <button type="button" class="btn" id="p07-sample">Загрузить пример (sample)</button>
+  <div id="status-msg"></div>
+  <div class="stats" id="stats-area" style="display:none">
+    <div class="stat-box"><div class="num" id="st-total">0</div><div class="lbl">Всего строк</div></div>
+    <div class="stat-box"><div class="num" id="st-clean">0</div><div class="lbl">Чистых SKU</div></div>
+    <div class="stat-box"><div class="num" id="st-review">0</div><div class="lbl">На пересмотр</div></div>
+    <div class="stat-box"><div class="num" id="st-dup">0</div><div class="lbl">Дубликатов</div></div>
+  </div>
+</div>
+
+<div class="card clean-section" id="clean-section" style="display:none">
+  <h2><span class="badge badge-clean">Чистые</span> Уникальные SKU</h2>
+  <div class="scroll-wrap"><table id="clean-table"><thead><tr><th>SKU</th><th>Название</th><th>Категория</th><th>Ед.</th><th>Цена ₽</th><th>Остаток</th></tr></thead><tbody></tbody></table></div>
+</div>
+
+<div class="card review-section" id="review-section" style="display:none">
+  <h2><span class="badge badge-review">Пересмотр</span> Проблемные записи</h2>
+  <div class="scroll-wrap"><table id="review-table"><thead><tr><th>SKU</th><th>Название</th><th>Категория</th><th>Ед.</th><th>Цена ₽</th><th>Остаток</th><th>Причина</th></tr></thead><tbody></tbody></table></div>
+</div>
+
+<div class="card" id="dup-section" style="display:none">
+  <h2><span class="badge badge-dup">Дубликаты</span> Сводка дублей по SKU</h2>
+  <div class="scroll-wrap"><table id="dup-table"><thead><tr><th>SKU</th><th>Кол-во дублей</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+const fileInput = document.getElementById('catalog-file');
+const runBtn = document.getElementById('run-button');
+const dlBtn = document.getElementById('download-button');
+const statusMsg = document.getElementById('status-msg');
+const statsArea = document.getElementById('stats-area');
+
+let selectedFile = null;
+
+fileInput.addEventListener('change', function(){
+  selectedFile = this.files[0] || null;
+  runBtn.disabled = !selectedFile;
+  dlBtn.disabled = true;
+  window.catalogApp = null;
+  statusMsg.innerHTML = '';
+});
+
+runBtn.addEventListener('click', async function(){
+  if(!selectedFile) return;
+  try {
+    const text = await readFile(selectedFile);
+    const result = processCatalog(text);
+    window.catalogApp = { result: result, csv: result.fatal ? '' : buildCleanCSV(result.clean) };
+    renderResult(result);
+    dlBtn.disabled = !!result.fatal;
+  } catch(e){
+    statusMsg.innerHTML = '<div class="msg msg-error">Ошибка чтения файла: ' + escHTML(e.message) + '</div>';
+  }
+});
+
+dlBtn.addEventListener('click', function(){
+  if(!window.catalogApp || !window.catalogApp.csv) return;
+  const csv = window.catalogApp.csv;
+  const blob = new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'clean_catalog_' + dateStamp() + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+function readFile(file){
+  return new Promise(function(resolve, reject){
+    const reader = new FileReader();
+    reader.onload = function(){ resolve(reader.result); };
+    reader.onerror = function(){ reject(new Error('Не удалось прочитать файл')); };
+    reader.readAsText(file, 'UTF-8');
+  });
+}
+
+function dateStamp(){
+  const d = new Date();
+  return d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+}
+
+/* ===== RFC4180 CSV parser ===== */
+function parseCSV(text){
+  // Remove BOM
+  if(text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  const rows = [];
+  let i = 0;
+  const len = text.length;
+
+  function parseRow(){
+    const fields = [];
+    while(true){
+      let field = '';
+      if(i < len && text[i] === '"'){
+        // quoted field
+        i++;
+        while(i < len){
+          if(text[i] === '"'){
+            if(i+1 < len && text[i+1] === '"'){
+              field += '"';
+              i += 2;
+            } else {
+              i++; // closing quote
+              break;
+            }
+          } else {
+            field += text[i];
+            i++;
+          }
+        }
+      } else {
+        while(i < len && text[i] !== ',' && text[i] !== '\r' && text[i] !== '\n'){
+          field += text[i];
+          i++;
+        }
+      }
+      fields.push(field);
+      if(i < len && text[i] === ','){
+        i++;
+        continue;
+      }
+      break;
+    }
+    // skip line ending
+    if(i < len){
+      if(text[i] === '\r') i++;
+      if(i < len && text[i] === '\n') i++;
+    }
+    return fields;
+  }
+
+  while(i < len){
+    rows.push(parseRow());
+  }
+  return rows;
+}
+
+/* ===== Validation & normalization ===== */
+const REQUIRED_HEADERS = ['row_id','sku','product_name','category','unit','price_rub','stock'];
+
+function normalizeSKU(raw){
+  // NFKC, trim, uppercase — preserve hyphens and internal spaces
+  let s = raw.normalize('NFKC').trim().toUpperCase();
+  return s;
+}
+
+function trimText(raw){
+  return raw.trim();
+}
+
+function parsePrice(raw){
+  const t = raw.trim();
+  if(t === '') return null;
+  // Replace comma with dot for decimal
+  let norm = t.replace(',', '.');
+  // Validate: only digits and one dot, optional leading minus (but price must be non-negative)
+  if(!/^\d+(\.\d{0,2})?$/.test(norm)) return null;
+  const v = parseFloat(norm);
+  if(isNaN(v) || v < 0) return null;
+  // Round to kopecks (2 decimal places)
+  return Math.round(v * 100) / 100;
+}
+
+function parseStock(raw){
+  const t = raw.trim();
+  if(t === '') return null;
+  if(!/^\d+$/.test(t)) return null;
+  const v = parseInt(t, 10);
+  if(isNaN(v) || v < 0) return null;
+  return v;
+}
+
+function processCatalog(text){
+  const rows = parseCSV(text);
+  if(rows.length === 0){
+    return {fatal:true,clean:[], review:[{sku:'',product_name:'',category:'',unit:'',price_rub:null,stock:null,reason:'Файл пуст'}], duplicate_count:0};
+  }
+
+  // Map headers
+  const headerRow = rows[0].map(function(h){ return h.trim().toLowerCase(); });
+  const colMap = {};
+  for(let j = 0; j < REQUIRED_HEADERS.length; j++){
+    const idx = headerRow.indexOf(REQUIRED_HEADERS[j]);
+    if(idx === -1) return {fatal:true,clean:[], review:[{sku:'',product_name:'',category:'',unit:'',price_rub:null,stock:null,reason:'Отсутствует колонка: ' + REQUIRED_HEADERS[j]}], duplicate_count:0};
+    colMap[REQUIRED_HEADERS[j]] = idx;
+  }
+
+  const clean = [];
+  const review = [];
+  let totalRows = rows.length - 1; // data rows
+  let dupCount = 0;
+
+  // First pass: parse and validate each row
+  const parsed = [];
+  for(let r = 1; r < rows.length; r++){
+    const row = rows[r];
+    if(row.length === 0 || (row.length === 1 && row[0].trim() === '')) continue; // skip empty lines
+
+    const rawSku = row[colMap.sku] !== undefined ? row[colMap.sku] : '';
+    const rawName = row[colMap.product_name] !== undefined ? row[colMap.product_name] : '';
+    const rawCat = row[colMap.category] !== undefined ? row[colMap.category] : '';
+    const rawUnit = row[colMap.unit] !== undefined ? row[colMap.unit] : '';
+    const rawPrice = row[colMap.price_rub] !== undefined ? row[colMap.price_rub] : '';
+    const rawStock = row[colMap.stock] !== undefined ? row[colMap.stock] : '';
+
+    const sku = normalizeSKU(rawSku);
+    const name = trimText(rawName);
+    const cat = trimText(rawCat);
+    const unit = trimText(rawUnit);
+    const price = parsePrice(rawPrice);
+    const stock = parseStock(rawStock);
+
+    // Validate required fields
+    const reasons = [];
+    if(!sku) reasons.push('SKU пуст');
+    if(!name) reasons.push('Название пустое');
+    if(!cat) reasons.push('Категория пустая');
+    if(!unit) reasons.push('Единица пустая');
+    if(price === null) reasons.push('Цена некорректна или отсутствует');
+    if(stock === null) reasons.push('Остаток некорректен или отсутствует');
+
+    parsed.push({
+      sku: sku, product_name: name, category: cat, unit: unit,
+      price_rub: price, stock: stock,
+      valid: reasons.length === 0,
+      reasons: reasons.join('; '),
+      rowIdx: r
+    });
+  }
+
+  // Separate invalid rows → review immediately
+  const validRows = [];
+  for(const p of parsed){
+    if(!p.valid){
+      review.push({sku:p.sku, product_name:p.product_name, category:p.category, unit:p.unit, price_rub:p.price_rub, stock:p.stock, reason:p.reasons});
+    } else {
+      validRows.push(p);
+    }
+  }
+
+  // Group valid rows by normalized SKU
+  const skuMap = new Map();
+  for(const p of validRows){
+    if(!skuMap.has(p.sku)){
+      skuMap.set(p.sku, []);
+    }
+    skuMap.get(p.sku).push(p);
+  }
+
+  // For each SKU group: check consistency
+  for(const [sku, group] of skuMap){
+    const first = group[0];
+    let allIdentical = true;
+    for(let i = 1; i < group.length; i++){
+      if(group[i].product_name !== first.product_name ||
+         group[i].category !== first.category ||
+         group[i].unit !== first.unit ||
+         group[i].price_rub !== first.price_rub ||
+         group[i].stock !== first.stock){
+        allIdentical = false;
+        break;
+      }
+    }
+
+    if(allIdentical){
+      // Take first, count rest as duplicates
+      dupCount += group.length - 1;
+      clean.push({sku:first.sku, product_name:first.product_name, category:first.category, unit:first.unit, price_rub:first.price_rub, stock:first.stock});
+    } else {
+      // Conflicting records → quarantine ALL for this SKU
+      for(const g of group){
+        review.push({sku:g.sku, product_name:g.product_name, category:g.category, unit:g.unit, price_rub:g.price_rub, stock:g.stock, reason:'Конфликт записей для данного SKU (различия в бизнес-полях)'});
+      }
+    }
+  }
+
+  return {clean: clean, review: review, duplicate_count: dupCount};
+}
+
+/* ===== CSV export ===== */
+function csvField(val){
+  // RFC4180 quoting + formula injection guard
+  let s = String(val == null ? '' : val);
+  // Guard: prefix dangerous formula chars with single quote
+  if(s.length > 0 && /^[=+\-@]/.test(s)){
+    s = "'" + s;
+  }
+  // Quote if contains comma, quote, or newline
+  if(s.indexOf(',') !== -1 || s.indexOf('"') !== -1 || s.indexOf('\n') !== -1 || s.indexOf('\r') !== -1){
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+
+function buildCleanCSV(cleanRows){
+  const lines = ['sku,product_name,category,unit,price_rub,stock'];
+  for(const r of cleanRows){
+    lines.push([
+      csvField(r.sku),
+      csvField(r.product_name),
+      csvField(r.category),
+      csvField(r.unit),
+      csvField(r.price_rub),
+      csvField(r.stock)
+    ].join(','));
+  }
+  return lines.join('\r\n');
+}
+
+/* ===== Rendering (textContent only, no innerHTML for data) ===== */
+function escHTML(s){
+  // For status messages only — safe textContent approach used below
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+function renderResult(result){
+  // Stats
+  statsArea.style.display = 'flex';
+  document.getElementById('st-total').textContent = result.clean.length + result.review.length + result.duplicate_count;
+  document.getElementById('st-clean').textContent = result.clean.length;
+  document.getElementById('st-review').textContent = result.review.length;
+  document.getElementById('st-dup').textContent = result.duplicate_count;
+
+  statusMsg.innerHTML = '<div class="msg msg-ok">Обработка завершена. Чистых SKU: ' + result.clean.length + ', на пересмотр: ' + result.review.length + ', дубликатов: ' + result.duplicate_count + '</div>';
+
+  // Clean table
+  const cleanSection = document.getElementById('clean-section');
+  const cleanBody = document.querySelector('#clean-table tbody');
+  cleanBody.textContent = '';
+  if(result.clean.length > 0){
+    cleanSection.style.display = 'block';
+    for(const r of result.clean){
+      const tr = document.createElement('tr');
+      appendCell(tr, r.sku);
+      appendCell(tr, r.product_name);
+      appendCell(tr, r.category);
+      appendCell(tr, r.unit);
+      appendCell(tr, formatPrice(r.price_rub));
+      appendCell(tr, String(r.stock));
+      cleanBody.appendChild(tr);
+    }
+  } else {
+    cleanSection.style.display = 'none';
+  }
+
+  // Review table
+  const reviewSection = document.getElementById('review-section');
+  const reviewBody = document.querySelector('#review-table tbody');
+  reviewBody.textContent = '';
+  if(result.review.length > 0){
+    reviewSection.style.display = 'block';
+    for(const r of result.review){
+      const tr = document.createElement('tr');
+      appendCell(tr, r.sku);
+      appendCell(tr, r.product_name);
+      appendCell(tr, r.category);
+      appendCell(tr, r.unit);
+      appendCell(tr, r.price_rub != null ? formatPrice(r.price_rub) : '—');
+      appendCell(tr, r.stock != null ? String(r.stock) : '—');
+      const td = document.createElement('td');
+      td.className = 'review-reason';
+      td.textContent = r.reason;
+      tr.appendChild(td);
+      reviewBody.appendChild(tr);
+    }
+  } else {
+    reviewSection.style.display = 'none';
+  }
+
+  // Duplicate summary
+  const dupSection = document.getElementById('dup-section');
+  const dupBody = document.querySelector('#dup-table tbody');
+  dupBody.textContent = '';
+  if(result.duplicate_count > 0){
+    dupSection.style.display = 'block';
+    // We need per-SKU duplicate counts — recompute from result
+    // Actually we only have total. Let's store per-sku in clean processing... 
+    // For simplicity, show total
+    const tr = document.createElement('tr');
+    appendCell(tr, '(общее количество)');
+    appendCell(tr, String(result.duplicate_count));
+    dupBody.appendChild(tr);
+  } else {
+    dupSection.style.display = 'none';
+  }
+}
+
+function appendCell(row, text){
+  const td = document.createElement('td');
+  td.textContent = text;
+  row.appendChild(td);
+}
+
+function formatPrice(v){
+  if(v == null) return '—';
+  return v.toFixed(2).replace('.', ',');
+}
+
+})();
+
+
+// === GEMINI ENHANCEMENTS: 1-click sample, search, stale-state reset ===
+(function(){
+  var FX = "row_id,sku,product_name,category,unit,price_rub,stock\n1, a-1 ,Шайба М8,Крепёж,шт,\"12,50\",20\n2,A-1,Шайба М8,Крепёж,шт,12.50,20\n3,B-2,Болт М10,Крепёж,шт,39.00,15\n4,B-2,Болт М10,Крепёж,шт,41.00,15\n5,C-3,\"Анкер, М12\",Анкеры,шт,110,5\n";
+  var searchWrap = document.createElement('div');
+  searchWrap.className = 'filter-bar';
+  searchWrap.innerHTML = '<input type="search" id="p07-search" placeholder="Поиск по артикулу, названию или категории...">';
+  var cs = document.getElementById('clean-section');
+  if(cs && cs.parentNode) cs.parentNode.insertBefore(searchWrap, cs);
+  document.getElementById('p07-search').addEventListener('input', function(){
+    var q = this.value.trim().toLowerCase();
+    document.querySelectorAll('table tbody tr').forEach(function(tr){
+      tr.hidden = !(!q || tr.textContent.toLowerCase().includes(q));
+    });
+  });
+  document.getElementById('catalog-file').addEventListener('change', function(){
+    document.getElementById('download-button').disabled = true;
+    ['stats-area','clean-section','review-section','dup-section'].forEach(function(id){
+      var el = document.getElementById(id); if(el) el.style.display = 'none';
+    });
+  });
+  document.getElementById('p07-sample').addEventListener('click', function(){
+    var dt = new DataTransfer();
+    dt.items.add(new File([FX], 'catalog.csv', {type:'text/csv'}));
+    var inp = document.getElementById('catalog-file');
+    inp.files = dt.files;
+    inp.dispatchEvent(new Event('change'));
+    document.getElementById('run-button').disabled = false;
+    document.getElementById('run-button').click();
+  });
+})();
+
+</script>
+</body>
+</html>

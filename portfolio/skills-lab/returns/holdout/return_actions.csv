@@ -1,0 +1,7 @@
+request_id,order_id,sku,return_qty,status,reason,credit_cents
+P1,B1,AB,2,approved,within_policy,1400
+P2,B1,AB,2,review,quantity_exceeds_remaining,
+P3,B2,AB,5,review,condition_review,
+P4,B3,C,1,approved,within_policy,99
+P5,B9,C,1,review,unknown_or_invalid_order,
+P6,B3,AB,1,review,sku_mismatch,

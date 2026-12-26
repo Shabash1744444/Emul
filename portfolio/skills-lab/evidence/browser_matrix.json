@@ -1,0 +1,608 @@
+[
+  {
+    "id": "02",
+    "name": "sample",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "02-sample-1280.csv",
+      "bytes": 181,
+      "sha256": "db79982e4af382a09d0afefa6772fb60942fb39569c5f2a4fb82c96c36d50056"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.482
+  },
+  {
+    "id": "02",
+    "name": "holdout",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "02-holdout-1280.csv",
+      "bytes": 152,
+      "sha256": "6f1542991b7eaaa71451de3912819c9f36976b505ca3362ae4440c40e0a24b39"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.044
+  },
+  {
+    "id": "03",
+    "name": "sample",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "03-sample-1280.csv",
+      "bytes": 141,
+      "sha256": "1fb29b60ce9edf815fd487da196c25ea6e6ba35a1a9cdf601f4af6fcd3833146"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [
+      "Неверное число столбцов"
+    ],
+    "seconds": 1.447
+  },
+  {
+    "id": "03",
+    "name": "holdout",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "03-holdout-1280.csv",
+      "bytes": 169,
+      "sha256": "43ed75d46607071bae0eb2c51298a0271b37c2ff779b6bc9e875ba09848c9a71"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.022
+  },
+  {
+    "id": "03",
+    "name": "edge",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "03-edge-1280.csv",
+      "bytes": 142,
+      "sha256": "3a2cd1551a6ffce42bd963e14f84c13d920b407aac86072db34caf7accb3a829"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 0.912
+  },
+  {
+    "id": "04",
+    "name": "sample",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "04-sample-1280.csv",
+      "bytes": 55,
+      "sha256": "9ade5457f763eae44e33be06613356720cb64853b743fcd8dddc36b71e2dba2f"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.471
+  },
+  {
+    "id": "04",
+    "name": "holdout",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "04-holdout-1280.csv",
+      "bytes": 54,
+      "sha256": "651bf95b8f65ad2bacc8201d9c8b782ea5ca669383df6b1665e979f9d10851dd"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.259
+  },
+  {
+    "id": "05",
+    "name": "sample",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "05-sample-1280.csv",
+      "bytes": 135,
+      "sha256": "81365f05ff427ccecccbeb4648ae49d647790cb811a8091b76acec26cdf61cea"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [
+      "Ошибка обработки: Отсутствует колонка: line_id"
+    ],
+    "seconds": 1.443
+  },
+  {
+    "id": "05",
+    "name": "holdout",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "05-holdout-1280.csv",
+      "bytes": 1325,
+      "sha256": "14ee65bfa8edeccad2d268933a6c57630b64b56119c2591dc9286b9c2ee0d41f"
+    },
+    "pdf": 237005,
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.174
+  },
+  {
+    "id": "05",
+    "name": "edge",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "05-edge-1280.csv",
+      "bytes": 163,
+      "sha256": "963e86cbb7f830d5eca33be6b30e2294db95e93445cf64b9a2fec545f35a3081"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 0.921
+  },
+  {
+    "id": "06",
+    "name": "sample",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "06-sample-1280.csv",
+      "bytes": 294,
+      "sha256": "e50bf9685874e9b2381ff19d6113e1490d50471d6135de8d3479dd521b5cac79"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.42
+  },
+  {
+    "id": "06",
+    "name": "holdout",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "06-holdout-1280.csv",
+      "bytes": 386,
+      "sha256": "338c37e618666e7b3fff12117fce16429175acdbc6aa3348999ac8e9ad5f2068"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.006
+  },
+  {
+    "id": "07",
+    "name": "sample",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "07-sample-1280.csv",
+      "bytes": 143,
+      "sha256": "03088a595eb35a436949b82d41ed7d08540aa1a694158316374ee4f945f05eff"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.438
+  },
+  {
+    "id": "07",
+    "name": "holdout",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "07-holdout-1280.csv",
+      "bytes": 277,
+      "sha256": "b1d9156ac3620a1bd3aa474fb657a42f36df2b1f213308ac48a6d219ffb91b9e"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.026
+  },
+  {
+    "id": "08",
+    "name": "sample",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "08-sample-1280.csv",
+      "bytes": 315,
+      "sha256": "1e46455979438a3937cf8a88d9c4868169620b8926a38810593d6239a0e5ca41"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.546
+  },
+  {
+    "id": "08",
+    "name": "holdout",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "08-holdout-1280.csv",
+      "bytes": 432,
+      "sha256": "361c6b4218f337cdab827097b0c2fef5207245384a1dca6f52709baf5f49495a"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.135
+  },
+  {
+    "id": "09",
+    "name": "sample",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "09-sample-1280.csv",
+      "bytes": 129,
+      "sha256": "f378f94052138e24418106a75b13fc1b40a1b14fd842e3a0cd852b615be815de"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [
+      "Ошибка обработки: Отсутствует колонка: line_id"
+    ],
+    "seconds": 1.502
+  },
+  {
+    "id": "09",
+    "name": "holdout",
+    "width": 1280,
+    "noOverflow": true,
+    "export": {
+      "file": "09-holdout-1280.csv",
+      "bytes": 89,
+      "sha256": "e6bc198b4b689fb3fe50d3c095e67cdcf4b78378e6eef5fcc3ddf2b252de3138"
+    },
+    "pdf": 50439,
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.103
+  },
+  {
+    "id": "02",
+    "name": "sample",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "02-sample-390.csv",
+      "bytes": 181,
+      "sha256": "db79982e4af382a09d0afefa6772fb60942fb39569c5f2a4fb82c96c36d50056"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.417
+  },
+  {
+    "id": "02",
+    "name": "holdout",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "02-holdout-390.csv",
+      "bytes": 152,
+      "sha256": "6f1542991b7eaaa71451de3912819c9f36976b505ca3362ae4440c40e0a24b39"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 0.895
+  },
+  {
+    "id": "03",
+    "name": "sample",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "03-sample-390.csv",
+      "bytes": 141,
+      "sha256": "1fb29b60ce9edf815fd487da196c25ea6e6ba35a1a9cdf601f4af6fcd3833146"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [
+      "Неверное число столбцов"
+    ],
+    "seconds": 1.512
+  },
+  {
+    "id": "03",
+    "name": "holdout",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "03-holdout-390.csv",
+      "bytes": 169,
+      "sha256": "43ed75d46607071bae0eb2c51298a0271b37c2ff779b6bc9e875ba09848c9a71"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 0.892
+  },
+  {
+    "id": "03",
+    "name": "edge",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "03-edge-390.csv",
+      "bytes": 142,
+      "sha256": "3a2cd1551a6ffce42bd963e14f84c13d920b407aac86072db34caf7accb3a829"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 0.994
+  },
+  {
+    "id": "04",
+    "name": "sample",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "04-sample-390.csv",
+      "bytes": 55,
+      "sha256": "9ade5457f763eae44e33be06613356720cb64853b743fcd8dddc36b71e2dba2f"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.359
+  },
+  {
+    "id": "04",
+    "name": "holdout",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "04-holdout-390.csv",
+      "bytes": 54,
+      "sha256": "651bf95b8f65ad2bacc8201d9c8b782ea5ca669383df6b1665e979f9d10851dd"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.297
+  },
+  {
+    "id": "05",
+    "name": "sample",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "05-sample-390.csv",
+      "bytes": 135,
+      "sha256": "81365f05ff427ccecccbeb4648ae49d647790cb811a8091b76acec26cdf61cea"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [
+      "Ошибка обработки: Отсутствует колонка: line_id"
+    ],
+    "seconds": 1.509
+  },
+  {
+    "id": "05",
+    "name": "holdout",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "05-holdout-390.csv",
+      "bytes": 1325,
+      "sha256": "14ee65bfa8edeccad2d268933a6c57630b64b56119c2591dc9286b9c2ee0d41f"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 0.967
+  },
+  {
+    "id": "05",
+    "name": "edge",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "05-edge-390.csv",
+      "bytes": 163,
+      "sha256": "963e86cbb7f830d5eca33be6b30e2294db95e93445cf64b9a2fec545f35a3081"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 0.964
+  },
+  {
+    "id": "06",
+    "name": "sample",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "06-sample-390.csv",
+      "bytes": 294,
+      "sha256": "e50bf9685874e9b2381ff19d6113e1490d50471d6135de8d3479dd521b5cac79"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.373
+  },
+  {
+    "id": "06",
+    "name": "holdout",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "06-holdout-390.csv",
+      "bytes": 386,
+      "sha256": "338c37e618666e7b3fff12117fce16429175acdbc6aa3348999ac8e9ad5f2068"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 0.989
+  },
+  {
+    "id": "07",
+    "name": "sample",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "07-sample-390.csv",
+      "bytes": 143,
+      "sha256": "03088a595eb35a436949b82d41ed7d08540aa1a694158316374ee4f945f05eff"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.422
+  },
+  {
+    "id": "07",
+    "name": "holdout",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "07-holdout-390.csv",
+      "bytes": 277,
+      "sha256": "b1d9156ac3620a1bd3aa474fb657a42f36df2b1f213308ac48a6d219ffb91b9e"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 0.989
+  },
+  {
+    "id": "08",
+    "name": "sample",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "08-sample-390.csv",
+      "bytes": 315,
+      "sha256": "1e46455979438a3937cf8a88d9c4868169620b8926a38810593d6239a0e5ca41"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.503
+  },
+  {
+    "id": "08",
+    "name": "holdout",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "08-holdout-390.csv",
+      "bytes": 432,
+      "sha256": "361c6b4218f337cdab827097b0c2fef5207245384a1dca6f52709baf5f49495a"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.21
+  },
+  {
+    "id": "09",
+    "name": "sample",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "09-sample-390.csv",
+      "bytes": 129,
+      "sha256": "f378f94052138e24418106a75b13fc1b40a1b14fd842e3a0cd852b615be815de"
+    },
+    "resetBeforeRun": true,
+    "badInputExportBlocked": true,
+    "errors": [],
+    "dialogs": [
+      "Ошибка обработки: Отсутствует колонка: line_id"
+    ],
+    "seconds": 1.551
+  },
+  {
+    "id": "09",
+    "name": "holdout",
+    "width": 390,
+    "noOverflow": true,
+    "export": {
+      "file": "09-holdout-390.csv",
+      "bytes": 89,
+      "sha256": "e6bc198b4b689fb3fe50d3c095e67cdcf4b78378e6eef5fcc3ddf2b252de3138"
+    },
+    "errors": [],
+    "dialogs": [],
+    "seconds": 1.017
+  },
+  {
+    "id": "10",
+    "name": "review",
+    "width": 1280,
+    "noOverflow": true,
+    "summary": {
+      "total": "9",
+      "auto": "4",
+      "review": "5",
+      "photos": 9
+    },
+    "export": {
+      "file": "10-review-1280.csv",
+      "bytes": 213,
+      "sha256": "e6e4faad8d04219f83f50ee2b1122faa9f7b30ec7ddcfc6bd0364c75b46b6553"
+    },
+    "exportJson": {
+      "file": "10-review-1280.json",
+      "bytes": 5226,
+      "sha256": "eeb2f6e8750eb1861278dedf46ffd3759b6c22f2c4afc12a5d2d7437150d536a"
+    },
+    "reviewCards": 5,
+    "focusKept": true,
+    "badChecksumBlocked": true,
+    "goodChecksumEnabled": true,
+    "manualCount": "1",
+    "changedResets": true
+  },
+  {
+    "id": "10",
+    "name": "review",
+    "width": 390,
+    "noOverflow": true,
+    "summary": {
+      "total": "9",
+      "auto": "4",
+      "review": "5",
+      "photos": 9
+    },
+    "export": {
+      "file": "10-review-390.csv",
+      "bytes": 213,
+      "sha256": "e6e4faad8d04219f83f50ee2b1122faa9f7b30ec7ddcfc6bd0364c75b46b6553"
+    },
+    "exportJson": {
+      "file": "10-review-390.json",
+      "bytes": 5226,
+      "sha256": "eeb2f6e8750eb1861278dedf46ffd3759b6c22f2c4afc12a5d2d7437150d536a"
+    },
+    "reviewCards": 5,
+    "focusKept": true,
+    "badChecksumBlocked": true,
+    "goodChecksumEnabled": true,
+    "manualCount": "1",
+    "changedResets": true
+  }
+]

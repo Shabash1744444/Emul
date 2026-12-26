@@ -1,0 +1,5 @@
+﻿order_id,sku,status,shortage_qty,action
+E1,J1,at_risk,9,check_procurement
+E2,J1,at_risk,6,check_procurement
+E6,J5,overdue,4,check_procurement
+E7,J6,overdue,4,check_procurement

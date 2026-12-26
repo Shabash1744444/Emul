@@ -1,0 +1,4 @@
+﻿"line_id","sku","item_name","expected_qty","delivered_qty","damaged_qty","note"
+"P01","ST-9051","Гайка","20","18","1","lot=L-0264; source=holdout/label_04.jpg"
+"P02","ST-2608","Втулка","60","60","0","lot=L-8153; source=holdout/label_05.jpg"
+"P03","ST-7041","Фиксатор","10","13","0","lot=L-1980; source=holdout/label_09.jpg"

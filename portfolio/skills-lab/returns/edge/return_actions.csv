@@ -1,0 +1,11 @@
+request_id,order_id,sku,return_qty,status,reason,credit_cents
+E1,D2,Z,4,approved,within_policy,800
+E3,D2,Z,2,review,quantity_exceeds_remaining,
+E4,D2,Z,1,review,condition_review,
+E5,D1,Z,1,review,unknown_or_invalid_order,
+E8,D3,Y,1,review,condition_review,
+E9,D7,F,3,approved,within_policy,60
+E10,D6,F,1,review,unknown_or_invalid_order,
+E13,D4,Y,1,approved,within_policy,100
+E14,D5,Q,1,review,unknown_or_invalid_order,
+E15,D7,F,1,review,quantity_exceeds_remaining,

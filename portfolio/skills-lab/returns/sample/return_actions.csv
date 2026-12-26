@@ -1,0 +1,5 @@
+request_id,order_id,sku,return_qty,status,reason,credit_cents
+R1,A1,X1,2,approved,within_policy,3000
+R2,A1,X1,1,review,condition_review,
+R3,A2,X2,1,review,condition_review,
+R4,A3,X1,2,approved,within_policy,3000

@@ -1,0 +1,4 @@
+﻿row,line_id,status,accepted_qty,short_qty,excess_qty,damaged_qty
+1,P01,review,17,3,0,1
+2,P02,ok,60,0,0,0
+3,P03,review,13,0,3,0

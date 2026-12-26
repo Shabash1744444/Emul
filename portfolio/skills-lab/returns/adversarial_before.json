@@ -1,0 +1,24 @@
+[
+  {
+    "rc": 1,
+    "seconds": 0.0817,
+    "stderr": "error: /inputs/returns.csv header must be request_id,order_id,sku,return_qty,condition\n",
+    "case": "returns-malformed-fresh",
+    "files_remaining": [],
+    "pass_gate": true,
+    "scope": "same exact Qwen source; reused output directory is extra adversarial test"
+  },
+  {
+    "rc": 1,
+    "seconds": 0.0802,
+    "stderr": "error: /inputs/returns.csv header must be request_id,order_id,sku,return_qty,condition\n",
+    "case": "returns-malformed-reused",
+    "files_remaining": [
+      "return_actions.csv",
+      "sku_summary.csv",
+      "audit.json"
+    ],
+    "pass_gate": false,
+    "scope": "same exact Qwen source; reused output directory is extra adversarial test"
+  }
+]

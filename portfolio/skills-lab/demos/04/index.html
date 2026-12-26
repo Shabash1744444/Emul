@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Трёхсторонняя сверка — Accounts Payable</title>
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--border:#d8dee6;--border-soft:#e9eef4;--ink:#0f172a;--muted:#475569;--accent:#2563eb;--accent-h:#1d4ed8;--danger:#dc2626;--danger-bg:#fef2f2;--warn:#b45309;--warn-bg:#fffbeb;--ok:#047857;--ok-bg:#ecfdf5;--neutral:#475569;--neutral-bg:#f1f5f9;--radius:8px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);padding:16px}
+.wrap,header,.controls,.workspace,.footnote{max-width:1120px;margin-left:auto;margin-right:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+header h1,.wrap>h1{margin:0;font-size:20px;font-weight:650;letter-spacing:-.01em}
+.caption,.subtitle{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.preset-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
+.preset-btn,button{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{background:#f1f5f9;border-color:#cbd5e1}
+button:disabled{opacity:.45;cursor:not-allowed}
+#run-button,.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+#run-button:hover,.btn-primary:hover{background:var(--accent-h)}
+.controls,.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.card{display:block}
+.card h2{margin:0 0 10px;font-size:15px;font-weight:600}
+.field,.file-group{display:flex;flex-direction:column;gap:4px;min-width:160px;flex:1 1 180px}
+.field label,.file-group label{font-size:12px;font-weight:600;color:var(--muted)}
+input[type="file"],input[type="date"],input[type="search"],select{border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px;background:#fff;color:var(--ink);max-width:100%}
+.file-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card-row,.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.card-row>div,.summary-item,.summary .metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
+.summary table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.summary table td{padding:8px 12px;border-bottom:1px solid var(--border-soft)}
+.summary table td:last-child{text-align:right;font-weight:700}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button[aria-pressed="true"],.tab.active{background:#eff6ff;color:var(--accent);border-color:#bfdbfe;font-weight:600}
+.scroll-wrap,.table-wrap,.tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-soft);white-space:nowrap}
+th{background:#f8fafc;color:var(--muted);font-size:12px;font-weight:600;user-select:none}
+th.sortable{cursor:pointer}
+th.sortable:hover{color:var(--ink);background:#eef2f6}
+tr:hover td{background:#fafcff}
+tr.invalid-row td{background:#fef2f2}
+tr.urgent-row td{background:#fffbeb}
+.status-badge,.badge,.flag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:500}
+.status-overdue,.badge-invalid,.flag{background:var(--danger-bg);color:var(--danger)}
+.status-at_risk,.badge-order{background:var(--warn-bg);color:var(--warn)}
+.status-ok,.status-on_track,.status-completed,.badge-ok,.flag-ok{background:var(--ok-bg);color:var(--ok)}
+.status-overdelivered,.status-completed_late{background:var(--neutral-bg);color:var(--neutral)}
+.prio-high{background:var(--danger-bg);color:var(--danger)}
+.prio-med{background:var(--warn-bg);color:var(--warn)}
+.prio-low{background:var(--neutral-bg);color:var(--neutral)}
+.invalid-section,.review-section{background:var(--surface);border:1px solid #fecaca;border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.invalid-section h2,.review-section h2{margin:0 0 8px;font-size:14px;color:var(--danger)}
+.err-list{margin:0;padding-left:18px;font-size:13px;color:var(--ink)}
+.error-msg,.alert-err{color:var(--danger);font-size:13px;margin-top:8px;font-weight:500}
+.hidden{display:none!important}
+.footnote,.disclaimer,.note{font-size:12px;color:var(--muted);margin-top:8px;white-space:pre-line}
+@media(max-width:720px){
+  body{padding:10px}
+  .file-row{grid-template-columns:1fr}
+  .controls{flex-direction:column;align-items:stretch}
+  .controls button,.preset-bar button{width:100%;text-align:center}
+  th,td{padding:6px 8px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Трёхсторонняя сверка (заказ, приёмка, счёт)</h1>
+<p class="subtitle">Сверка заказа на закупку, приёмки товара и счёта поставщика. Все данные обрабатываются локально в браузере; ничего не отправляется по сети.</p>
+
+<div class="card">
+<h2>Загрузка файлов CSV</h2>
+<div class="file-row">
+<div class="file-group">
+<label for="po-file">orders.csv (заказы)</label>
+<input type="file" id="po-file" accept=".csv,.txt">
+</div>
+<div class="file-group">
+<label for="receipt-file">receipts.csv (приёмки)</label>
+<input type="file" id="receipt-file" accept=".csv,.txt">
+</div>
+<div class="file-group">
+<label for="invoice-file">invoices.csv (счета)</label>
+<input type="file" id="invoice-file" accept=".csv,.txt">
+</div>
+</div>
+<div class="actions">
+<button class="btn btn-primary" id="run-button">Сверить</button>
+<button class="btn btn-download" id="download-button" disabled>Скачать готовый CSV</button><button type="button" class="preset-btn" id="load-sample-btn">Загрузить пример (sample)</button>
+</div>
+<div id="error-area" class="error-msg"></div>
+</div>
+
+<div id="results-area">
+<div class="card">
+<h2>Итоги</h2>
+<div class="summary" id="summary-block"></div>
+</div>
+<div class="card">
+<h2>Результаты сверки</h2><div class="toolbar"><div class="tabs" id="inv-tabs"><button type="button" class="tab active" data-inv-filter="all">Все</button><button type="button" class="tab" data-inv-filter="match">Подтверждённые</button><button type="button" class="tab" data-inv-filter="review">Спорные (проверить)</button><button type="button" class="tab" data-inv-filter="missing_invoice">Нет счёта</button></div><input type="search" id="inv-search" placeholder="Поиск po_id, SKU или флага..."></div>
+<div class="tbl-wrap">
+<table id="results-table">
+<thead>
+<tr><th>Статус</th><th>po_id</th><th>line_id</th><th>SKU</th><th>Готово к оплате (₽)</th><th>Флаги / замечания</th></tr>
+</thead>
+<tbody id="results-body"></tbody>
+</table>
+</div>
+<p class="note" id="dedup-note"></p>
+<div class="disclaimer">Результат — машинная сверка, не платёжное поручение. Перед оплатой требуется ручная проверка оператором.</div>
+</div>
+</div>
+
+<script>
+"use strict";
+
+/* ===== BOM stripping (U+FEFF) ===== */
+function stripBOM(s){return s.charCodeAt(0)===0xFEFF?s.slice(1):s}
+
+/* ===== RFC 4180 CSV parser ===== */
+function parseCSV(text){
+  text=stripBOM(text);
+  const rows=[];
+  let i=0;
+  const len=text.length;
+  function parseRow(){
+    const fields=[];
+    while(true){
+      let field="";
+      if(i<len&&text[i]==='"'){
+        i++;
+        while(i<len){
+          if(text[i]==='"'){
+            if(i+1<len&&text[i+1]==='"'){field+='"';i+=2}
+            else{i++;break}
+          }else{field+=text[i];i++}
+        }
+      }else{
+        while(i<len&&text[i]!==','&&text[i]!=='\r'&&text[i]!=='\n'){field+=text[i];i++}
+      }
+      fields.push(field);
+      if(i<len&&text[i]===','){i++;continue}
+      break;
+    }
+    if(i<len){
+      if(text[i]==='\r')i++;
+      if(i<len&&text[i]==='\n')i++;
+    }
+    return fields;
+  }
+  while(i<len){
+    /* skip blank lines */
+    if(text[i]==='\r'&&i+1<len&&text[i+1]==='\n'){i+=2;continue}
+    if(text[i]==='\n'){i++;continue}
+    rows.push(parseRow());
+  }
+  return rows;
+}
+
+function headerIndex(headers,expected){
+  const map={};
+  for(let j=0;j<headers.length;j++){
+    const h=headers[j].trim().toLowerCase();
+    const idx=expected.indexOf(h);
+    if(idx>=0)map[h]=j;
+  }
+  return map;
+}
+
+/* ===== Numeric validators ===== */
+function parseNonNegInt(s){
+  const t=s.trim();
+  if(t==="")return null;
+  if(!/^\d+$/.test(t))return null;
+  const n=parseInt(t,10);
+  return(n>=0)?n:null;
+}
+
+function parseDecimal(s){
+  const t=s.trim();
+  if(t==="")return null;
+  if(!/^-?\d+(\.\d+)?$/.test(t))return null;
+  const n=parseFloat(t);
+  return isFinite(n)?n:null;
+}
+
+/* ===== Round to kopecks (2 decimal places) ===== */
+function roundKopecks(n){
+  return Math.round(n*100)/100;
+}
+
+/* ===== Formula injection guard for CSV output ===== */
+function csvSafe(s){
+  const t=String(s);
+  if(/^[=+\-@]/.test(t))return"'"+t;
+  return t;
+}
+
+function csvEscape(s){
+  const t=csvSafe(String(s));
+  if(t.indexOf(',')>=0||t.indexOf('"')>=0||t.indexOf('\n')>=0||t.indexOf('\r')>=0){
+    return'"'+t.replace(/"/g,'""')+'"';
+  }
+  return t;
+}
+
+/* ===== Duplicate handling per source file ===== */
+function collectDuplicates(rows, hdrMap, keyCols, dedupNotes, quarantinedKeys){
+  const map={};
+  for(const row of rows){
+    const po_id=row[hdrMap[keyCols[0]]].trim();
+    const line_id=row[hdrMap[keyCols[1]]].trim();
+    if(!po_id||!line_id)continue;
+    const key=po_id+"|"+line_id;
+    /* trimmed values for comparison */
+    const vals=keyCols.map(c=>row[hdrMap[c]].trim());
+    if(quarantinedKeys.has(key)){
+      dedupNotes.push("Строка для ключа "+key+" пропущена (ключ уже в карантине).");
+      continue;
+    }
+    if(!map[key]){
+      map[key]={vals:vals, row:row};
+      continue;
+    }
+    /* duplicate found — compare trimmed values */
+    const existing=map[key].vals;
+    let identical=true;
+    for(let f=0;f<vals.length;f++){if(vals[f]!==existing[f]){identical=false;break}}
+    if(identical){
+      dedupNotes.push("Идентичный дубликат для ключа "+key+" — строки помещены в карантин для проверки.");
+    }else{
+      dedupNotes.push("Конфликтующий дубликат для ключа "+key+" — все строки этого ключа помещены в карантин.");
+    }
+    quarantinedKeys.add(key);
+    delete map[key];
+  }
+  return map;
+}
+
+/* ===== Main processing ===== */
+function processData(poText,rcText,invText){
+  const poRows=parseCSV(poText);
+  const rcRows=parseCSV(rcText);
+  const invRows=parseCSV(invText);
+
+  if(poRows.length<2||rcRows.length<2||invRows.length<2){
+    document.getElementById('error-area').textContent="Один из файлов пуст или не содержит заголовков.";
+    return;
+  }
+
+  const poHdr=headerIndex(poRows[0],["po_id","line_id","sku","ordered_qty","unit_net_rub","vat_percent"]);
+  const rcHdr=headerIndex(rcRows[0],["po_id","line_id","sku","received_qty"]);
+  const invHdr=headerIndex(invRows[0],["po_id","line_id","sku","invoiced_qty","unit_net_rub","vat_percent","gross_rub"]);
+
+  /* Validate headers exist */
+  for(const[h,expected] of [[poHdr,["po_id","line_id","sku","ordered_qty","unit_net_rub","vat_percent"]],
+                             [rcHdr,["po_id","line_id","sku","received_qty"]],
+                             [invHdr,["po_id","line_id","sku","invoiced_qty","unit_net_rub","vat_percent","gross_rub"]]]){
+    for(const e of expected){if(!(e in h)){document.getElementById('error-area').textContent="Отсутствует колонка: "+e;return}}
+  }
+
+  const dedupNotes=[];
+  const quarantinedKeys=new Set();
+
+  const orders=collectDuplicates(poRows.slice(1),poHdr,["po_id","line_id","sku","ordered_qty","unit_net_rub","vat_percent"],dedupNotes,quarantinedKeys);
+  const receipts=collectDuplicates(rcRows.slice(1),rcHdr,["po_id","line_id","sku","received_qty"],dedupNotes,quarantinedKeys);
+  const invoices=collectDuplicates(invRows.slice(1),invHdr,["po_id","line_id","sku","invoiced_qty","unit_net_rub","vat_percent","gross_rub"],dedupNotes,quarantinedKeys);
+
+  /* Union of PO and invoice keys */
+  const allKeys=new Set();
+  for(const k in orders)allKeys.add(k);
+  for(const k in invoices)allKeys.add(k);
+
+  const results=[];
+
+  for(const key of allKeys){
+    const[po_id,line_id]=key.split("|");
+    const flags=[];
+    let status="match";
+    let ready_gross_rub=null;
+    let sku="";
+
+    /* Quarantined (duplicate conflict) */
+    if(quarantinedKeys.has(key)){
+      flags.push("duplicate_conflict");
+      status="review";
+      results.push({po_id,line_id,status,ready_gross_rub:null,flags,sku});
+      continue;
+    }
+
+    const poEntry=orders[key];
+    const rcEntry=receipts[key];
+    const invEntry=invoices[key];
+
+    /* Missing order */
+    if(!poEntry){
+      flags.push("missing_order");
+      status="review";
+      results.push({po_id,line_id,status,ready_gross_rub:null,flags,sku});
+      continue;
+    }
+
+    const poVals=poEntry.vals;
+    sku=poVals[2]; /* sku */
+    const orderedQty=parseNonNegInt(poVals[3]);
+    const poUnitNet=parseDecimal(poVals[4]);
+    const poVat=parseDecimal(poVals[5]);
+
+    let invalidNumeric=false;
+    if(orderedQty===null||poUnitNet===null||poVat===null){invalidNumeric=true}
+
+    /* Receipt check */
+    let receivedQty=null;
+    if(!rcEntry){
+      flags.push("missing_receipt");
+      status="review";
+    }else{
+      const rcVals=rcEntry.vals;
+      const rcSku=rcVals[2];
+      if(rcSku!==sku){flags.push("sku_mismatch");status="review"}
+      receivedQty=parseNonNegInt(rcVals[3]);
+      if(receivedQty===null){invalidNumeric=true}
+    }
+
+    /* Invoice check */
+    if(!invEntry){
+      flags.push("missing_invoice");
+      status="missing_invoice";
+      results.push({po_id,line_id,status,ready_gross_rub:null,flags,sku});
+      continue;
+    }
+
+    const invVals=invEntry.vals;
+    const invSku=invVals[2];
+    if(invSku!==sku){flags.push("sku_mismatch");status="review"}
+    const invoicedQty=parseNonNegInt(invVals[3]);
+    const invUnitNet=parseDecimal(invVals[4]);
+    const invVat=parseDecimal(invVals[5]);
+    const invGross=parseDecimal(invVals[6]);
+
+    if(invoicedQty===null||invUnitNet===null||invVat===null||invGross===null){invalidNumeric=true}
+
+    if(flags.includes("sku_mismatch")){
+      status="review";
+      results.push({po_id,line_id,status,ready_gross_rub:null,flags,sku});
+      continue;
+    }
+
+    if(invalidNumeric){
+      flags.push("invalid_numeric");
+      status="review";
+      results.push({po_id,line_id,status,ready_gross_rub:null,flags,sku});
+      continue;
+    }
+
+    /* Price/VAT match */
+    if(invUnitNet!==poUnitNet||invVat!==poVat){
+      flags.push("price_mismatch");
+      status="review";
+      results.push({po_id,line_id,status,ready_gross_rub:null,flags,sku});
+      continue;
+    }
+
+    /* Quantity checks */
+    if(invoicedQty<=0){
+      flags.push("qty_exceeds_received");
+      status="review";
+      results.push({po_id,line_id,status,ready_gross_rub:null,flags,sku});
+      continue;
+    }
+    if(receivedQty!==null&&invoicedQty>receivedQty){
+      flags.push("qty_exceeds_received");
+      status="review";
+      results.push({po_id,line_id,status,ready_gross_rub:null,flags,sku});
+      continue;
+    }
+    if(invoicedQty>orderedQty){
+      flags.push("qty_exceeds_ordered");
+      status="review";
+      results.push({po_id,line_id,status,ready_gross_rub:null,flags,sku});
+      continue;
+    }
+
+    /* Gross check */
+    const expectedGross=roundKopecks(invoicedQty*invUnitNet*(100+invVat)/100);
+    if(Math.abs(invGross-expectedGross)>0.005){
+      flags.push("gross_mismatch");
+      status="review";
+      results.push({po_id,line_id,status,ready_gross_rub:null,flags,sku});
+      continue;
+    }
+
+    /* Match */
+    ready_gross_rub=expectedGross;
+    results.push({po_id,line_id,status:"match",ready_gross_rub:ready_gross_rub,flags,sku});
+  }
+
+  /* Sort by po_id, line_id */
+  results.sort((a,b)=>a.po_id.localeCompare(b.po_id)||a.line_id.localeCompare(b.line_id));
+
+  renderResults(results,dedupNotes);
+}
+
+function renderResults(results,dedupNotes){
+  const area=document.getElementById('results-area');
+  area.style.display="block";
+
+  let matchCount=0,reviewCount=0,missingCount=0,totalReady=0;
+  for(const r of results){
+    if(r.status==="match"){matchCount++;totalReady+=r.ready_gross_rub||0}
+    else if(r.status==="review")reviewCount++;
+    else missingCount++;
+  }
+
+  const sumBlock=document.getElementById('summary-block');
+  sumBlock.textContent="";
+  function addSummary(cls,val,lbl){
+    const d=document.createElement('div');d.className="summary-item "+cls;
+    const v=document.createElement('div');v.className="val";v.textContent=String(val);
+    const l=document.createElement('div');l.className="lbl";l.textContent=lbl;
+    d.appendChild(v);d.appendChild(l);sumBlock.appendChild(d);
+  }
+  addSummary("s-match",matchCount,"Сверено");
+  addSummary("s-review",reviewCount,"На проверку");
+  addSummary("s-missing",missingCount,"Нет счёта");
+  addSummary("",totalReady.toFixed(2)+" ₽","Готово к оплате");
+
+  const tbody=document.getElementById('results-body');
+  tbody.textContent="";
+  for(const r of results){
+    const tr=document.createElement('tr');
+    tr.className="status-"+r.status;
+    const statusLabel=r.status==="match"?"Сверено":r.status==="review"?"Проверить":"Нет счёта";
+    const tdStatus=document.createElement('td');tdStatus.textContent=statusLabel;
+    const tdPo=document.createElement('td');tdPo.textContent=r.po_id;
+    const tdLine=document.createElement('td');tdLine.textContent=r.line_id;
+    const tdSku=document.createElement('td');tdSku.textContent=r.sku||"—";
+    const tdGross=document.createElement('td');tdGross.textContent=r.ready_gross_rub!==null?r.ready_gross_rub.toFixed(2):"—";
+    const tdFlags=document.createElement('td');
+    if(r.flags.length===0){
+      const sp=document.createElement('span');sp.className="flag flag-ok";sp.textContent="OK";tdFlags.appendChild(sp);
+    }else{
+      for(const f of r.flags){
+        const sp=document.createElement('span');sp.className="flag";sp.textContent=f;tdFlags.appendChild(sp);
+      }
+    }
+    tr.appendChild(tdStatus);tr.appendChild(tdPo);tr.appendChild(tdLine);tr.appendChild(tdSku);tr.appendChild(tdGross);tr.appendChild(tdFlags);
+    tbody.appendChild(tr);
+  }
+
+  const noteEl=document.getElementById('dedup-note');
+  noteEl.textContent=dedupNotes.length>0?dedupNotes.join("\n"):"";
+
+  const dlBtn=document.getElementById('download-button');
+  dlBtn.disabled=(matchCount===0);
+
+  window.invoiceApp={
+    result:{results},
+    csv:buildReadyCSV(results)
+  };
+}
+
+function buildReadyCSV(results){
+  const matched=results.filter(r=>r.status==="match");
+  let csv="\uFEFFpo_id,line_id,sku,ready_gross_rub\n";
+  for(const r of matched){
+    csv+=csvEscape(r.po_id)+","+csvEscape(r.line_id)+","+csvEscape(r.sku||"")+","+csvSafe(String(r.ready_gross_rub.toFixed(2)))+"\n";
+  }
+  return csv;
+}
+
+function downloadCSV(){
+  if(!window.invoiceApp)return;
+  const csv=window.invoiceApp.csv;
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download="ready_to_pay.csv";
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('run-button').addEventListener('click',function(){
+  const errArea=document.getElementById('error-area');
+  errArea.textContent="";
+  document.getElementById('results-area').style.display="none";
+  document.getElementById('download-button').disabled=true;
+
+  const poFile=document.getElementById('po-file').files[0];
+  const rcFile=document.getElementById('receipt-file').files[0];
+  const invFile=document.getElementById('invoice-file').files[0];
+
+  if(!poFile||!rcFile||!invFile){
+    errArea.textContent="Загрузите все три файла CSV.";
+    return;
+  }
+
+  const readers=[
+    new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error("Ошибка чтения orders.csv"));r.readAsText(poFile,"UTF-8")}),
+    new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error("Ошибка чтения receipts.csv"));r.readAsText(rcFile,"UTF-8")}),
+    new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error("Ошибка чтения invoices.csv"));r.readAsText(invFile,"UTF-8")})
+  ];
+
+  Promise.all(readers).then(([poText,rcText,invText])=>{
+    try{processData(poText,rcText,invText)}catch(e){errArea.textContent="Ошибка обработки: "+e.message}
+  }).catch(e=>{errArea.textContent=e.message});
+});
+
+document.getElementById('download-button').addEventListener('click',downloadCSV);
+
+
+// === GEMINI ENHANCEMENTS: 1-click sample, filter tabs (confirmed vs disputed), search, stale reset ===
+(function(){
+  var P04_FX = {"orders": "po_id,line_id,sku,ordered_qty,unit_net_rub,vat_percent\nP1,1,A-01,10,100.00,20\nP1,2,A-02,8,50.00,20\nP1,3,A-03,4,150.00,0\n", "receipts": "po_id,line_id,sku,received_qty\nP1,1,A-01,10\nP1,2,A-02,4\nP1,3,A-03,4\n", "invoices": "po_id,line_id,sku,invoiced_qty,unit_net_rub,vat_percent,gross_rub\nP1,1,A-01,10,100.00,20,1200.00\nP1,2,A-02,8,50.00,20,480.00\nP1,3,A-03,4,160.00,0,640.00\n"};
+  var invFilter = 'all';
+  function applyInvFilter(){
+    var q = (document.getElementById('inv-search').value || '').trim().toLowerCase();
+    document.querySelectorAll('#results-body tr').forEach(function(tr){
+      var cls = tr.className || '';
+      var matchStatus = (invFilter === 'all') ||
+        (invFilter === 'match' && cls.includes('status-match')) ||
+        (invFilter === 'review' && cls.includes('status-review')) ||
+        (invFilter === 'missing_invoice' && cls.includes('status-missing_invoice'));
+      var matchQ = !q || tr.textContent.toLowerCase().includes(q);
+      tr.hidden = !(matchStatus && matchQ);
+    });
+  }
+  document.querySelectorAll('[data-inv-filter]').forEach(function(b){
+    b.addEventListener('click', function(){
+      invFilter = b.dataset.invFilter;
+      document.querySelectorAll('[data-inv-filter]').forEach(function(x){ x.classList.toggle('active', x===b); });
+      applyInvFilter();
+    });
+  });
+  document.getElementById('inv-search').addEventListener('input', applyInvFilter);
+
+  function clearStale(){
+    window.invoiceApp = null;
+    document.getElementById('results-area').style.display = 'none';
+    document.getElementById('download-button').disabled = true;
+    document.getElementById('error-area').textContent = '';
+  }
+  ['po-file','receipt-file','invoice-file'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', clearStale);
+  });
+
+  document.getElementById('load-sample-btn').addEventListener('click', function(){
+    clearStale();
+    var setF = function(id, content, name){
+      var dt = new DataTransfer();
+      dt.items.add(new File([content], name, {type:'text/csv'}));
+      document.getElementById(id).files = dt.files;
+    };
+    setF('po-file', P04_FX.orders, 'orders.csv');
+    setF('receipt-file', P04_FX.receipts, 'receipts.csv');
+    setF('invoice-file', P04_FX.invoices, 'invoices.csv');
+    document.getElementById('run-button').click();
+  });
+})();
+
+</script>
+</body>
+</html>

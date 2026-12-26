@@ -1,0 +1,5 @@
+﻿row,line_id,status,accepted_qty,short_qty,excess_qty,damaged_qty
+6,constructor,ok,0,0,0,0
+7,EDGE007,ok,0,0,0,0
+8,EDGE008,review,0,1,0,0
+9,EDGE009,review,4,0,1,0

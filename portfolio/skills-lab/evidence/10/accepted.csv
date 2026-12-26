@@ -1,0 +1,5 @@
+﻿source_file,sku,lot,qty,printed_check
+holdout/label_04.jpg,ST-9051,L-0264,18,84
+holdout/label_05.jpg,ST-2608,L-8153,60,28
+holdout/label_09.jpg,ST-7041,L-1980,13,27
+sample/label_01.jpg,ST-4827,L-1936,24,41

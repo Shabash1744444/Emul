@@ -1,0 +1,4 @@
+{
+  "old": "    ind, outd = a.input, a.output\n    spath = os.path.join(ind, \"sales.csv\")",
+  "new": "    ind, outd = a.input, a.output\n    if os.path.realpath(ind) == os.path.realpath(outd):\n        fail(\"--output must not be the same directory as --input\")\n    if os.path.islink(outd):\n        fail(\"--output must be a real directory, not a symlink\")\n    if os.path.exists(outd):\n        if not os.path.isdir(outd):\n            fail(\"--output must be a directory path\")\n        if os.listdir(outd):\n            fail(\"--output directory must be empty; existing results are never overwritten or deleted\")\n    spath = os.path.join(ind, \"sales.csv\")"
+}

@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Заказы и запасы — сверка дефицита и пополнения</title>
+<style>
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --border: #d8dee6;
+  --border-soft: #e9eef4;
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --ok: #047857;
+  --ok-bg: #ecfdf5;
+  --neutral: #475569;
+  --neutral-bg: #f1f5f9;
+  --radius: 8px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+.app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.title-block h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.title-block p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.import-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+.file-slot {
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  background: #fafbfc;
+}
+.file-slot label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.file-slot input[type="file"] {
+  width: 100%;
+  font-size: 12px;
+}
+.file-slot .file-meta {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.alert {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  border: 1px solid;
+}
+.alert.error { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+.alert.info { background: var(--neutral-bg); color: var(--muted); border-color: var(--border); }
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi .val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+.kpi .val.danger { color: var(--danger); }
+.kpi .val.warn { color: var(--warn); }
+.kpi .val.ok { color: var(--ok); }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+}
+.tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.tab:hover { background: #f1f5f9; color: var(--ink); }
+.tab.active { background: #eff6ff; color: var(--accent); border-color: #bfdbfe; font-weight: 600; }
+.badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 4px;
+  background: var(--neutral-bg);
+  color: var(--neutral);
+}
+.badge.danger { background: var(--danger-bg); color: var(--danger); }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.controls-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+input[type="search"], select {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  background: #fff;
+  color: var(--ink);
+}
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  white-space: nowrap;
+}
+th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 12px;
+}
+tr:hover td { background: #fafcff; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.danger { background: var(--danger-bg); color: var(--danger); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.hidden { display: none !important; }
+.empty { padding: 18px; text-align: center; color: var(--muted); font-size: 13px; }
+.disclaimer {
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+@media (max-width: 720px) {
+  .app { padding: 10px; }
+  .import-grid { grid-template-columns: 1fr; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .toolbar { width: 100%; }
+  .toolbar .btn { flex: 1 1 auto; text-align: center; }
+  th, td { padding: 6px 8px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title-block">
+      <h1>Заказы и запасы</h1>
+      <p>Сверка дефицита открытых заказов с рекомендациями пополнения. Без автозаказа и гарантии сроков.</p>
+    </div>
+    <div class="toolbar" id="presetBar">
+      <button class="btn active" data-preset="sample">Пример</button>
+      <button class="btn" data-preset="holdout">Новый набор</button>
+      <button class="btn" data-preset="edge">Контрпример</button>
+      <button class="btn" id="toggleImportBtn">Свои CSV</button>
+    </div>
+  </header>
+
+  <section class="panel hidden" id="importPanel">
+    <div class="controls" style="margin-bottom:4px">
+      <strong>Загрузка трёх CSV-файлов (UTF-8)</strong>
+      <button class="btn primary" id="runCustomBtn" disabled>Рассчитать</button>
+    </div>
+    <div class="import-grid">
+      <div class="file-slot">
+        <label for="fOrders">1. orders.csv</label>
+        <input type="file" id="fOrders" accept=".csv,text/csv">
+        <div class="file-meta" id="mOrders">Не выбран</div>
+      </div>
+      <div class="file-slot">
+        <label for="fExc">2. order_exceptions.csv</label>
+        <input type="file" id="fExc" accept=".csv,text/csv">
+        <div class="file-meta" id="mExc">Не выбран</div>
+      </div>
+      <div class="file-slot">
+        <label for="fStock">3. replenishment.csv</label>
+        <input type="file" id="fStock" accept=".csv,text/csv">
+        <div class="file-meta" id="mStock">Не выбран</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="errorBox" class="alert error hidden"></div>
+
+  <div class="kpi-row" id="kpiRow">
+    <div class="kpi"><div class="label">Артикулов в итоге</div><div class="val" id="kSku">0</div></div>
+    <div class="kpi"><div class="label">Нехватка / нет реком.</div><div class="val danger" id="kGap">0</div></div>
+    <div class="kpi"><div class="label">Действий по заказам</div><div class="val" id="kOrd">0</div></div>
+    <div class="kpi"><div class="label">Спорных строк</div><div class="val warn" id="kDispute">0</div></div>
+  </div>
+
+  <section class="panel">
+    <div class="tabs" id="tabBar">
+      <button class="tab active" data-tab="sku">Артикулы (SKU) <span class="badge" id="bSku">0</span></button>
+      <button class="tab" data-tab="orders">Заказы <span class="badge" id="bOrd">0</span></button>
+      <button class="tab" data-tab="disputes">Очередь разбора <span class="badge danger" id="bDisp">0</span></button>
+      <button class="tab" data-tab="audit">Аудит</button>
+    </div>
+
+    <!-- TAB: SKU -->
+    <div id="tab-sku">
+      <div class="controls">
+        <div class="controls-left">
+          <input type="search" id="skuSearch" placeholder="Поиск артикула...">
+          <select id="skuStateFilter">
+            <option value="">Все состояния</option>
+            <option value="quantity_gap">Нехватка по количеству</option>
+            <option value="no_recommendation_data">Нет данных рекомендации</option>
+            <option value="quantity_only_covers">Количество покрывает дефицит</option>
+            <option value="stock_only">Только предложение по запасам</option>
+          </select>
+        </div>
+        <button class="btn" id="expSkuBtn">Экспорт sku_actions.csv</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Артикул</th>
+              <th class="num">Дефицит заказов</th>
+              <th class="num">Рекомендация закупки</th>
+              <th>Сопоставление</th>
+            </tr>
+          </thead>
+          <tbody id="skuBody"></tbody>
+        </table>
+      </div>
+      <div class="disclaimer">Рекомендация закупки показана один раз на артикул и не суммируется с дефицитом заказов. Отсутствие рекомендации не означает наличие товара на складе.</div>
+    </div>
+
+    <!-- TAB: ORDERS -->
+    <div id="tab-orders" class="hidden">
+      <div class="controls">
+        <div class="controls-left">
+          <input type="search" id="ordSearch" placeholder="Поиск заказа или SKU...">
+          <select id="ordActionFilter">
+            <option value="">Все действия</option>
+            <option value="check_procurement">Проверить закупку</option>
+            <option value="expedite_order">Ускорить отгрузку</option>
+            <option value="review_delivery">Проверить доставку</option>
+          </select>
+        </div>
+        <button class="btn" id="expOrdBtn">Экспорт order_actions.csv</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Заказ</th>
+              <th>Артикул</th>
+              <th>Статус</th>
+              <th class="num">Дефицит</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody id="ordBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: DISPUTES -->
+    <div id="tab-disputes" class="hidden">
+      <div class="controls">
+        <span style="font-size:13px;color:var(--muted)">Строки, отклонённые проверкой целостности и не попавшие в расчёт.</span>
+      </div>
+      <div id="disputesContent"></div>
+    </div>
+
+    <!-- TAB: AUDIT -->
+    <div id="tab-audit" class="hidden">
+      <div class="controls">
+        <strong style="font-size:13px">Контроль источников (SHA-256)</strong>
+        <button class="btn" id="expAuditBtn">Экспорт audit.json</button>
+      </div>
+      <div id="auditContent"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const FIXTURES = {"sample":{"orders.csv":"﻿order_id,sku,ordered_qty,promised_date,allocated_qty\r\nA1,X1,10,2026-12-24,9\r\nA2,X2,8,2026-12-26,1\r\nA3,X3,12,2026-12-28,2\r\nA4,X4,3,2026-12-20,0\r\nA5,X5,5,2026-12-24,5\r\nA6,X6,5,2026-12-31,5\r\nDUP,X7,3,2026-12-30,0\r\nDUP,X7,4,2026-12-30,1\r\n","order_exceptions.csv":"﻿row,order_id,status,delivered_qty,remaining_qty,shortage_qty,days_overdue\r\n1,A1,overdue,6,4,0,2\r\n3,A3,at_risk,0,12,10,0\r\n4,A4,overdelivered,4,0,0,0\r\n5,A5,completed_late,5,0,0,0\r\n","replenishment.csv":"﻿row,sku,status,available,lead_need,target,shortfall,suggested_qty,urgent\n2,X3,order,0,5,12,12,12,true\n5,Z9,order,0,4,6,6,6,true"},"holdout":{"orders.csv":"﻿order_id,sku,ordered_qty,promised_date,allocated_qty\r\nB1,W1,4,2026-12-26,0\r\nB2,W2,20,2026-12-27,20\r\nB3,W3,10,2026-12-28,2\r\nB4,W4,9,2026-12-16,0\r\nB5,W5,4,2026-02-30,2\r\nB6,W6,1.5,2026-12-30,0\r\nconstructor,K1,4,2026-12-30,4\r\nB7,W7,3,2026-12-10,1\r\n B8 ,W8,4,2026-12-30,2\r\n","order_exceptions.csv":"﻿row,order_id,status,delivered_qty,remaining_qty,shortage_qty,days_overdue\r\n3,B3,at_risk,3,7,5,0\r\n4,B4,overdue,0,9,9,10\r\n8,B7,completed_late,3,0,0,0\r\n","replenishment.csv":"﻿row,sku,status,available,lead_need,target,shortfall,suggested_qty,urgent\n2,W3,order,0,2,4,4,4,true\n3,W5,order,0,10,20,20,20,true"},"edge":{"orders.csv":"﻿order_id,sku,ordered_qty,promised_date,allocated_qty\r\nE1,J1,10,2026-12-26,1\r\nE2,J1,8,2026-12-26,1\r\nE3,J2,4,2026-12-25,0\r\nE4,J3,3,2026-12-25,0\r\nE5,J4,3,2026-12-25,0\r\nE6,J5,5,2026-12-25,1\r\nE7,J6,4,2026-12-25,0\r\nE8,J7,2,2026-12-25,0\r\n E8 ,J7,2,2026-12-25,0\r\n","order_exceptions.csv":"﻿row,order_id,status,delivered_qty,remaining_qty,shortage_qty,days_overdue\r\n1,E1,at_risk,0,10,9,0\r\n2,E2,at_risk,1,7,6,0\r\n3,E3,overdue,0,4,4,1\r\n3, E3 ,overdue,0,4,4,1\r\n5,E4,overdue,0,3,3,1\r\n5,E5,overdue,1.5,3,3,1\r\n6,E6,overdue,0,5,4,1\r\n7,E7,overdue,0,4,4,1\r\n8,E8,overdue,0,2,2,1\r\n","replenishment.csv":"﻿row,sku,status,available,lead_need,target,shortfall,suggested_qty,urgent\r\n1,J1,order,0,3,12,12,12,true\r\n2,J5,order,0,3,5,5,5,true\r\n3,J6,order,0,3,3,3,3,true\r\n4, J6 ,order,0,3,3,3,3,true\r\n5,UNRELATED,order,0,1,1,1,1,true\r\n"}};
+
+// === ENGINE START (verified in Node.js against chain.py) ===
+const ChainEngine = (() => {
+  const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
+  const NONNEG_INT_RE = /^(?:0|[1-9][0-9]*)$/;
+  const MAX_VAL = 1000000;
+  const VALID_STATUSES = new Set(['overdue', 'at_risk', 'overdelivered', 'completed_late']);
+  const MASTER_FIELDS = ['order_id', 'sku', 'ordered_qty', 'promised_date', 'allocated_qty'];
+  const EXCEPTION_FIELDS = ['row', 'order_id', 'status', 'delivered_qty', 'remaining_qty', 'shortage_qty', 'days_overdue'];
+  const STOCK_FIELDS = ['row', 'sku', 'status', 'available', 'lead_need', 'target', 'shortfall', 'suggested_qty', 'urgent'];
+
+  function parseCSV(text) {
+    if (typeof text !== 'string') return { headers: [], rows: [] };
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    const records = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQuotes) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else { inQuotes = false; }
+        } else {
+          field += c;
+        }
+      } else {
+        if (c === '"') { inQuotes = true; }
+        else if (c === ',') { row.push(field); field = ''; }
+        else if (c === '\r') {
+          if (text[i + 1] === '\n') i++;
+          row.push(field); records.push(row); row = []; field = '';
+        } else if (c === '\n') {
+          row.push(field); records.push(row); row = []; field = '';
+        } else {
+          field += c;
+        }
+      }
+    }
+    if (field.length > 0 || row.length > 0) {
+      row.push(field);
+      records.push(row);
+    }
+    if (records.length === 0) return { headers: [], rows: [] };
+    const headers = records[0];
+    const rows = [];
+    for (let i = 1; i < records.length; i++) {
+      const rec = records[i];
+      if (rec.length === 1 && rec[0] === '' && i === records.length - 1) continue;
+      const obj = {};
+      for (let j = 0; j < headers.length; j++) {
+        obj[headers[j]] = j < rec.length ? rec[j] : undefined;
+      }
+      if (rec.length > headers.length) {
+        obj['__extra__'] = rec.slice(headers.length);
+      }
+      rows.push(obj);
+    }
+    return { headers, rows };
+  }
+
+  function arraysEqual(a, b) {
+    return a.length === b.length && a.every((v, i) => v === b[i]);
+  }
+
+  function isValidId(val) {
+    return typeof val === 'string' && ID_RE.test(val);
+  }
+
+  function parseIntStrict(val) {
+    if (typeof val !== 'string' || !NONNEG_INT_RE.test(val)) return null;
+    const n = Number(val);
+    return Number.isSafeInteger(n) && n >= 0 && n <= MAX_VAL ? n : null;
+  }
+
+  function parseMaster(rows) {
+    const trimmedMap = new Map();
+    rows.forEach((r, idx) => {
+      const tid = (r.order_id || '').trim();
+      if (!trimmedMap.has(tid)) trimmedMap.set(tid, []);
+      trimmedMap.get(tid).push(idx);
+    });
+    const dups = new Set();
+    for (const [tid, list] of trimmedMap.entries()) {
+      if (list.length > 1) dups.add(tid);
+    }
+    const valid = new Map();
+    const errors = [];
+    rows.forEach((r, idx) => {
+      const data_row = idx + 1;
+      const raw_oid = r.order_id || '';
+      const tid = raw_oid.trim();
+      if (dups.has(tid)) { errors.push({ data_row, reason: 'duplicate_trimmed_order_id', raw_id: raw_oid }); return; }
+      if (r.__extra__ !== undefined) { errors.push({ data_row, reason: 'extra_fields', raw_id: raw_oid }); return; }
+      if (r.order_id === undefined || r.sku === undefined || r.ordered_qty === undefined || r.allocated_qty === undefined) {
+        errors.push({ data_row, reason: 'missing_fields', raw_id: raw_oid }); return;
+      }
+      if (!isValidId(raw_oid)) { errors.push({ data_row, reason: 'invalid_order_id', raw_id: raw_oid }); return; }
+      const raw_sku = r.sku || '';
+      if (!isValidId(raw_sku)) { errors.push({ data_row, reason: 'invalid_sku', raw_id: raw_oid }); return; }
+      const ordered_qty = parseIntStrict(r.ordered_qty);
+      if (ordered_qty === null || ordered_qty <= 0) { errors.push({ data_row, reason: 'invalid_ordered_qty', raw_id: raw_oid }); return; }
+      const allocated_qty = parseIntStrict(r.allocated_qty);
+      if (allocated_qty === null) { errors.push({ data_row, reason: 'invalid_allocated_qty', raw_id: raw_oid }); return; }
+      valid.set(raw_oid, {
+        order_id: raw_oid, sku: raw_sku, ordered_qty, allocated_qty,
+        promised_date: r.promised_date || '', data_row
+      });
+    });
+    return { valid, errors };
+  }
+
+  function parseExceptions(rows, validOrders) {
+    const trimmedMap = new Map();
+    rows.forEach((r, idx) => {
+      const tid = (r.order_id || '').trim();
+      if (!trimmedMap.has(tid)) trimmedMap.set(tid, []);
+      trimmedMap.get(tid).push(idx);
+    });
+    const dups = new Set();
+    for (const [tid, list] of trimmedMap.entries()) {
+      if (list.length > 1) dups.add(tid);
+    }
+    const valid = [];
+    const rejected = [];
+    const rejectedDetails = [];
+    const reject = (data_row, raw_id, reason) => {
+      rejected.push(data_row);
+      rejectedDetails.push({ data_row, raw_id, reason });
+    };
+    rows.forEach((r, idx) => {
+      const data_row = idx + 1;
+      const raw_oid = r.order_id || '';
+      const tid = raw_oid.trim();
+      if (dups.has(tid)) { reject(data_row, raw_oid, 'Дубликат order_id'); return; }
+      if (r.__extra__ !== undefined) { reject(data_row, raw_oid, 'Лишние колонки'); return; }
+      for (const k of EXCEPTION_FIELDS) {
+        if (r[k] === undefined) { reject(data_row, raw_oid, 'Недостаточно колонок'); return; }
+      }
+      if (!isValidId(raw_oid)) { reject(data_row, raw_oid, 'Некорректный order_id'); return; }
+      if (!validOrders.has(raw_oid)) { reject(data_row, raw_oid, 'Заказ не найден или отклонён в orders.csv'); return; }
+      const excRow = parseIntStrict(r.row);
+      if (excRow === null || excRow <= 0 || excRow > MAX_VAL) { reject(data_row, raw_oid, 'Некорректный номер строки row'); return; }
+      const master = validOrders.get(raw_oid);
+      if (excRow !== master.data_row) { reject(data_row, raw_oid, `Несовпадение строки (указано ${excRow}, в orders.csv — ${master.data_row})`); return; }
+      const status = r.status || '';
+      if (!VALID_STATUSES.has(status)) { reject(data_row, raw_oid, `Недопустимый статус: ${status}`); return; }
+      const delivered_qty = parseIntStrict(r.delivered_qty);
+      const remaining_qty = parseIntStrict(r.remaining_qty);
+      const shortage_qty = parseIntStrict(r.shortage_qty);
+      const days_overdue = parseIntStrict(r.days_overdue);
+      if (delivered_qty === null || remaining_qty === null || shortage_qty === null || days_overdue === null) {
+        reject(data_row, raw_oid, 'Некорректные числовые поля'); return;
+      }
+      const expectedRemaining = Math.max(0, master.ordered_qty - delivered_qty);
+      if (remaining_qty !== expectedRemaining) { reject(data_row, raw_oid, `Остаток ${remaining_qty} не сходится с расчётным ${expectedRemaining}`); return; }
+      const expectedShortage = Math.max(0, remaining_qty - master.allocated_qty);
+      if (shortage_qty !== expectedShortage) { reject(data_row, raw_oid, `Дефицит ${shortage_qty} не сходится с расчётным ${expectedShortage}`); return; }
+      if (status === 'overdue' && !(remaining_qty > 0 && days_overdue > 0)) { reject(data_row, raw_oid, 'Статус overdue требует остаток > 0 и просрочку > 0'); return; }
+      if (status === 'at_risk' && !(shortage_qty > 0 && days_overdue === 0)) { reject(data_row, raw_oid, 'Статус at_risk требует дефицит > 0 и просрочку = 0'); return; }
+      if (status === 'overdelivered' && !(delivered_qty > master.ordered_qty && days_overdue === 0)) { reject(data_row, raw_oid, 'Статус overdelivered требует поставку > заказа'); return; }
+      if (status === 'completed_late' && !(delivered_qty === master.ordered_qty && days_overdue === 0)) { reject(data_row, raw_oid, 'Статус completed_late требует полную поставку и просрочку = 0'); return; }
+      valid.push({ order_id: raw_oid, sku: master.sku, status, shortage_qty, delivered_qty, remaining_qty, days_overdue });
+    });
+    return { valid, rejected, rejectedDetails };
+  }
+
+  function parseStock(rows) {
+    const trimmedMap = new Map();
+    rows.forEach((r, idx) => {
+      const tid = (r.sku || '').trim();
+      if (!trimmedMap.has(tid)) trimmedMap.set(tid, []);
+      trimmedMap.get(tid).push(idx);
+    });
+    const dups = new Set();
+    for (const [tid, list] of trimmedMap.entries()) {
+      if (list.length > 1) dups.add(tid);
+    }
+    const valid = new Map();
+    const rejected = [];
+    const rejectedDetails = [];
+    const reject = (data_row, raw_id, reason) => {
+      rejected.push(data_row);
+      rejectedDetails.push({ data_row, raw_id, reason });
+    };
+    rows.forEach((r, idx) => {
+      const data_row = idx + 1;
+      const raw_sku = r.sku || '';
+      const tid = raw_sku.trim();
+      if (dups.has(tid)) { reject(data_row, raw_sku, 'Дубликат SKU'); return; }
+      if (!isValidId(raw_sku)) { reject(data_row, raw_sku, 'Некорректный SKU'); return; }
+      if ((r.status || '') !== 'order') { reject(data_row, raw_sku, `Статус "${r.status || ''}" не равен order`); return; }
+      const suggested_qty = parseIntStrict(r.suggested_qty);
+      if (suggested_qty === null || suggested_qty <= 0) { reject(data_row, raw_sku, 'Рекомендуемое количество <= 0 или некорректно'); return; }
+      valid.set(raw_sku, { sku: raw_sku, suggested_qty });
+    });
+    return { valid, rejected, rejectedDetails };
+  }
+
+  function run(ordersText, exceptionsText, stockText) {
+    const headerErrors = [];
+    const mParsed = parseCSV(ordersText);
+    let validOrders = new Map();
+    let masterErrors = [];
+    if (!arraysEqual(mParsed.headers, MASTER_FIELDS)) {
+      headerErrors.push('orders.csv: неверный заголовок. Ожидается: ' + MASTER_FIELDS.join(', '));
+      masterErrors.push({ reason: 'invalid_header', file: 'orders.csv' });
+    } else {
+      const res = parseMaster(mParsed.rows);
+      validOrders = res.valid;
+      masterErrors = res.errors;
+    }
+
+    const eParsed = parseCSV(exceptionsText);
+    let validExceptions = [], rejectedExceptionRows = [], rejectedExceptionDetails = [];
+    if (!arraysEqual(eParsed.headers, EXCEPTION_FIELDS)) {
+      headerErrors.push('order_exceptions.csv: неверный заголовок. Ожидается: ' + EXCEPTION_FIELDS.join(', '));
+    } else {
+      const res = parseExceptions(eParsed.rows, validOrders);
+      validExceptions = res.valid;
+      rejectedExceptionRows = res.rejected;
+      rejectedExceptionDetails = res.rejectedDetails;
+    }
+
+    const sParsed = parseCSV(stockText);
+    let validStock = new Map(), rejectedStockRows = [], rejectedStockDetails = [];
+    if (!arraysEqual(sParsed.headers, STOCK_FIELDS)) {
+      headerErrors.push('replenishment.csv: неверный заголовок. Ожидается: ' + STOCK_FIELDS.join(', '));
+    } else {
+      const res = parseStock(sParsed.rows);
+      validStock = res.valid;
+      rejectedStockRows = res.rejected;
+      rejectedStockDetails = res.rejectedDetails;
+    }
+
+    const order_actions = validExceptions.map(exc => {
+      let action = 'expedite_order';
+      if (exc.status === 'overdelivered' || exc.status === 'completed_late') action = 'review_delivery';
+      else if (exc.shortage_qty > 0) action = 'check_procurement';
+      return {
+        order_id: exc.order_id,
+        sku: exc.sku,
+        status: exc.status,
+        shortage_qty: exc.shortage_qty,
+        action
+      };
+    });
+
+    const shortageBySku = new Map();
+    for (const exc of validExceptions) {
+      shortageBySku.set(exc.sku, (shortageBySku.get(exc.sku) || 0) + exc.shortage_qty);
+    }
+    const skuSet = new Set(validStock.keys());
+    for (const [sku, total] of shortageBySku.entries()) {
+      if (total > 0) skuSet.add(sku);
+    }
+    const sortedSkus = Array.from(skuSet).sort();
+    const sku_actions = sortedSkus.map(sku => {
+      const shortage = shortageBySku.get(sku) || 0;
+      const rec = validStock.get(sku);
+      const rec_qty = rec ? rec.suggested_qty : null;
+      let state = 'quantity_gap';
+      if (shortage === 0) state = 'stock_only';
+      else if (rec_qty === null) state = 'no_recommendation_data';
+      else if (rec_qty >= shortage) state = 'quantity_only_covers';
+      return {
+        sku,
+        open_order_shortage: shortage,
+        recommendation_qty: rec_qty,
+        state
+      };
+    });
+
+    return {
+      headerErrors,
+      order_actions,
+      sku_actions,
+      audit: {
+        rejected_exception_rows: rejectedExceptionRows,
+        rejected_stock_rows: rejectedStockRows,
+        master_errors: masterErrors.map(e => e.data_row ? { data_row: e.data_row, reason: e.reason } : e),
+        disclaimer: 'This output contains quantity comparisons only. It does not constitute a procurement decision, does not guarantee delivery dates, and does not imply that absence of a stock recommendation means stock is sufficient. Recommended quantities may already include known demand; order deficits are never added to recommendations. No automatic purchase order is generated.'
+      },
+      disputes: {
+        masterErrors,
+        rejectedExceptionDetails,
+        rejectedStockDetails
+      },
+      counts: {
+        ordersRows: mParsed.rows.length,
+        excRows: eParsed.rows.length,
+        stockRows: sParsed.rows.length
+      }
+    };
+  }
+
+  return { run, parseCSV };
+})();
+// === ENGINE END ===
+
+// Pure-JS SHA-256 for offline file:// audit
+function sha256(str) {
+  const bytes = str instanceof Uint8Array ? str : new TextEncoder().encode(str);
+  const K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const bitLen = bytes.length * 8;
+  const padLen = ((bytes.length + 9 + 63) & ~63);
+  const buf = new Uint8Array(padLen);
+  buf.set(bytes);
+  buf[bytes.length] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+  dv.setUint32(padLen - 4, bitLen >>> 0, false);
+  const W = new Uint32Array(64);
+  for (let i = 0; i < padLen; i += 64) {
+    for (let t = 0; t < 16; t++) W[t] = dv.getUint32(i + t * 4, false);
+    for (let t = 16; t < 64; t++) {
+      const s0 = ((W[t-15] >>> 7) | (W[t-15] << 25)) ^ ((W[t-15] >>> 18) | (W[t-15] << 14)) ^ (W[t-15] >>> 3);
+      const s1 = ((W[t-2] >>> 17) | (W[t-2] << 15)) ^ ((W[t-2] >>> 19) | (W[t-2] << 13)) ^ (W[t-2] >>> 10);
+      W[t] = (W[t-16] + s0 + W[t-7] + s1) >>> 0;
+    }
+    let [a,b,c,d,e,f,g,h] = H;
+    for (let t = 0; t < 64; t++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0;
+      d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+    H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+  }
+  return H.map(x => x.toString(16).padStart(8, '0')).join('');
+}
+
+const STATE_LABELS = {
+  quantity_only_covers: ['Количество покрывает дефицит', 'ok'],
+  quantity_gap: ['Нехватка по количеству', 'danger'],
+  no_recommendation_data: ['Нет данных рекомендации', 'warn'],
+  stock_only: ['Только предложение по запасам', 'neutral']
+};
+const STATUS_LABELS = {
+  overdue: ['Просрочен', 'danger'],
+  at_risk: ['Под риском', 'warn'],
+  overdelivered: ['Перепоставка', 'neutral'],
+  completed_late: ['Закрыт с задержкой', 'neutral']
+};
+const ACTION_LABELS = {
+  check_procurement: 'Проверить закупку',
+  expedite_order: 'Ускорить отгрузку',
+  review_delivery: 'Проверить доставку'
+};
+const MASTER_REASON_RU = {
+  duplicate_trimmed_order_id: 'Дубликат order_id',
+  missing_fields: 'Недостаточно колонок',
+  extra_fields: 'Лишние колонки',
+  invalid_order_id: 'Некорректный order_id',
+  invalid_sku: 'Некорректный SKU',
+  invalid_ordered_qty: 'Некорректное количество заказа',
+  invalid_allocated_qty: 'Некорректный резерв',
+  invalid_header: 'Неверный заголовок файла'
+};
+
+let currentResult = null;
+let currentSources = null;
+let customFiles = { orders: null, exc: null, stock: null };
+const fileVersions={orders:0,exc:0,stock:0};
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function downloadText(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function toCSV(headers, rows) {
+  const escapeCell = v => {
+    const s = v === null || v === undefined ? '' : String(v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const lines = [headers.join(',')];
+  for (const r of rows) lines.push(headers.map(h => escapeCell(r[h])).join(','));
+  return '\uFEFF' + lines.join('\r\n') + '\r\n';
+}
+
+function resetFilters() {
+  document.getElementById('skuSearch').value = '';
+  document.getElementById('skuStateFilter').value = '';
+  document.getElementById('ordSearch').value = '';
+  document.getElementById('ordActionFilter').value = '';
+}
+
+function loadDataset(ordersText, excText, stockText, label, importedHashes=null) {
+  // Complete state reset before computing
+  currentResult = null;
+  currentSources = null;
+  resetFilters();
+
+  const res = ChainEngine.run(ordersText, excText, stockText);
+  const hashes = importedHashes || {
+    'orders.csv': sha256(ordersText),
+    'order_exceptions.csv': sha256(excText),
+    'replenishment.csv': sha256(stockText)
+  };
+  res.audit.source_sha256 = hashes;
+  currentResult = res;
+  currentSources = { label, hashes };
+
+  const errBox = document.getElementById('errorBox');
+  if (res.headerErrors.length > 0) {
+    errBox.innerHTML = '<strong>Ошибки формата файлов:</strong><br>' + res.headerErrors.map(esc).join('<br>');
+    errBox.classList.remove('hidden');
+  } else {
+    errBox.classList.add('hidden');
+    errBox.textContent = '';
+  }
+
+  const gapCount = res.sku_actions.filter(x => x.state === 'quantity_gap' || x.state === 'no_recommendation_data').length;
+  const disputeCount = res.disputes.masterErrors.length + res.disputes.rejectedExceptionDetails.length + res.disputes.rejectedStockDetails.length;
+
+  document.getElementById('kSku').textContent = res.sku_actions.length;
+  document.getElementById('kGap').textContent = gapCount;
+  document.getElementById('kOrd').textContent = res.order_actions.length;
+  document.getElementById('kDispute').textContent = disputeCount;
+  document.getElementById('bSku').textContent = res.sku_actions.length;
+  document.getElementById('bOrd').textContent = res.order_actions.length;
+  document.getElementById('bDisp').textContent = disputeCount;
+
+  renderSku();
+  renderOrders();
+  renderDisputes();
+  renderAudit();
+  for(const id of ['expSkuBtn','expOrdBtn'])document.getElementById(id).disabled=res.headerErrors.length>0;
+  document.getElementById('expAuditBtn').disabled=false;
+}
+
+function renderSku() {
+  const q = document.getElementById('skuSearch').value.trim().toLowerCase();
+  const st = document.getElementById('skuStateFilter').value;
+  const tbody = document.getElementById('skuBody');
+  const rows = (currentResult?.sku_actions || []).filter(r => {
+    if (st && r.state !== st) return false;
+    if (q && !r.sku.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="4" class="empty">Нет строк по текущему фильтру</td></tr>';
+    return;
+  }
+  tbody.innerHTML = rows.map(r => {
+    const [label, cls] = STATE_LABELS[r.state] || [r.state, 'neutral'];
+    return `<tr>
+      <td><strong>${esc(r.sku)}</strong></td>
+      <td class="num">${r.open_order_shortage}</td>
+      <td class="num">${r.recommendation_qty === null ? '—' : r.recommendation_qty}</td>
+      <td><span class="pill ${cls}">${esc(label)}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderOrders() {
+  const q = document.getElementById('ordSearch').value.trim().toLowerCase();
+  const act = document.getElementById('ordActionFilter').value;
+  const tbody = document.getElementById('ordBody');
+  const rows = (currentResult?.order_actions || []).filter(r => {
+    if (act && r.action !== act) return false;
+    if (q && !r.order_id.toLowerCase().includes(q) && !r.sku.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty">Нет заказов по текущему фильтру</td></tr>';
+    return;
+  }
+  tbody.innerHTML = rows.map(r => {
+    const [sLabel, sCls] = STATUS_LABELS[r.status] || [r.status, 'neutral'];
+    return `<tr>
+      <td><strong>${esc(r.order_id)}</strong></td>
+      <td>${esc(r.sku)}</td>
+      <td><span class="pill ${sCls}">${esc(sLabel)}</span></td>
+      <td class="num">${r.shortage_qty}</td>
+      <td>${esc(ACTION_LABELS[r.action] || r.action)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderDisputes() {
+  const el = document.getElementById('disputesContent');
+  const d = currentResult?.disputes;
+  if (!d) { el.innerHTML = ''; return; }
+  const total = d.masterErrors.length + d.rejectedExceptionDetails.length + d.rejectedStockDetails.length;
+  if (total === 0) {
+    el.innerHTML = '<div class="empty">Спорных или отклонённых строк нет.</div>';
+    return;
+  }
+  let html = '';
+  const block = (title, items, mapFn) => {
+    if (!items.length) return '';
+    return `<h3 style="font-size:13px;margin:10px 0 6px">${esc(title)} (${items.length})</h3>
+      <div class="table-wrap"><table><thead><tr><th>Строка</th><th>Идентификатор</th><th>Причина</th></tr></thead><tbody>
+      ${items.map(mapFn).join('')}</tbody></table></div>`;
+  };
+  html += block('orders.csv — ошибки мастер-таблицы', d.masterErrors, x =>
+    `<tr><td class="num">${x.data_row || '—'}</td><td class="mono">${esc(x.raw_id || x.file || '—')}</td><td>${esc(MASTER_REASON_RU[x.reason] || x.reason)}</td></tr>`);
+  html += block('order_exceptions.csv — отклонённые строки', d.rejectedExceptionDetails, x =>
+    `<tr><td class="num">${x.data_row}</td><td class="mono">${esc(x.raw_id || '—')}</td><td>${esc(x.reason)}</td></tr>`);
+  html += block('replenishment.csv — отклонённые строки', d.rejectedStockDetails, x =>
+    `<tr><td class="num">${x.data_row}</td><td class="mono">${esc(x.raw_id || '—')}</td><td>${esc(x.reason)}</td></tr>`);
+  el.innerHTML = html;
+}
+
+function renderAudit() {
+  const el = document.getElementById('auditContent');
+  if (!currentResult || !currentSources) return;
+  const h = currentSources.hashes;
+  const c = currentResult.counts;
+  el.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Файл</th><th class="num">Строк</th><th>SHA-256 (байты источника)</th></tr></thead>
+        <tbody>
+          <tr><td>orders.csv</td><td class="num">${c.ordersRows}</td><td class="mono">${h['orders.csv']}</td></tr>
+          <tr><td>order_exceptions.csv</td><td class="num">${c.excRows}</td><td class="mono">${h['order_exceptions.csv']}</td></tr>
+          <tr><td>replenishment.csv</td><td class="num">${c.stockRows}</td><td class="mono">${h['replenishment.csv']}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="disclaimer"><strong>Набор:</strong> ${esc(currentSources.label)}. Сопоставление выполняется только по количеству; автоматическая закупка и гарантия даты поставки не выполняются.</div>
+  `;
+}
+
+// Presets
+document.querySelectorAll('#presetBar [data-preset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#presetBar [data-preset]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const key = btn.dataset.preset;
+    const fx = FIXTURES[key];
+    loadDataset(fx['orders.csv'], fx['order_exceptions.csv'], fx['replenishment.csv'], btn.textContent);
+  });
+});
+
+document.getElementById('toggleImportBtn').addEventListener('click', () => {
+  document.getElementById('importPanel').classList.toggle('hidden');
+});
+
+function invalidateImport(){
+  currentResult=null;currentSources=null;resetFilters();
+  for(const id of ['kSku','kGap','kOrd','kDispute','bSku','bOrd','bDisp'])document.getElementById(id).textContent='0';
+  for(const id of ['expSkuBtn','expOrdBtn','expAuditBtn','runCustomBtn'])document.getElementById(id).disabled=true;
+  const e=document.getElementById('errorBox');e.classList.add('hidden');e.textContent='';
+  document.getElementById('auditContent').textContent='';renderSku();renderOrders();renderDisputes();
+}
+function bindFile(inputId,metaId,slot){
+  document.getElementById(inputId).addEventListener('change',async e=>{
+    const f=e.target.files[0], generation=++fileVersions[slot];
+    customFiles[slot]=null;invalidateImport();
+    const meta=document.getElementById(metaId);
+    if(!f){meta.textContent='Не выбран';return;}
+    try{
+      const data=new Uint8Array(await f.arrayBuffer());
+      const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(data);
+      if(generation!==fileVersions[slot])return;
+      customFiles[slot]={text,hash:sha256(data)};meta.textContent=f.name+' ('+f.size+' Б)';
+    }catch(err){if(generation===fileVersions[slot])meta.textContent='Ошибка чтения UTF-8';}
+    document.getElementById('runCustomBtn').disabled=!Object.values(customFiles).every(Boolean);
+  });
+}
+bindFile('fOrders', 'mOrders', 'orders');
+bindFile('fExc', 'mExc', 'exc');
+bindFile('fStock', 'mStock', 'stock');
+
+document.getElementById('runCustomBtn').addEventListener('click', () => {
+  if (!(customFiles.orders && customFiles.exc && customFiles.stock)) return;
+  document.querySelectorAll('#presetBar [data-preset]').forEach(b => b.classList.remove('active'));
+  loadDataset(customFiles.orders.text,customFiles.exc.text,customFiles.stock.text,'Пользовательские CSV',{'orders.csv':customFiles.orders.hash,'order_exceptions.csv':customFiles.exc.hash,'replenishment.csv':customFiles.stock.hash});
+});
+
+// Tabs
+document.querySelectorAll('#tabBar .tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#tabBar .tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const name = tab.dataset.tab;
+    ['sku', 'orders', 'disputes', 'audit'].forEach(id => {
+      document.getElementById('tab-' + id).classList.toggle('hidden', id !== name);
+    });
+  });
+});
+
+document.getElementById('skuSearch').addEventListener('input', renderSku);
+document.getElementById('skuStateFilter').addEventListener('change', renderSku);
+document.getElementById('ordSearch').addEventListener('input', renderOrders);
+document.getElementById('ordActionFilter').addEventListener('change', renderOrders);
+
+document.getElementById('expSkuBtn').addEventListener('click', () => {
+  if (!currentResult || currentResult.headerErrors.length) return;
+  downloadText('sku_actions.csv', toCSV(['sku','open_order_shortage','recommendation_qty','state'], currentResult.sku_actions), 'text/csv;charset=utf-8');
+});
+document.getElementById('expOrdBtn').addEventListener('click', () => {
+  if (!currentResult || currentResult.headerErrors.length) return;
+  downloadText('order_actions.csv', toCSV(['order_id','sku','status','shortage_qty','action'], currentResult.order_actions), 'text/csv;charset=utf-8');
+});
+document.getElementById('expAuditBtn').addEventListener('click', () => {
+  if (!currentResult) return;
+  downloadText('audit.json', JSON.stringify(currentResult.audit, null, 2), 'application/json;charset=utf-8');
+});
+
+// Initial load
+loadDataset(FIXTURES.sample['orders.csv'], FIXTURES.sample['order_exceptions.csv'], FIXTURES.sample['replenishment.csv'], 'Пример');
+</script>
+</body>
+</html>

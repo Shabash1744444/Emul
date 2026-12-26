@@ -1,0 +1,6 @@
+﻿row,job_id,resource,status,start_day,start_minute,finish_day,finish_minute,late_days,name
+1,A3,CUT,ok,2,20,2,370,0,Комплект A3
+2,A1,CUT,late,1,100,2,20,1,Комплект A1
+3,A2,CUT,ok,1,0,1,100,0,Комплект A2
+4,P1,PACK,ok,1,0,1,240,0,Упаковка
+5,P2,PACK,late,2,0,3,10,1,Два дня

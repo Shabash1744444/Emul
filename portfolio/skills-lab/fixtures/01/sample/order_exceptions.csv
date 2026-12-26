@@ -1,0 +1,5 @@
+﻿row,order_id,status,delivered_qty,remaining_qty,shortage_qty,days_overdue
+1,A1,overdue,6,4,0,2
+3,A3,at_risk,0,12,10,0
+4,A4,overdelivered,4,0,0,0
+5,A5,completed_late,5,0,0,0

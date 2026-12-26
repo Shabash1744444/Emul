@@ -1,0 +1,2167 @@
+{
+  "schema": "studio.skills-lab/1.0",
+  "updated": "2026-12-27",
+  "scope": {
+    "ru": "Учебные синтетические данные, локальная практика на рабочем ПК. Публикуемый кейс не обещает готовность к ERP.",
+    "en": "Synthetic training data, local workstation practice. This case does not claim ERP readiness."
+  },
+  "metrics": {
+    "business_demos": 10,
+    "browser_exports_01_to_09": 54,
+    "csv_exports_02_to_09": 36,
+    "cli_byte_matches": 15,
+    "viewports": [
+      1280,
+      390
+    ],
+    "return_tests": 6,
+    "pack_snapshot": {
+      "sha256": "090ff1b6e461b70275821b9aac06f1c287094d4f1a96ac923e5be21f340cdb28",
+      "entries": 131,
+      "excluded": 9,
+      "mode": "draft",
+      "verified_entries": 0,
+      "crc_checked": true,
+      "content_entries": 122
+    }
+  },
+  "directions": {
+    "orders": {
+      "ru": "Заказы и запасы",
+      "en": "Orders & inventory"
+    },
+    "finance": {
+      "ru": "Счета и маржа",
+      "en": "Invoice & margin"
+    },
+    "documents": {
+      "ru": "Документы и приёмка",
+      "en": "Documents & receiving"
+    },
+    "catalog": {
+      "ru": "Каталог",
+      "en": "Catalog"
+    },
+    "planning": {
+      "ru": "Планирование",
+      "en": "Planning"
+    }
+  },
+  "cases": [
+    {
+      "id": "returns-transfer",
+      "direction": "orders",
+      "status": "scoped_pass",
+      "title": {
+        "ru": "Самостоятельное повторение навыка: триаж возвратов",
+        "en": "Independent skill transfer: return triage"
+      },
+      "goal": {
+        "ru": "Для условной политики возврата проверить заказы, заявки, лимиты количества и рассчитать информационную сумму.",
+        "en": "Under a fictional return policy, verify sales, return requests, quantity limits and an informational amount."
+      },
+      "initial": {
+        "ru": "Первый ответ Qwen обрывается (finish=length), синтаксис не проходит; второй проходит 3 скрытых набора, но контрпример старого output выявляет риск перепутать прежние результаты с текущими.",
+        "en": "The first Qwen answer is truncated (finish=length) and fails syntax; the second passes three hidden datasets, but a reused output directory exposes stale-result risk."
+      },
+      "skill": {
+        "ru": "Из прежней цепочки извлечены правила строгого ID, полного карантина дублей, точного join, повторной проверки и SHA. После обратной связи Qwen сама добавила запрет непустого output, не удаляя данные.",
+        "en": "Reuse prior strict-ID, full duplicate quarantine, exact join, retest and SHA rules. After feedback, Qwen independently added a non-empty output rejection without deleting data."
+      },
+      "test": {
+        "ru": "3/3 скрытых наборов и 3 дополнительных safety-теста; 9/9 выходов регрессии побайтово, 4 старых файла (включая sentinel) не изменились.",
+        "en": "3/3 hidden datasets plus 3 safety cases; 9/9 regression outputs byte-identical, four existing files including a sentinel preserved."
+      },
+      "benefit": {
+        "ru": "Отдельное рассмотрение спорных возвратов, отсутствие задвоения возвратного количества и защита прежних результатов.",
+        "en": "Review disputed returns separately, prevent double-counting returned quantities and preserve prior results."
+      },
+      "limit": {
+        "ru": "Фиктивная политика и синтетические данные; суммы информационные, не платежи или возврат денег. Это контекстное повторное применение процедурного навыка, не изменение весов и не доказательство общего интеллекта.",
+        "en": "Fictional policy and synthetic inputs; amounts are informational, not actual payments or refunds. This is contextual reuse of a procedural skill, not weight updates or proof of general intelligence."
+      },
+      "authorship": {
+        "ru": "Qwen создала код и минимальную exact old/new правку. Оператор сформулировал контракт, независимые тесты и сообщил фактические ошибки; финальный Python не редактировался вручную.",
+        "en": "Qwen authored the code and exact old/new patch. The operator specified the contract, independent tests and observed failures. Final Python is not manually edited."
+      },
+      "local_model_metrics": {
+        "calls": 3,
+        "tokens": 16874,
+        "inference_s": 87.22,
+        "scope": "measured inference only; includes reasoning and first failure; excludes cold loads, operator and test time"
+      },
+      "attempts": [
+        {
+          "n": 1,
+          "inference_s": 40.629,
+          "tokens": 6630,
+          "reasoning_tokens": 4516,
+          "finish": "length",
+          "outcome": {
+            "ru": "FAIL: обрыв вывода",
+            "en": "FAIL: truncated output"
+          }
+        },
+        {
+          "n": 2,
+          "inference_s": 37.665,
+          "tokens": 7551,
+          "reasoning_tokens": 5286,
+          "finish": "stop",
+          "outcome": {
+            "ru": "3/3 PASS; затем новый контрпример stale output",
+            "en": "3/3 PASS; then new stale-output counterexample"
+          }
+        },
+        {
+          "n": 3,
+          "inference_s": 8.926,
+          "tokens": 2693,
+          "reasoning_tokens": 656,
+          "finish": "stop",
+          "outcome": {
+            "ru": "6/6 PASS; минимальная правка, старые файлы неизменны",
+            "en": "6/6 PASS; minimal patch, existing files preserved"
+          }
+        }
+      ],
+      "tests": {
+        "sample": {
+          "pass": true,
+          "rc": 0,
+          "seconds": 0.083,
+          "stderr": "",
+          "before": {},
+          "after": {
+            "return_actions.csv": "be19570d2f3598b9de19873c774e4a2af0646ca05d6a10d4914c7e5b53fef41b",
+            "sku_summary.csv": "dea79520d0c631edf64943f94faa82ff7826773acb991cc067d45dc7f1b89982",
+            "audit.json": "aa96d75336b48394e2cbba8f94d218c1f7597ca97e1f43f7eb110be337c048d5"
+          },
+          "matches": {
+            "return_actions.csv": true,
+            "sku_summary.csv": true,
+            "audit.json": true
+          },
+          "preserved": null
+        },
+        "holdout": {
+          "pass": true,
+          "rc": 0,
+          "seconds": 0.1009,
+          "stderr": "",
+          "before": {},
+          "after": {
+            "return_actions.csv": "191fba1e3470c844e9f906b6a51f073610da03bea4763a38037b11e8202f4f4a",
+            "sku_summary.csv": "9b14ca1f2166aff20562058afd25d76e9bfa2a41317a535747bcafeeb3ded41b",
+            "audit.json": "bb3cc1b35e8b8e911a3d25c6570c44facf440abaece044fbddf1a6c89cdf0ac8"
+          },
+          "matches": {
+            "return_actions.csv": true,
+            "sku_summary.csv": true,
+            "audit.json": true
+          },
+          "preserved": null
+        },
+        "edge": {
+          "pass": true,
+          "rc": 0,
+          "seconds": 0.0862,
+          "stderr": "",
+          "before": {},
+          "after": {
+            "return_actions.csv": "54a6b81f8acb522c716ae34953f1134d0c0a6da3a2981bdc9edfd0e97f41b062",
+            "sku_summary.csv": "a82468d5357bca91babbe9628b54b54553676bcff4dc0f8c254d73dc6161db51",
+            "audit.json": "98fd69af96362f34ac7809419f208a4049bd4ecaa3e1ecc5fb6571574386606b"
+          },
+          "matches": {
+            "return_actions.csv": true,
+            "sku_summary.csv": true,
+            "audit.json": true
+          },
+          "preserved": null
+        },
+        "malformed-fresh": {
+          "pass": true,
+          "rc": 1,
+          "seconds": 0.0784,
+          "stderr": "error: /inputs/returns.csv header must be request_id,order_id,sku,return_qty,condition\n",
+          "before": {},
+          "after": {},
+          "matches": {},
+          "preserved": true
+        },
+        "malformed-reused": {
+          "pass": true,
+          "rc": 1,
+          "seconds": 0.0768,
+          "stderr": "error: --output directory must be empty; existing results are never overwritten or deleted\n",
+          "before": {
+            "return_actions.csv": "be19570d2f3598b9de19873c774e4a2af0646ca05d6a10d4914c7e5b53fef41b",
+            "sku_summary.csv": "dea79520d0c631edf64943f94faa82ff7826773acb991cc067d45dc7f1b89982",
+            "audit.json": "aa96d75336b48394e2cbba8f94d218c1f7597ca97e1f43f7eb110be337c048d5",
+            "owner-note.txt": "dc4b9a71b774b4663bf19963900ad954c829e924afebb275bf01421217d0f5b2"
+          },
+          "after": {
+            "return_actions.csv": "be19570d2f3598b9de19873c774e4a2af0646ca05d6a10d4914c7e5b53fef41b",
+            "sku_summary.csv": "dea79520d0c631edf64943f94faa82ff7826773acb991cc067d45dc7f1b89982",
+            "audit.json": "aa96d75336b48394e2cbba8f94d218c1f7597ca97e1f43f7eb110be337c048d5",
+            "owner-note.txt": "dc4b9a71b774b4663bf19963900ad954c829e924afebb275bf01421217d0f5b2"
+          },
+          "matches": {},
+          "preserved": true
+        },
+        "valid-reused": {
+          "pass": true,
+          "rc": 1,
+          "seconds": 0.0718,
+          "stderr": "error: --output directory must be empty; existing results are never overwritten or deleted\n",
+          "before": {
+            "return_actions.csv": "be19570d2f3598b9de19873c774e4a2af0646ca05d6a10d4914c7e5b53fef41b",
+            "sku_summary.csv": "dea79520d0c631edf64943f94faa82ff7826773acb991cc067d45dc7f1b89982",
+            "audit.json": "aa96d75336b48394e2cbba8f94d218c1f7597ca97e1f43f7eb110be337c048d5",
+            "owner-note.txt": "dc4b9a71b774b4663bf19963900ad954c829e924afebb275bf01421217d0f5b2"
+          },
+          "after": {
+            "return_actions.csv": "be19570d2f3598b9de19873c774e4a2af0646ca05d6a10d4914c7e5b53fef41b",
+            "sku_summary.csv": "dea79520d0c631edf64943f94faa82ff7826773acb991cc067d45dc7f1b89982",
+            "audit.json": "aa96d75336b48394e2cbba8f94d218c1f7597ca97e1f43f7eb110be337c048d5",
+            "owner-note.txt": "dc4b9a71b774b4663bf19963900ad954c829e924afebb275bf01421217d0f5b2"
+          },
+          "matches": {},
+          "preserved": true
+        }
+      },
+      "datasets": {
+        "sample": {
+          "actions": [
+            {
+              "request_id": "R1",
+              "order_id": "A1",
+              "sku": "X1",
+              "return_qty": "2",
+              "status": "approved",
+              "reason": "within_policy",
+              "credit_cents": "3000"
+            },
+            {
+              "request_id": "R2",
+              "order_id": "A1",
+              "sku": "X1",
+              "return_qty": "1",
+              "status": "review",
+              "reason": "condition_review",
+              "credit_cents": ""
+            },
+            {
+              "request_id": "R3",
+              "order_id": "A2",
+              "sku": "X2",
+              "return_qty": "1",
+              "status": "review",
+              "reason": "condition_review",
+              "credit_cents": ""
+            },
+            {
+              "request_id": "R4",
+              "order_id": "A3",
+              "sku": "X1",
+              "return_qty": "2",
+              "status": "approved",
+              "reason": "within_policy",
+              "credit_cents": "3000"
+            }
+          ],
+          "sku_summary": [
+            {
+              "sku": "X1",
+              "approved_return_qty": "4",
+              "credit_cents": "6000"
+            }
+          ],
+          "audit": {
+            "rejected_sales_rows": [],
+            "rejected_return_rows": [],
+            "source_sha256": {
+              "sales.csv": "315be416de8023805f9844ffc60468bd8f241a1c6597f15135c9e1d4c800654b",
+              "returns.csv": "f7e323dcd4f41c61902776039a8d3df633b4086832a6df6b0541461ca9f7816c"
+            },
+            "disclaimer": "Hypothetical policy triage only. Local offline classification of fictional return requests against a fictional retailer policy; no refunds, credits, payments, or financial authorization are performed. credit_cents is informational and never issued."
+          },
+          "files": [
+            {
+              "name": "sales.csv",
+              "url": "returns/sample/sales.csv"
+            },
+            {
+              "name": "returns.csv",
+              "url": "returns/sample/returns.csv"
+            },
+            {
+              "name": "return_actions.csv",
+              "url": "returns/sample/return_actions.csv"
+            },
+            {
+              "name": "sku_summary.csv",
+              "url": "returns/sample/sku_summary.csv"
+            },
+            {
+              "name": "audit.json",
+              "url": "returns/sample/audit.json"
+            }
+          ]
+        },
+        "holdout": {
+          "actions": [
+            {
+              "request_id": "P1",
+              "order_id": "B1",
+              "sku": "AB",
+              "return_qty": "2",
+              "status": "approved",
+              "reason": "within_policy",
+              "credit_cents": "1400"
+            },
+            {
+              "request_id": "P2",
+              "order_id": "B1",
+              "sku": "AB",
+              "return_qty": "2",
+              "status": "review",
+              "reason": "quantity_exceeds_remaining",
+              "credit_cents": ""
+            },
+            {
+              "request_id": "P3",
+              "order_id": "B2",
+              "sku": "AB",
+              "return_qty": "5",
+              "status": "review",
+              "reason": "condition_review",
+              "credit_cents": ""
+            },
+            {
+              "request_id": "P4",
+              "order_id": "B3",
+              "sku": "C",
+              "return_qty": "1",
+              "status": "approved",
+              "reason": "within_policy",
+              "credit_cents": "99"
+            },
+            {
+              "request_id": "P5",
+              "order_id": "B9",
+              "sku": "C",
+              "return_qty": "1",
+              "status": "review",
+              "reason": "unknown_or_invalid_order",
+              "credit_cents": ""
+            },
+            {
+              "request_id": "P6",
+              "order_id": "B3",
+              "sku": "AB",
+              "return_qty": "1",
+              "status": "review",
+              "reason": "sku_mismatch",
+              "credit_cents": ""
+            }
+          ],
+          "sku_summary": [
+            {
+              "sku": "AB",
+              "approved_return_qty": "2",
+              "credit_cents": "1400"
+            },
+            {
+              "sku": "C",
+              "approved_return_qty": "1",
+              "credit_cents": "99"
+            }
+          ],
+          "audit": {
+            "rejected_sales_rows": [],
+            "rejected_return_rows": [],
+            "source_sha256": {
+              "sales.csv": "e04a859c6910970829e30b5fefd7470cd009677df9c382953b1f20a8bd12957d",
+              "returns.csv": "79f96fabc2e683024c61c80e296dc2849f8316a489fa442a13bf4074d474955a"
+            },
+            "disclaimer": "Hypothetical policy triage only. Local offline classification of fictional return requests against a fictional retailer policy; no refunds, credits, payments, or financial authorization are performed. credit_cents is informational and never issued."
+          },
+          "files": [
+            {
+              "name": "sales.csv",
+              "url": "returns/holdout/sales.csv"
+            },
+            {
+              "name": "returns.csv",
+              "url": "returns/holdout/returns.csv"
+            },
+            {
+              "name": "return_actions.csv",
+              "url": "returns/holdout/return_actions.csv"
+            },
+            {
+              "name": "sku_summary.csv",
+              "url": "returns/holdout/sku_summary.csv"
+            },
+            {
+              "name": "audit.json",
+              "url": "returns/holdout/audit.json"
+            }
+          ]
+        },
+        "edge": {
+          "actions": [
+            {
+              "request_id": "E1",
+              "order_id": "D2",
+              "sku": "Z",
+              "return_qty": "4",
+              "status": "approved",
+              "reason": "within_policy",
+              "credit_cents": "800"
+            },
+            {
+              "request_id": "E3",
+              "order_id": "D2",
+              "sku": "Z",
+              "return_qty": "2",
+              "status": "review",
+              "reason": "quantity_exceeds_remaining",
+              "credit_cents": ""
+            },
+            {
+              "request_id": "E4",
+              "order_id": "D2",
+              "sku": "Z",
+              "return_qty": "1",
+              "status": "review",
+              "reason": "condition_review",
+              "credit_cents": ""
+            },
+            {
+              "request_id": "E5",
+              "order_id": "D1",
+              "sku": "Z",
+              "return_qty": "1",
+              "status": "review",
+              "reason": "unknown_or_invalid_order",
+              "credit_cents": ""
+            },
+            {
+              "request_id": "E8",
+              "order_id": "D3",
+              "sku": "Y",
+              "return_qty": "1",
+              "status": "review",
+              "reason": "condition_review",
+              "credit_cents": ""
+            },
+            {
+              "request_id": "E9",
+              "order_id": "D7",
+              "sku": "F",
+              "return_qty": "3",
+              "status": "approved",
+              "reason": "within_policy",
+              "credit_cents": "60"
+            },
+            {
+              "request_id": "E10",
+              "order_id": "D6",
+              "sku": "F",
+              "return_qty": "1",
+              "status": "review",
+              "reason": "unknown_or_invalid_order",
+              "credit_cents": ""
+            },
+            {
+              "request_id": "E13",
+              "order_id": "D4",
+              "sku": "Y",
+              "return_qty": "1",
+              "status": "approved",
+              "reason": "within_policy",
+              "credit_cents": "100"
+            },
+            {
+              "request_id": "E14",
+              "order_id": "D5",
+              "sku": "Q",
+              "return_qty": "1",
+              "status": "review",
+              "reason": "unknown_or_invalid_order",
+              "credit_cents": ""
+            },
+            {
+              "request_id": "E15",
+              "order_id": "D7",
+              "sku": "F",
+              "return_qty": "1",
+              "status": "review",
+              "reason": "quantity_exceeds_remaining",
+              "credit_cents": ""
+            }
+          ],
+          "sku_summary": [
+            {
+              "sku": "F",
+              "approved_return_qty": "3",
+              "credit_cents": "60"
+            },
+            {
+              "sku": "Y",
+              "approved_return_qty": "1",
+              "credit_cents": "100"
+            },
+            {
+              "sku": "Z",
+              "approved_return_qty": "4",
+              "credit_cents": "800"
+            }
+          ],
+          "audit": {
+            "rejected_sales_rows": [
+              1,
+              2,
+              6,
+              7
+            ],
+            "rejected_return_rows": [
+              2,
+              3,
+              7,
+              8,
+              12,
+              13
+            ],
+            "source_sha256": {
+              "sales.csv": "ba26c98544ea198df761835721973c879a954d48a9d80d693135d52c33a31d10",
+              "returns.csv": "94189abbb6be3b8dc2938ecd5fc793fe66b170a6b47b35b66e2a462d058b2458"
+            },
+            "disclaimer": "Hypothetical policy triage only. Local offline classification of fictional return requests against a fictional retailer policy; no refunds, credits, payments, or financial authorization are performed. credit_cents is informational and never issued."
+          },
+          "files": [
+            {
+              "name": "sales.csv",
+              "url": "returns/edge/sales.csv"
+            },
+            {
+              "name": "returns.csv",
+              "url": "returns/edge/returns.csv"
+            },
+            {
+              "name": "return_actions.csv",
+              "url": "returns/edge/return_actions.csv"
+            },
+            {
+              "name": "sku_summary.csv",
+              "url": "returns/edge/sku_summary.csv"
+            },
+            {
+              "name": "audit.json",
+              "url": "returns/edge/audit.json"
+            }
+          ]
+        }
+      },
+      "artifacts": [
+        {
+          "label": {
+            "ru": "Скачать финальный Python Qwen",
+            "en": "Download final Qwen Python"
+          },
+          "url": "returns/returns_triage.py",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Exact old/new правка",
+            "en": "Exact old/new patch"
+          },
+          "url": "returns/qwen_patch.json",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Receipt 6/6 и контрольные SHA",
+            "en": "6/6 receipt and SHA checks"
+          },
+          "url": "returns/safety_receipt.json",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Контрпример до исправления",
+            "en": "Counterexample before repair"
+          },
+          "url": "returns/adversarial_before.json",
+          "kind": "artifact"
+        }
+      ]
+    },
+    {
+      "id": "business-01",
+      "direction": "orders",
+      "status": "scoped_pass",
+      "title": {
+        "ru": "Заказы → склад → закупки",
+        "en": "Orders → stock → purchasing"
+      },
+      "goal": {
+        "ru": "Сопоставить результаты контроля заказов и рекомендаций пополнения по SKU без задвоения потребности.",
+        "en": "Join order exceptions and replenishment recommendations by SKU without double-counting demand."
+      },
+      "initial": {
+        "ru": "Первый локальный ответ пропустил опасный edge; второй выдумал поле. Оператор восстановил точный контракт. Gemini добавил интерфейс; браузерный аудит выявил расхождение хешей исходных байтов.",
+        "en": "The first local solution missed an adversarial case; the second invented a column. Operator restored the exact contract. Gemini built the UI; browser QA found raw-byte hash mismatch."
+      },
+      "skill": {
+        "ru": "Точный join по мастер-строке, карантин всех дублей, одна рекомендация на SKU, проверяемый SHA-256 исходных байтов и сброс старого состояния.",
+        "en": "Exact master-row join, quarantine every duplicate, one recommendation per SKU, raw-byte SHA-256, stale-state reset."
+      },
+      "test": {
+        "ru": "18 браузерных экспортов на sample/holdout/edge; CLI 9/9 файлов побайтово.",
+        "en": "18 browser exports across sample/holdout/edge; CLI 9/9 files byte-identical."
+      },
+      "benefit": {
+        "ru": "Помогает найти, где закупочное предложение покрывает дефицит только по количеству и где данных нет.",
+        "en": "Shows where a suggested quantity covers shortages and where recommendation data is missing."
+      },
+      "limit": {
+        "ru": "Не размещает закупку и не гарантирует сроки/наличие. Финальный исходный CLI — с операторской правкой.",
+        "en": "No purchase placement or delivery/availability guarantee. Final original CLI includes an operator repair."
+      },
+      "authorship": {
+        "ru": "Локальная Qwen: первоначальные исходники и итерации; Gemini: интерфейс; оператор: независимая проверка и указанные исправления. Не считать весь результат автономным.",
+        "en": "Local Qwen: initial sources and iterations; Gemini: interface; operator: independent validation and listed repairs. Do not treat the whole result as autonomous."
+      },
+      "local_model_metrics": {
+        "calls": 2,
+        "tokens": 8219,
+        "inference_s": 26.562,
+        "scope": "local model invocation log, not total work time; excludes other model and operator time"
+      },
+      "tests": [
+        {
+          "dataset": "sample",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "exports": [
+            {
+              "file": "sku_actions.csv",
+              "match": true,
+              "sha256": "74e17f4181b7916ee568a42799e67de6c8c2978b667370b79c189a4d72b93b14"
+            },
+            {
+              "file": "order_actions.csv",
+              "match": true,
+              "sha256": "a2cc8adae78f3d05fa61207915f979c022a1c14c8eab9d68faf2cac226ea0a9f"
+            },
+            {
+              "file": "audit.json",
+              "match": true,
+              "sha256": "47f6540b6875cd87c6b512232fe8f764903c875eb498881ccb95de72e49c4f3c"
+            }
+          ],
+          "audit_sha_matches": true
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "exports": [
+            {
+              "file": "sku_actions.csv",
+              "match": true,
+              "sha256": "ae6d010129094a9b14e65f0773548e1969ee595dcf1c54485918f2a9d31b44d3"
+            },
+            {
+              "file": "order_actions.csv",
+              "match": true,
+              "sha256": "da8857aad6f3ef30ef177bf9dd3189ef3af72f04ec530ee9ac3baf00241dae1b"
+            },
+            {
+              "file": "audit.json",
+              "match": true,
+              "sha256": "393649fde8ae3db5c5e15f294e9ee17491c7091310bd36f3d542bb5a5cd83fcb"
+            }
+          ],
+          "audit_sha_matches": true
+        },
+        {
+          "dataset": "edge",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "exports": [
+            {
+              "file": "sku_actions.csv",
+              "match": true,
+              "sha256": "102c142d405d1cafaea72848be80b48b847b56a392b7569384f32dfb70205114"
+            },
+            {
+              "file": "order_actions.csv",
+              "match": true,
+              "sha256": "01f1cb780e7b45b14e5f1a532af4364ab717301a97dc46cfbb0ff4c2cb420a8c"
+            },
+            {
+              "file": "audit.json",
+              "match": true,
+              "sha256": "8eed8ffde0ba555763108a3ddb97e498c69f032cf54b330004ee859639470c81"
+            }
+          ],
+          "audit_sha_matches": true
+        },
+        {
+          "dataset": "sample",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "exports": [
+            {
+              "file": "sku_actions.csv",
+              "match": true,
+              "sha256": "74e17f4181b7916ee568a42799e67de6c8c2978b667370b79c189a4d72b93b14"
+            },
+            {
+              "file": "order_actions.csv",
+              "match": true,
+              "sha256": "a2cc8adae78f3d05fa61207915f979c022a1c14c8eab9d68faf2cac226ea0a9f"
+            },
+            {
+              "file": "audit.json",
+              "match": true,
+              "sha256": "47f6540b6875cd87c6b512232fe8f764903c875eb498881ccb95de72e49c4f3c"
+            }
+          ],
+          "audit_sha_matches": true
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "exports": [
+            {
+              "file": "sku_actions.csv",
+              "match": true,
+              "sha256": "ae6d010129094a9b14e65f0773548e1969ee595dcf1c54485918f2a9d31b44d3"
+            },
+            {
+              "file": "order_actions.csv",
+              "match": true,
+              "sha256": "da8857aad6f3ef30ef177bf9dd3189ef3af72f04ec530ee9ac3baf00241dae1b"
+            },
+            {
+              "file": "audit.json",
+              "match": true,
+              "sha256": "393649fde8ae3db5c5e15f294e9ee17491c7091310bd36f3d542bb5a5cd83fcb"
+            }
+          ],
+          "audit_sha_matches": true
+        },
+        {
+          "dataset": "edge",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "exports": [
+            {
+              "file": "sku_actions.csv",
+              "match": true,
+              "sha256": "102c142d405d1cafaea72848be80b48b847b56a392b7569384f32dfb70205114"
+            },
+            {
+              "file": "order_actions.csv",
+              "match": true,
+              "sha256": "01f1cb780e7b45b14e5f1a532af4364ab717301a97dc46cfbb0ff4c2cb420a8c"
+            },
+            {
+              "file": "audit.json",
+              "match": true,
+              "sha256": "8eed8ffde0ba555763108a3ddb97e498c69f032cf54b330004ee859639470c81"
+            }
+          ],
+          "audit_sha_matches": true
+        }
+      ],
+      "artifacts": [
+        {
+          "label": {
+            "ru": "Открыть офлайн-демо",
+            "en": "Open offline demo"
+          },
+          "url": "demos/01/index.html",
+          "kind": "demo"
+        },
+        {
+          "label": {
+            "ru": "CLI Python",
+            "en": "Python CLI"
+          },
+          "url": "demos/01/chain.py",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Edge: дефицит по SKU",
+            "en": "Edge: SKU shortage"
+          },
+          "url": "evidence/01/edge/sku_actions.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Аудит edge",
+            "en": "Edge audit"
+          },
+          "url": "evidence/01/edge/audit.json",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 1280px",
+            "en": "Screenshot 1280px"
+          },
+          "url": "evidence/01/screen-1280.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 390px",
+            "en": "Screenshot 390px"
+          },
+          "url": "evidence/01/screen-390.png",
+          "kind": "screenshot"
+        }
+      ]
+    },
+    {
+      "id": "business-02",
+      "direction": "orders",
+      "status": "scoped_pass",
+      "title": {
+        "ru": "Исключения исполнения заказов",
+        "en": "Order exception triage"
+      },
+      "goal": {
+        "ru": "Сверить заказы и отгрузки, выделить просрочку/дефицит/позднее исполнение и спорные строки.",
+        "en": "Reconcile orders and shipments, surface overdue/short/late deliveries and invalid records."
+      },
+      "initial": {
+        "ru": "Три локальные попытки не выдержали контракт; оператор поправил parser, regex и статусы. Gemini обновил интерфейс.",
+        "en": "Three local attempts failed the contract; operator corrected parser, regex and status handling. Gemini refreshed the UI."
+      },
+      "skill": {
+        "ru": "Строгий CSV-импорт, сохранение неподтверждённых строк, фильтры, приоритеты, экспорт.",
+        "en": "Strict CSV import, keep unconfirmed records, filters, priorities and export."
+      },
+      "test": {
+        "ru": "4 сценариев браузера, 1280/390 px; фактические выходы сохранены.",
+        "en": "4 browser scenarios at 1280/390 px; actual outputs retained."
+      },
+      "benefit": {
+        "ru": "Разбор исключений вместо просмотра всей таблицы вручную.",
+        "en": "Review exceptions instead of scanning the entire order list."
+      },
+      "limit": {
+        "ru": "Синтетические данные, выбранная дата; не ERP, неполные отгрузки требуют проверки.",
+        "en": "Synthetic inputs, selected date; not an ERP. Incomplete shipments require review."
+      },
+      "authorship": {
+        "ru": "Локальная Qwen: первоначальные исходники и итерации; Gemini: интерфейс; оператор: независимая проверка и указанные исправления. Не считать весь результат автономным.",
+        "en": "Local Qwen: initial sources and iterations; Gemini: interface; operator: independent validation and listed repairs. Do not treat the whole result as autonomous."
+      },
+      "local_model_metrics": {
+        "calls": 3,
+        "tokens": 32105,
+        "inference_s": 89.381,
+        "scope": "local model invocation log, not total work time; excludes other model and operator time"
+      },
+      "tests": [
+        {
+          "dataset": "sample",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 4,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "db79982e4af382a09d0afefa6772fb60942fb39569c5f2a4fb82c96c36d50056"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 3,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "6f1542991b7eaaa71451de3912819c9f36976b505ca3362ae4440c40e0a24b39"
+        },
+        {
+          "dataset": "sample",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 4,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "db79982e4af382a09d0afefa6772fb60942fb39569c5f2a4fb82c96c36d50056"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 3,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "6f1542991b7eaaa71451de3912819c9f36976b505ca3362ae4440c40e0a24b39"
+        }
+      ],
+      "artifacts": [
+        {
+          "label": {
+            "ru": "Открыть офлайн-демо",
+            "en": "Open offline demo"
+          },
+          "url": "demos/02/index.html",
+          "kind": "demo"
+        },
+        {
+          "label": {
+            "ru": "Sample: выгрузка CSV",
+            "en": "Sample: CSV export"
+          },
+          "url": "evidence/02/sample.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Holdout: выгрузка CSV",
+            "en": "Holdout: CSV export"
+          },
+          "url": "evidence/02/holdout.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 1280px",
+            "en": "Screenshot 1280px"
+          },
+          "url": "evidence/02/screen-1280.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 390px",
+            "en": "Screenshot 390px"
+          },
+          "url": "evidence/02/screen-390.png",
+          "kind": "screenshot"
+        }
+      ]
+    },
+    {
+      "id": "business-03",
+      "direction": "orders",
+      "status": "scoped_pass",
+      "title": {
+        "ru": "Рекомендации пополнения",
+        "en": "Stock replenishment recommendations"
+      },
+      "goal": {
+        "ru": "Рассчитать рекомендации с учётом срока поставки, запаса, спроса, MOQ и упаковки.",
+        "en": "Calculate recommendations using lead time, inventory, demand, MOQ and pack size."
+      },
+      "initial": {
+        "ru": "Локальные итерации и прежняя проверка 22 строк; Gemini переработал представление.",
+        "en": "Local iterations and prior 22-row validation; Gemini reworked the presentation."
+      },
+      "skill": {
+        "ru": "Не считать неверный вход валидным; отделить количество, срочность и условия от решения о покупке.",
+        "en": "Do not treat invalid input as valid; separate quantity, urgency and conditions from a purchasing decision."
+      },
+      "test": {
+        "ru": "6 сценариев браузера, 1280/390 px; фактические выходы сохранены.",
+        "en": "6 browser scenarios at 1280/390 px; actual outputs retained."
+      },
+      "benefit": {
+        "ru": "Удобный список предложений к разбору вместо ручного пересчёта склада.",
+        "en": "A reviewable list of suggestions instead of manual stock calculation."
+      },
+      "limit": {
+        "ru": "Не прогнозная система и не фактические закупки; подтверждение входящих поставок задано в данных.",
+        "en": "Not a forecast system or actual purchasing; incoming stock confirmation is supplied in the data."
+      },
+      "authorship": {
+        "ru": "Локальная Qwen: первоначальные исходники и итерации; Gemini: интерфейс; оператор: независимая проверка и указанные исправления. Не считать весь результат автономным.",
+        "en": "Local Qwen: initial sources and iterations; Gemini: interface; operator: independent validation and listed repairs. Do not treat the whole result as autonomous."
+      },
+      "local_model_metrics": {
+        "calls": 3,
+        "tokens": 22664,
+        "inference_s": 62.205,
+        "scope": "local model invocation log, not total work time; excludes other model and operator time"
+      },
+      "tests": [
+        {
+          "dataset": "sample",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 2,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "1fb29b60ce9edf815fd487da196c25ea6e6ba35a1a9cdf601f4af6fcd3833146"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 3,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "43ed75d46607071bae0eb2c51298a0271b37c2ff779b6bc9e875ba09848c9a71"
+        },
+        {
+          "dataset": "edge",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 2,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "3a2cd1551a6ffce42bd963e14f84c13d920b407aac86072db34caf7accb3a829"
+        },
+        {
+          "dataset": "sample",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 2,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "1fb29b60ce9edf815fd487da196c25ea6e6ba35a1a9cdf601f4af6fcd3833146"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 3,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "43ed75d46607071bae0eb2c51298a0271b37c2ff779b6bc9e875ba09848c9a71"
+        },
+        {
+          "dataset": "edge",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 2,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "3a2cd1551a6ffce42bd963e14f84c13d920b407aac86072db34caf7accb3a829"
+        }
+      ],
+      "artifacts": [
+        {
+          "label": {
+            "ru": "Открыть офлайн-демо",
+            "en": "Open offline demo"
+          },
+          "url": "demos/03/index.html",
+          "kind": "demo"
+        },
+        {
+          "label": {
+            "ru": "Sample: выгрузка CSV",
+            "en": "Sample: CSV export"
+          },
+          "url": "evidence/03/sample.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Holdout: выгрузка CSV",
+            "en": "Holdout: CSV export"
+          },
+          "url": "evidence/03/holdout.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 1280px",
+            "en": "Screenshot 1280px"
+          },
+          "url": "evidence/03/screen-1280.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 390px",
+            "en": "Screenshot 390px"
+          },
+          "url": "evidence/03/screen-390.png",
+          "kind": "screenshot"
+        }
+      ]
+    },
+    {
+      "id": "business-04",
+      "direction": "finance",
+      "status": "scoped_pass",
+      "title": {
+        "ru": "Трёхсторонняя сверка счетов",
+        "en": "Three-way invoice match"
+      },
+      "goal": {
+        "ru": "Сопоставить строки заказа, приёмки и счета, отдельно вывести согласованные и спорные.",
+        "en": "Match purchase order, receipt and invoice lines; separate matched from disputed entries."
+      },
+      "initial": {
+        "ru": "Локальный исходник прошёл итерации; Gemini улучшил фильтры и импорт.",
+        "en": "Local code went through iterations; Gemini added filters and import handling."
+      },
+      "skill": {
+        "ru": "Экспорт только согласованных строк; дубль и несовпадение остаются предметом проверки.",
+        "en": "Export matched rows only; duplicates and discrepancies remain reviewable."
+      },
+      "test": {
+        "ru": "4 сценариев браузера, 1280/390 px; фактические выходы сохранены.",
+        "en": "4 browser scenarios at 1280/390 px; actual outputs retained."
+      },
+      "benefit": {
+        "ru": "Меньше ручных переходов между тремя документами.",
+        "en": "Fewer manual switches between three documents."
+      },
+      "limit": {
+        "ru": "Экспорт не является разрешением на оплату. Синтетические данные.",
+        "en": "Export is not payment authorization. Synthetic data."
+      },
+      "authorship": {
+        "ru": "Локальная Qwen: первоначальные исходники и итерации; Gemini: интерфейс; оператор: независимая проверка и указанные исправления. Не считать весь результат автономным.",
+        "en": "Local Qwen: initial sources and iterations; Gemini: interface; operator: independent validation and listed repairs. Do not treat the whole result as autonomous."
+      },
+      "local_model_metrics": {
+        "calls": 3,
+        "tokens": 20453,
+        "inference_s": 61.874,
+        "scope": "local model invocation log, not total work time; excludes other model and operator time"
+      },
+      "tests": [
+        {
+          "dataset": "sample",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 1,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "9ade5457f763eae44e33be06613356720cb64853b743fcd8dddc36b71e2dba2f"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 1,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "651bf95b8f65ad2bacc8201d9c8b782ea5ca669383df6b1665e979f9d10851dd"
+        },
+        {
+          "dataset": "sample",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 1,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "9ade5457f763eae44e33be06613356720cb64853b743fcd8dddc36b71e2dba2f"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 1,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "651bf95b8f65ad2bacc8201d9c8b782ea5ca669383df6b1665e979f9d10851dd"
+        }
+      ],
+      "artifacts": [
+        {
+          "label": {
+            "ru": "Открыть офлайн-демо",
+            "en": "Open offline demo"
+          },
+          "url": "demos/04/index.html",
+          "kind": "demo"
+        },
+        {
+          "label": {
+            "ru": "Sample: выгрузка CSV",
+            "en": "Sample: CSV export"
+          },
+          "url": "evidence/04/sample.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Holdout: выгрузка CSV",
+            "en": "Holdout: CSV export"
+          },
+          "url": "evidence/04/holdout.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 1280px",
+            "en": "Screenshot 1280px"
+          },
+          "url": "evidence/04/screen-1280.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 390px",
+            "en": "Screenshot 390px"
+          },
+          "url": "evidence/04/screen-390.png",
+          "kind": "screenshot"
+        }
+      ]
+    },
+    {
+      "id": "business-05",
+      "direction": "documents",
+      "status": "scoped_pass",
+      "title": {
+        "ru": "Приёмка и печатный акт",
+        "en": "Goods receiving report"
+      },
+      "goal": {
+        "ru": "Из CSV сформировать акт с расхождениями и печатный PDF.",
+        "en": "Create a discrepancy report and printable PDF from CSV."
+      },
+      "initial": {
+        "ru": "Gemini сообщил о сохранении печати, но CSS был обрезан: в PDF попали кнопки и панели.",
+        "en": "Gemini reported preserved print styles, but truncated CSS caused UI controls to appear in the PDF."
+      },
+      "skill": {
+        "ru": "Восстановлены проверенные print rules из Qwen; A4 landscape, повтор заголовка; экранные фильтры не скрывают строки при печати.",
+        "en": "Restored verified Qwen print rules: A4 landscape, repeated header; interactive filters do not hide printed rows."
+      },
+      "test": {
+        "ru": "6 экспортов CSV; длинный набор 52 входных строки, 50 экспортированных валидных строк; 3 страницы PDF без панели.",
+        "en": "6 CSV exports; long input of 52 rows, 50 valid rows exported; 3 PDF pages without UI controls."
+      },
+      "benefit": {
+        "ru": "Можно быстро получить читаемый акт с количеством и расхождениями.",
+        "en": "Generate a readable discrepancy report without reformatting it manually."
+      },
+      "limit": {
+        "ru": "Синтетическая поставка; не официальный складской документ.",
+        "en": "Synthetic delivery; not an official warehouse document."
+      },
+      "authorship": {
+        "ru": "Локальная Qwen: первоначальные исходники и итерации; Gemini: интерфейс; оператор: независимая проверка и указанные исправления. Не считать весь результат автономным.",
+        "en": "Local Qwen: initial sources and iterations; Gemini: interface; operator: independent validation and listed repairs. Do not treat the whole result as autonomous."
+      },
+      "local_model_metrics": {
+        "calls": 3,
+        "tokens": 6940,
+        "inference_s": 32.19,
+        "scope": "local model invocation log, not total work time; excludes other model and operator time"
+      },
+      "tests": [
+        {
+          "dataset": "sample",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 3,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "81365f05ff427ccecccbeb4648ae49d647790cb811a8091b76acec26cdf61cea"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 50,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "14ee65bfa8edeccad2d268933a6c57630b64b56119c2591dc9286b9c2ee0d41f"
+        },
+        {
+          "dataset": "edge",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 4,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "963e86cbb7f830d5eca33be6b30e2294db95e93445cf64b9a2fec545f35a3081"
+        },
+        {
+          "dataset": "sample",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 3,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "81365f05ff427ccecccbeb4648ae49d647790cb811a8091b76acec26cdf61cea"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 50,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "14ee65bfa8edeccad2d268933a6c57630b64b56119c2591dc9286b9c2ee0d41f"
+        },
+        {
+          "dataset": "edge",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 4,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "963e86cbb7f830d5eca33be6b30e2294db95e93445cf64b9a2fec545f35a3081"
+        }
+      ],
+      "artifacts": [
+        {
+          "label": {
+            "ru": "Открыть офлайн-демо",
+            "en": "Open offline demo"
+          },
+          "url": "demos/05/index.html",
+          "kind": "demo"
+        },
+        {
+          "label": {
+            "ru": "Sample: выгрузка CSV",
+            "en": "Sample: CSV export"
+          },
+          "url": "evidence/05/sample.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Holdout: выгрузка CSV",
+            "en": "Holdout: CSV export"
+          },
+          "url": "evidence/05/holdout.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 1280px",
+            "en": "Screenshot 1280px"
+          },
+          "url": "evidence/05/screen-1280.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 390px",
+            "en": "Screenshot 390px"
+          },
+          "url": "evidence/05/screen-390.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "PDF после исправления",
+            "en": "PDF after repair"
+          },
+          "url": "evidence/05/report-after.pdf",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "PDF до исправления",
+            "en": "PDF before repair"
+          },
+          "url": "evidence/05/report-before.pdf",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Печатный акт после экранного фильтра: все 52 строки",
+            "en": "Print after screen filter: all 52 rows"
+          },
+          "url": "evidence/05/filtered-print.pdf",
+          "kind": "artifact"
+        }
+      ]
+    },
+    {
+      "id": "business-06",
+      "direction": "finance",
+      "status": "scoped_pass",
+      "title": {
+        "ru": "Калькулятор предложения и маржи",
+        "en": "Margin and quotation calculator"
+      },
+      "goal": {
+        "ru": "Показать себестоимость, скидку, НДС, цену и минимум маржи.",
+        "en": "Show cost, discount, tax, price and minimum margin."
+      },
+      "initial": {
+        "ru": "Локальный расчёт и последующая доводка интерфейса; исходная арифметика сохранена, Gemini улучшил фильтры.",
+        "en": "Local calculation and subsequent UI polish; preserved arithmetic, Gemini added filters."
+      },
+      "skill": {
+        "ru": "Объяснимые расчёты и предупреждения; отдельные OK/REVIEW/INVALID.",
+        "en": "Explainable calculation and warnings; separate OK/REVIEW/INVALID."
+      },
+      "test": {
+        "ru": "4 сценариев браузера, 1280/390 px; фактические выходы сохранены.",
+        "en": "4 browser scenarios at 1280/390 px; actual outputs retained."
+      },
+      "benefit": {
+        "ru": "Быстро найти предложение, требующее пересмотра цены.",
+        "en": "Identify quotations requiring price review."
+      },
+      "limit": {
+        "ru": "Не реальные цены/налоги или финансовое согласование.",
+        "en": "Not actual prices/tax advice or financial authorization."
+      },
+      "authorship": {
+        "ru": "Локальная Qwen: первоначальные исходники и итерации; Gemini: интерфейс; оператор: независимая проверка и указанные исправления. Не считать весь результат автономным.",
+        "en": "Local Qwen: initial sources and iterations; Gemini: interface; operator: independent validation and listed repairs. Do not treat the whole result as autonomous."
+      },
+      "local_model_metrics": {
+        "calls": 2,
+        "tokens": 7842,
+        "inference_s": 34.748,
+        "scope": "local model invocation log, not total work time; excludes other model and operator time"
+      },
+      "tests": [
+        {
+          "dataset": "sample",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 3,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "e50bf9685874e9b2381ff19d6113e1490d50471d6135de8d3479dd521b5cac79"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 5,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "338c37e618666e7b3fff12117fce16429175acdbc6aa3348999ac8e9ad5f2068"
+        },
+        {
+          "dataset": "sample",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 3,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "e50bf9685874e9b2381ff19d6113e1490d50471d6135de8d3479dd521b5cac79"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 5,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "338c37e618666e7b3fff12117fce16429175acdbc6aa3348999ac8e9ad5f2068"
+        }
+      ],
+      "artifacts": [
+        {
+          "label": {
+            "ru": "Открыть офлайн-демо",
+            "en": "Open offline demo"
+          },
+          "url": "demos/06/index.html",
+          "kind": "demo"
+        },
+        {
+          "label": {
+            "ru": "Sample: выгрузка CSV",
+            "en": "Sample: CSV export"
+          },
+          "url": "evidence/06/sample.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Holdout: выгрузка CSV",
+            "en": "Holdout: CSV export"
+          },
+          "url": "evidence/06/holdout.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 1280px",
+            "en": "Screenshot 1280px"
+          },
+          "url": "evidence/06/screen-1280.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 390px",
+            "en": "Screenshot 390px"
+          },
+          "url": "evidence/06/screen-390.png",
+          "kind": "screenshot"
+        }
+      ]
+    },
+    {
+      "id": "business-07",
+      "direction": "catalog",
+      "status": "scoped_pass",
+      "title": {
+        "ru": "Контроль каталога",
+        "en": "Catalog quality check"
+      },
+      "goal": {
+        "ru": "Нормализовать SKU и поля, выделить дубли и неполные записи.",
+        "en": "Normalize SKUs and fields; surface duplicate and incomplete records."
+      },
+      "initial": {
+        "ru": "Битый заголовок после импорта позволял выгрузить новый пустой CSV; операторский QA зафиксировал дефект.",
+        "en": "After importing a malformed header, export could still emit an empty CSV. Operator QA captured the problem."
+      },
+      "skill": {
+        "ru": "Заблокирован экспорт при ошибке схемы, очищено предыдущее состояние, валидные выходы не изменены.",
+        "en": "Block invalid-schema export, clear prior state, preserve valid outputs."
+      },
+      "test": {
+        "ru": "4 сценариев браузера, 1280/390 px; фактические выходы сохранены.",
+        "en": "4 browser scenarios at 1280/390 px; actual outputs retained."
+      },
+      "benefit": {
+        "ru": "Подготовка чистого каталога к импорту и список ручного разбора.",
+        "en": "Prepare a clean catalog for import and a queue for manual review."
+      },
+      "limit": {
+        "ru": "Не меняет исходный каталог и не выполняет настоящий импорт.",
+        "en": "Does not modify the source catalog or actually import data."
+      },
+      "authorship": {
+        "ru": "Локальная Qwen: первоначальные исходники и итерации; Gemini: интерфейс; оператор: независимая проверка и указанные исправления. Не считать весь результат автономным.",
+        "en": "Local Qwen: initial sources and iterations; Gemini: interface; operator: independent validation and listed repairs. Do not treat the whole result as autonomous."
+      },
+      "local_model_metrics": {
+        "calls": 1,
+        "tokens": 5477,
+        "inference_s": 27.624,
+        "scope": "local model invocation log, not total work time; excludes other model and operator time"
+      },
+      "tests": [
+        {
+          "dataset": "sample",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 2,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "03088a595eb35a436949b82d41ed7d08540aa1a694158316374ee4f945f05eff"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 4,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "b1d9156ac3620a1bd3aa474fb657a42f36df2b1f213308ac48a6d219ffb91b9e"
+        },
+        {
+          "dataset": "sample",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 2,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "03088a595eb35a436949b82d41ed7d08540aa1a694158316374ee4f945f05eff"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 4,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "b1d9156ac3620a1bd3aa474fb657a42f36df2b1f213308ac48a6d219ffb91b9e"
+        }
+      ],
+      "artifacts": [
+        {
+          "label": {
+            "ru": "Открыть офлайн-демо",
+            "en": "Open offline demo"
+          },
+          "url": "demos/07/index.html",
+          "kind": "demo"
+        },
+        {
+          "label": {
+            "ru": "Sample: выгрузка CSV",
+            "en": "Sample: CSV export"
+          },
+          "url": "evidence/07/sample.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Holdout: выгрузка CSV",
+            "en": "Holdout: CSV export"
+          },
+          "url": "evidence/07/holdout.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 1280px",
+            "en": "Screenshot 1280px"
+          },
+          "url": "evidence/07/screen-1280.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 390px",
+            "en": "Screenshot 390px"
+          },
+          "url": "evidence/07/screen-390.png",
+          "kind": "screenshot"
+        }
+      ]
+    },
+    {
+      "id": "business-08",
+      "direction": "planning",
+      "status": "scoped_pass",
+      "title": {
+        "ru": "Планировщик загрузки",
+        "en": "Capacity planner"
+      },
+      "goal": {
+        "ru": "Показать расписание участков, просрочку и некорректные задания.",
+        "en": "Show resource schedules, late jobs and invalid tasks."
+      },
+      "initial": {
+        "ru": "После замены файла старое состояние экспорта не инвалидировалось сразу.",
+        "en": "Changing an input file did not immediately invalidate previous export state."
+      },
+      "skill": {
+        "ru": "Состояние и CSV очищаются до расчёта; доступность выгрузки соответствует текущим данным.",
+        "en": "Clear state and CSV before recalculation; export availability reflects current data."
+      },
+      "test": {
+        "ru": "4 сценариев браузера, 1280/390 px; фактические выходы сохранены.",
+        "en": "4 browser scenarios at 1280/390 px; actual outputs retained."
+      },
+      "benefit": {
+        "ru": "Видно, какие участки и сроки требуют внимания.",
+        "en": "See which resources and deadlines need attention."
+      },
+      "limit": {
+        "ru": "Одношаговая эвристика, не оптимальный производственный план.",
+        "en": "Single-stage heuristic, not an optimal production schedule."
+      },
+      "authorship": {
+        "ru": "Локальная Qwen: первоначальные исходники и итерации; Gemini: интерфейс; оператор: независимая проверка и указанные исправления. Не считать весь результат автономным.",
+        "en": "Local Qwen: initial sources and iterations; Gemini: interface; operator: independent validation and listed repairs. Do not treat the whole result as autonomous."
+      },
+      "local_model_metrics": {
+        "calls": 3,
+        "tokens": 8376,
+        "inference_s": 37.86,
+        "scope": "local model invocation log, not total work time; excludes other model and operator time"
+      },
+      "tests": [
+        {
+          "dataset": "sample",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 5,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "1e46455979438a3937cf8a88d9c4868169620b8926a38810593d6239a0e5ca41"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 7,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "361c6b4218f337cdab827097b0c2fef5207245384a1dca6f52709baf5f49495a"
+        },
+        {
+          "dataset": "sample",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 5,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "1e46455979438a3937cf8a88d9c4868169620b8926a38810593d6239a0e5ca41"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 7,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "361c6b4218f337cdab827097b0c2fef5207245384a1dca6f52709baf5f49495a"
+        }
+      ],
+      "artifacts": [
+        {
+          "label": {
+            "ru": "Открыть офлайн-демо",
+            "en": "Open offline demo"
+          },
+          "url": "demos/08/index.html",
+          "kind": "demo"
+        },
+        {
+          "label": {
+            "ru": "Sample: выгрузка CSV",
+            "en": "Sample: CSV export"
+          },
+          "url": "evidence/08/sample.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Holdout: выгрузка CSV",
+            "en": "Holdout: CSV export"
+          },
+          "url": "evidence/08/holdout.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 1280px",
+            "en": "Screenshot 1280px"
+          },
+          "url": "evidence/08/screen-1280.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 390px",
+            "en": "Screenshot 390px"
+          },
+          "url": "evidence/08/screen-390.png",
+          "kind": "screenshot"
+        }
+      ]
+    },
+    {
+      "id": "business-09",
+      "direction": "documents",
+      "status": "scoped_pass",
+      "title": {
+        "ru": "Этикетки → приёмка с аудитом",
+        "en": "Vision labels → receiving with audit"
+      },
+      "goal": {
+        "ru": "Связать подтверждённые записи распознавания с заказом и сформировать акт.",
+        "en": "Link accepted recognition records to expected orders and produce a receiving report."
+      },
+      "initial": {
+        "ru": "Интерфейс показывал 0 записей audit при фактических массивах orders/sources; JSON был помечен как опциональный.",
+        "en": "The UI showed zero audit records despite actual orders/sources arrays; JSON was labeled optional."
+      },
+      "skill": {
+        "ru": "Исправлена схема аудита, обязательный парный JSON, проверка ID/поставленного/брака; исходная Python-цепочка сохранена.",
+        "en": "Fix audit schema, require matching JSON and verify ID/delivered/damaged; preserve the Python pipeline."
+      },
+      "test": {
+        "ru": "4 browser CSV, CLI 4/4 файлов побайтово; holdout: 6 заказов (5 спорных), 8 источников (6 не использованы). Проверены импорт без audit и неверная пара (отказ), правильная пара (успех) на обоих размерах.",
+        "en": "4 browser CSV, CLI 4/4 files byte-identical; holdout: 6 orders (5 review), 8 sources (6 unused). Missing audit and mismatched pair rejected; correct pair accepted at both widths."
+      },
+      "benefit": {
+        "ru": "Оператор видит неиспользованные изображения и неподтверждённые позиции, отдельно от акта.",
+        "en": "Operator sees unused images and unconfirmed positions separately from the report."
+      },
+      "limit": {
+        "ru": "Связка сравнивает ID и количества, не доказывает физический факт поставки. Нет ERP.",
+        "en": "Pairing checks IDs and quantities, not physical delivery. No ERP."
+      },
+      "authorship": {
+        "ru": "Локальная Qwen: первоначальные исходники и итерации; Gemini: интерфейс; оператор: независимая проверка и указанные исправления. Не считать весь результат автономным.",
+        "en": "Local Qwen: initial sources and iterations; Gemini: interface; operator: independent validation and listed repairs. Do not treat the whole result as autonomous."
+      },
+      "local_model_metrics": {
+        "calls": 6,
+        "tokens": 29042,
+        "inference_s": 76.312,
+        "scope": "local model invocation log, not total work time; excludes other model and operator time"
+      },
+      "tests": [
+        {
+          "dataset": "sample",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 3,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "f378f94052138e24418106a75b13fc1b40a1b14fd842e3a0cd852b615be815de"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 1280,
+          "no_overflow": true,
+          "rows": 1,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "e6bc198b4b689fb3fe50d3c095e67cdcf4b78378e6eef5fcc3ddf2b252de3138"
+        },
+        {
+          "dataset": "sample",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 3,
+          "match": true,
+          "reset_before_import": true,
+          "malformed_export_blocked": true,
+          "sha256": "f378f94052138e24418106a75b13fc1b40a1b14fd842e3a0cd852b615be815de"
+        },
+        {
+          "dataset": "holdout",
+          "viewport_px": 390,
+          "no_overflow": true,
+          "rows": 1,
+          "match": true,
+          "reset_before_import": null,
+          "malformed_export_blocked": null,
+          "sha256": "e6bc198b4b689fb3fe50d3c095e67cdcf4b78378e6eef5fcc3ddf2b252de3138"
+        }
+      ],
+      "artifacts": [
+        {
+          "label": {
+            "ru": "Открыть офлайн-демо",
+            "en": "Open offline demo"
+          },
+          "url": "demos/09/index.html",
+          "kind": "demo"
+        },
+        {
+          "label": {
+            "ru": "Sample: выгрузка CSV",
+            "en": "Sample: CSV export"
+          },
+          "url": "evidence/09/sample.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Holdout: выгрузка CSV",
+            "en": "Holdout: CSV export"
+          },
+          "url": "evidence/09/holdout.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 1280px",
+            "en": "Screenshot 1280px"
+          },
+          "url": "evidence/09/screen-1280.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 390px",
+            "en": "Screenshot 390px"
+          },
+          "url": "evidence/09/screen-390.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "PDF после исправления",
+            "en": "PDF after repair"
+          },
+          "url": "evidence/09/report-after.pdf",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "PDF до исправления",
+            "en": "PDF before repair"
+          },
+          "url": "evidence/09/report-before.pdf",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "До: 0 записей аудита",
+            "en": "Before: zero audit rows"
+          },
+          "url": "evidence/09/before.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "После: реальный аудит holdout",
+            "en": "After: actual holdout audit"
+          },
+          "url": "evidence/09/after.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "Python adapter",
+            "en": "Python adapter"
+          },
+          "url": "demos/09/adapter.py",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Audit JSON",
+            "en": "Audit JSON"
+          },
+          "url": "evidence/09/audit.json",
+          "kind": "artifact"
+        }
+      ]
+    },
+    {
+      "id": "business-10",
+      "direction": "documents",
+      "status": "scoped_pass",
+      "title": {
+        "ru": "Ручная проверка распознанных этикеток",
+        "en": "Manual review of recognized labels"
+      },
+      "goal": {
+        "ru": "Сопоставить два локальных прохода VLM с фото, подтверждать только проверенное.",
+        "en": "Compare two local VLM readings with the actual photo and confirm only reviewed fields."
+      },
+      "initial": {
+        "ru": "Заявлено 9 встроенных фото, фактически 0; имена и printed_check потеряны. Формула JS обращалась к отсутствующему элементу regex. Ручной ввод терял фокус.",
+        "en": "Nine embedded images were claimed; there were zero. Names and printed_check were lost. JS checksum read a missing regex group. Editing lost focus."
+      },
+      "skill": {
+        "ru": "Восстановлены 9 синтетических оригиналов по SHA, поля и формула; неправильный код блокируется, ручное подтверждение отменяется при изменении, CSV/JSON совместимы с adapter.",
+        "en": "Restored nine synthetic originals by SHA, fields and checksum; bad check blocked, edits revoke manual confirmation, CSV/JSON compatible with adapter."
+      },
+      "test": {
+        "ru": "9 фото, 4 auto/5 review, два размера окна, фокус/контрольный код/отмена PASS; CSV→adapter 2/2 файлов побайтово.",
+        "en": "9 photos, 4 auto/5 review, two viewport sizes, focus/checksum/revocation PASS; CSV→adapter 2/2 files byte-identical."
+      },
+      "benefit": {
+        "ru": "Сомнительные распознавания идут на разбор, а не превращаются в придуманные данные.",
+        "en": "Uncertain readings enter review instead of becoming invented data."
+      },
+      "limit": {
+        "ru": "Свежий VLM в этом QA не запускался; использованы реальные сохранённые выводы двух проходов на учебных этикетках.",
+        "en": "No fresh VLM run in this QA; real saved two-pass outputs on training labels were used."
+      },
+      "authorship": {
+        "ru": "Локальная Qwen: первоначальные исходники и итерации; Gemini: интерфейс; оператор: независимая проверка и указанные исправления. Не считать весь результат автономным.",
+        "en": "Local Qwen: initial sources and iterations; Gemini: interface; operator: independent validation and listed repairs. Do not treat the whole result as autonomous."
+      },
+      "local_model_metrics": {
+        "calls": 18,
+        "tokens": 14528,
+        "inference_s": 76.343,
+        "scope": "local model invocation log, not total work time; excludes other model and operator time"
+      },
+      "tests": [
+        {
+          "width": 1280,
+          "noOverflow": true,
+          "summary": {
+            "total": "9",
+            "auto": "4",
+            "review": "5",
+            "photos": 9
+          },
+          "reviewCards": 5,
+          "focusKept": true,
+          "badChecksumBlocked": true,
+          "goodChecksumEnabled": true,
+          "manualCount": "1",
+          "changedResets": true,
+          "dataset": "saved_two_pass"
+        },
+        {
+          "width": 390,
+          "noOverflow": true,
+          "summary": {
+            "total": "9",
+            "auto": "4",
+            "review": "5",
+            "photos": 9
+          },
+          "reviewCards": 5,
+          "focusKept": true,
+          "badChecksumBlocked": true,
+          "goodChecksumEnabled": true,
+          "manualCount": "1",
+          "changedResets": true,
+          "dataset": "saved_two_pass"
+        }
+      ],
+      "artifacts": [
+        {
+          "label": {
+            "ru": "Открыть офлайн-демо",
+            "en": "Open offline demo"
+          },
+          "url": "demos/10/Review.html",
+          "kind": "demo"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 1280px",
+            "en": "Screenshot 1280px"
+          },
+          "url": "evidence/10/screen-1280.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "Скриншот 390px",
+            "en": "Screenshot 390px"
+          },
+          "url": "evidence/10/screen-390.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "До: 0 фотографий",
+            "en": "Before: zero images"
+          },
+          "url": "evidence/10/before.png",
+          "kind": "screenshot"
+        },
+        {
+          "label": {
+            "ru": "accepted.csv: фактический экспорт",
+            "en": "accepted.csv: actual export"
+          },
+          "url": "evidence/10/accepted.csv",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "review.json: фактический экспорт",
+            "en": "review.json: actual export"
+          },
+          "url": "evidence/10/review.json",
+          "kind": "artifact"
+        },
+        {
+          "label": {
+            "ru": "Выход адаптера",
+            "en": "Adapter output"
+          },
+          "url": "evidence/10/delivery.csv",
+          "kind": "artifact"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": {
+        "ru": "Полный реестр браузерных проверок",
+        "en": "Complete browser test register"
+      },
+      "url": "evidence/browser_matrix.json",
+      "kind": "artifact"
+    },
+    {
+      "label": {
+        "ru": "Цепочка заказов: экспорт и аудит",
+        "en": "Order chain export and audit"
+      },
+      "url": "evidence/chain_browser.json",
+      "kind": "artifact"
+    },
+    {
+      "label": {
+        "ru": "Офлайн CLI: 15 файлов и контрпримеры",
+        "en": "Offline CLI: 15 file checks and counterexamples"
+      },
+      "url": "evidence/cli_matrix.json",
+      "kind": "artifact"
+    },
+    {
+      "label": {
+        "ru": "Проверка интерактивного журнала",
+        "en": "Interactive journal validation"
+      },
+      "url": "evidence/journal-test.json",
+      "kind": "artifact"
+    },
+    {
+      "label": {
+        "ru": "Печать: все 52 строки, 3 листа",
+        "en": "Print: all 52 rows, 3 pages"
+      },
+      "url": "evidence/print-check.json",
+      "kind": "artifact"
+    },
+    {
+      "label": {
+        "ru": "Происхождение учебных этикеток (SHA)",
+        "en": "Synthetic label provenance (SHA)"
+      },
+      "url": "evidence/label_provenance.json",
+      "kind": "artifact"
+    },
+    {
+      "label": {
+        "ru": "Контрпример: отсутствующий/неверный audit; печать после фильтра",
+        "en": "Counterexample: missing/mismatched audit; print after filtering"
+      },
+      "url": "evidence/audit-pair-test.json",
+      "kind": "artifact"
+    }
+  ],
+  "alpha": {
+    "ru": "Studio / DOT’s Life: добровольное тестирование альфы. Альфа экспериментальная; модели и приложения настраиваются отдельно, не все функции проверены на чистой установке. Если проект полезен, можно добровольно поддержать разработку. Донат не является покупкой, подпиской или гарантией функций/сроков.",
+    "en": "Studio / DOT’s Life: voluntary alpha testing. This is experimental software; models and applications are configured separately, and not every feature has been verified on a clean installation. If it is useful, you may optionally support development. A donation is not a purchase, subscription or guarantee of features or delivery dates.",
+    "donation_url": "https://boosty.to/arcadehub",
+    "release_url": "../index.html#studio"
+  }
+}

@@ -1,0 +1,4 @@
+﻿sku,status,unit_net_rub,revenue_net_rub,total_cost_net_rub,profit_net_rub,margin_pct,min_unit_net_rub,total_gross_rub
+A-1,review,135.00,1350.00,1100.00,250.00,18.52,137.50,1620.00
+A-2,review,48.00,240.00,270.00,-30.00,-12.50,63.53,240.00
+A-3,ok,50.00,150.00,65.00,85.00,56.67,30.96,180.00

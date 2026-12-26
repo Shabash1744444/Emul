@@ -1,0 +1,8 @@
+﻿row,job_id,resource,status,start_day,start_minute,finish_day,finish_minute,late_days,name
+1,B2,MILL,late,2,0,2,300,1,деталь
+2,B1,MILL,ok,1,0,1,299,0,"срочно, комплект"
+3,B3,MILL,ok,1,299,1,300,0,<img src=x onerror=alert(1)>
+4,B4,MILL,late,3,0,4,1,1,две смены
+5,B5,QA,ok,1,0,1,120,0,ровно смена
+6,B6,QA,late,2,0,3,1,1,контроль
+7,B7,ASSEMBLY,late,1,0,2,40,1,готовность

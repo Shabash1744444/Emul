@@ -1,0 +1,17 @@
+﻿request_id,order_id,sku,return_qty,condition
+E1,D2,Z,4,sealed
+E2,D2,Z,3,sealed
+ E2 ,D2,Z,1,sealed
+E3,D2,Z,2,sealed
+E4,D2,Z,1,opened
+E5,D1,Z,1,sealed
+E6,D3,Y,0,sealed
+E7,D3,Y,1.0,sealed
+E8,D3,Y,1,damaged
+E9,D7,F,3,sealed
+E10,D6,F,1,sealed
+=BAD,D4,Y,1,sealed
+E12,D4,Y,1,unknown
+E13,D4,Y,1,sealed
+E14,D5,Q,1,sealed
+E15,D7,F,1,sealed

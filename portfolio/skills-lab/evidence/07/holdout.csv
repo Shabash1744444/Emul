@@ -1,0 +1,5 @@
+﻿sku,product_name,category,unit,price_rub,stock
+X-11,"Планка, оцинкованная",Сталь,шт,15.5,8
+X-15,"'=HYPERLINK(""x"")",Тест,шт,19.99,0
+X-16,<img src=x onerror=alert(1)>,Тест,шт,35,3
+X-17,Стальной угол,Крепёж,шт,45,4

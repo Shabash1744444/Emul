@@ -1,0 +1,5 @@
+﻿sku,open_order_shortage,recommendation_qty,state
+J1,15,12,quantity_gap
+J5,4,5,quantity_only_covers
+J6,4,,no_recommendation_data
+UNRELATED,0,1,stock_only

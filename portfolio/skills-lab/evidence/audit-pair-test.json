@@ -1,0 +1,26 @@
+{
+  "outRows": [
+    {
+      "width": 1280,
+      "missingAuditBlocked": true,
+      "wrongAuditBlocked": true,
+      "correctPairEnabled": true,
+      "rows": 14
+    },
+    {
+      "width": 390,
+      "missingAuditBlocked": true,
+      "wrongAuditBlocked": true,
+      "correctPairEnabled": true,
+      "rows": 14
+    }
+  ],
+  "filteredVisibleRows": 8,
+  "dialogs": [
+    "Сначала загрузите корректный audit.json вместе с delivery.csv.",
+    "Ошибка обработки: CSV не соответствует строкам ready в audit.json: проверьте идентификаторы и количество.",
+    "Сначала загрузите корректный audit.json вместе с delivery.csv.",
+    "Ошибка обработки: CSV не соответствует строкам ready в audit.json: проверьте идентификаторы и количество."
+  ],
+  "errors": []
+}

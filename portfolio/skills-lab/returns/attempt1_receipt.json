@@ -1,0 +1,25 @@
+{
+  "model": "qwen4-35b-a3b local Strata IQ2_S",
+  "scope": "one independently authored CLI with supplied prior procedural recipe; fresh hidden synthetic datasets; no weights changed",
+  "gpu_before_gib": 3.1082191467285156,
+  "cases": {},
+  "stage": "testing",
+  "load_s": 10.011,
+  "gpu_loaded_gib": 16.17412567138672,
+  "inference_s": 40.629,
+  "usage": {
+    "prompt_tokens": 630,
+    "completion_tokens": 6000,
+    "total_tokens": 6630,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4516
+    },
+    "service_tier": "standard"
+  },
+  "finish_reason": "length",
+  "gpu_after_gib": 3.1082191467285156,
+  "gpu_released": true
+}

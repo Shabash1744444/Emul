@@ -1,0 +1,3 @@
+﻿row,sku,status,available,lead_need,target,shortfall,suggested_qty,urgent
+2,X3,order,0,5,12,12,12,true
+5,Z9,order,0,4,6,6,6,true

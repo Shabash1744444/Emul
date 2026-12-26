@@ -1,0 +1,246 @@
+[
+  {
+    "file": "holdout/label_04.jpg",
+    "decision": "auto",
+    "status": "accepted",
+    "fields": {
+      "sku": "ST-9051",
+      "lot": "L-0264",
+      "qty": 18,
+      "printed_check": "84"
+    },
+    "reasons": [],
+    "primary": {
+      "sku": "ST-9051",
+      "lot": "L-0264",
+      "qty": "18",
+      "check": "84"
+    },
+    "secondary": {
+      "sku": "ST-9051",
+      "lot": "L-0264",
+      "qty": "18",
+      "check": "84"
+    },
+    "source_sha256": "0993fca9cc81345a22cf668c5d12c61ab3a9e3a006bbc2609edd95705d323b2f"
+  },
+  {
+    "file": "holdout/label_05.jpg",
+    "decision": "auto",
+    "status": "accepted",
+    "fields": {
+      "sku": "ST-2608",
+      "lot": "L-8153",
+      "qty": 60,
+      "printed_check": "28"
+    },
+    "reasons": [],
+    "primary": {
+      "sku": "ST-2608",
+      "lot": "L-8153",
+      "qty": "60",
+      "check": "28"
+    },
+    "secondary": {
+      "sku": "ST-2608",
+      "lot": "L-8153",
+      "qty": "60",
+      "check": "28"
+    },
+    "source_sha256": "22a26bfe7996a6abe852bb63beebdf0bfe00f006880017bed93ac9d3433e9046"
+  },
+  {
+    "file": "holdout/label_06.jpg",
+    "decision": "review",
+    "status": "review",
+    "fields": {
+      "sku": null,
+      "lot": "L-5209",
+      "qty": 34,
+      "printed_check": "49"
+    },
+    "reasons": [
+      "invalid_or_unreadable_sku",
+      "visual_review",
+      "read_mismatch_sku",
+      "second_visual_review"
+    ],
+    "primary": {
+      "sku": "",
+      "lot": "L-5209",
+      "qty": "34",
+      "check": "49"
+    },
+    "secondary": {
+      "sku": "",
+      "lot": "L-5209",
+      "qty": "34",
+      "check": "49"
+    },
+    "source_sha256": "d7d35d0a480b60da9e837c775a8ac519b0e6996aff30f7ba9302513635da4f4a"
+  },
+  {
+    "file": "holdout/label_07.jpg",
+    "decision": "review",
+    "status": "review",
+    "fields": {
+      "sku": "ST-4018",
+      "lot": "L-0702",
+      "qty": 8,
+      "printed_check": "40"
+    },
+    "reasons": [
+      "checksum_mismatch"
+    ],
+    "primary": {
+      "sku": "ST-4018",
+      "lot": "L-0702",
+      "qty": "8",
+      "check": "40"
+    },
+    "secondary": {
+      "sku": "ST-4018",
+      "lot": "L-0702",
+      "qty": "8",
+      "check": "40"
+    },
+    "source_sha256": "ca3542a7fe478728c8e1e8083648577dbef77fbb50d797adc47c17da40504442"
+  },
+  {
+    "file": "holdout/label_08.jpg",
+    "decision": "review",
+    "status": "review",
+    "fields": {
+      "sku": "ST-1306",
+      "lot": null,
+      "qty": 42,
+      "printed_check": "09"
+    },
+    "reasons": [
+      "invalid_or_unreadable_lot",
+      "visual_review",
+      "read_mismatch_lot",
+      "second_visual_review"
+    ],
+    "primary": {
+      "sku": "ST-1306",
+      "lot": "",
+      "qty": "42",
+      "check": "09"
+    },
+    "secondary": {
+      "sku": "ST-1306",
+      "lot": "",
+      "qty": "42",
+      "check": "09"
+    },
+    "source_sha256": "7edae2187133bdbd2b534a395d68e0370ab75fb315f125d9b8ffeb5ee8d05cc2"
+  },
+  {
+    "file": "holdout/label_09.jpg",
+    "decision": "auto",
+    "status": "accepted",
+    "fields": {
+      "sku": "ST-7041",
+      "lot": "L-1980",
+      "qty": 13,
+      "printed_check": "27"
+    },
+    "reasons": [],
+    "primary": {
+      "sku": "ST-7041",
+      "lot": "L-1980",
+      "qty": "13",
+      "check": "27"
+    },
+    "secondary": {
+      "sku": "ST-7041",
+      "lot": "L-1980",
+      "qty": "13",
+      "check": "27"
+    },
+    "source_sha256": "36823857e40f5e00b1d9ab1b76bdd049719ab8078d4d8265ee844b14bffb4247"
+  },
+  {
+    "file": "sample/label_01.jpg",
+    "decision": "auto",
+    "status": "accepted",
+    "fields": {
+      "sku": "ST-4827",
+      "lot": "L-1936",
+      "qty": 24,
+      "printed_check": "41"
+    },
+    "reasons": [],
+    "primary": {
+      "sku": "ST-4827",
+      "lot": "L-1936",
+      "qty": "24",
+      "check": "41"
+    },
+    "secondary": {
+      "sku": "ST-4827",
+      "lot": "L-1936",
+      "qty": "24",
+      "check": "41"
+    },
+    "source_sha256": "d0cb48cac60628721008a0736babd4fd31233a267383d858ff5cf3505a6a9f13"
+  },
+  {
+    "file": "sample/label_02.jpg",
+    "decision": "review",
+    "status": "review",
+    "fields": {
+      "sku": "ST-0719",
+      "lot": "L-2085",
+      "qty": null,
+      "printed_check": "18"
+    },
+    "reasons": [
+      "invalid_or_unreadable_qty",
+      "visual_review",
+      "read_mismatch_qty",
+      "second_visual_review"
+    ],
+    "primary": {
+      "sku": "ST-0719",
+      "lot": "L-2085",
+      "qty": "",
+      "check": "18"
+    },
+    "secondary": {
+      "sku": "ST-0719",
+      "lot": "L-2085",
+      "qty": "",
+      "check": "18"
+    },
+    "source_sha256": "5af7403bb48babba97ae26a1ba76ef26951542aaf15ecbff3b20a7750ce619b6"
+  },
+  {
+    "file": "sample/label_03.jpg",
+    "decision": "review",
+    "status": "review",
+    "fields": {
+      "sku": "ST-3185",
+      "lot": "L-7190",
+      "qty": 7,
+      "printed_check": "58"
+    },
+    "reasons": [
+      "checksum_mismatch"
+    ],
+    "primary": {
+      "sku": "ST-3185",
+      "lot": "L-7190",
+      "qty": "7",
+      "check": "58"
+    },
+    "secondary": {
+      "sku": "ST-3185",
+      "lot": "L-7190",
+      "qty": "7",
+      "check": "58"
+    },
+    "source_sha256": "62809e6ab5776bdbae4657558bfdb8e548002ebc475562e6ae94e20294583ae8"
+  }
+]

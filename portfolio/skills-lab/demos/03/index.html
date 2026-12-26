@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>План восполнения запасов</title>
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--border:#d8dee6;--border-soft:#e9eef4;--ink:#0f172a;--muted:#475569;--accent:#2563eb;--accent-h:#1d4ed8;--danger:#dc2626;--danger-bg:#fef2f2;--warn:#b45309;--warn-bg:#fffbeb;--ok:#047857;--ok-bg:#ecfdf5;--neutral:#475569;--neutral-bg:#f1f5f9;--radius:8px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);padding:16px}
+.wrap,header,.controls,.workspace,.footnote{max-width:1120px;margin-left:auto;margin-right:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+header h1,.wrap>h1{margin:0;font-size:20px;font-weight:650;letter-spacing:-.01em}
+.caption,.subtitle{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.preset-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
+.preset-btn,button{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{background:#f1f5f9;border-color:#cbd5e1}
+button:disabled{opacity:.45;cursor:not-allowed}
+#run-button,.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+#run-button:hover,.btn-primary:hover{background:var(--accent-h)}
+.controls,.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.card{display:block}
+.card h2{margin:0 0 10px;font-size:15px;font-weight:600}
+.field,.file-group{display:flex;flex-direction:column;gap:4px;min-width:160px;flex:1 1 180px}
+.field label,.file-group label{font-size:12px;font-weight:600;color:var(--muted)}
+input[type="file"],input[type="date"],input[type="search"],select{border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px;background:#fff;color:var(--ink);max-width:100%}
+.file-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card-row,.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.card-row>div,.summary-item,.summary .metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
+.summary table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.summary table td{padding:8px 12px;border-bottom:1px solid var(--border-soft)}
+.summary table td:last-child{text-align:right;font-weight:700}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button[aria-pressed="true"],.tab.active{background:#eff6ff;color:var(--accent);border-color:#bfdbfe;font-weight:600}
+.scroll-wrap,.table-wrap,.tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-soft);white-space:nowrap}
+th{background:#f8fafc;color:var(--muted);font-size:12px;font-weight:600;user-select:none}
+th.sortable{cursor:pointer}
+th.sortable:hover{color:var(--ink);background:#eef2f6}
+tr:hover td{background:#fafcff}
+tr.invalid-row td{background:#fef2f2}
+tr.urgent-row td{background:#fffbeb}
+.status-badge,.badge,.flag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:500}
+.status-overdue,.badge-invalid,.flag{background:var(--danger-bg);color:var(--danger)}
+.status-at_risk,.badge-order{background:var(--warn-bg);color:var(--warn)}
+.status-ok,.status-on_track,.status-completed,.badge-ok,.flag-ok{background:var(--ok-bg);color:var(--ok)}
+.status-overdelivered,.status-completed_late{background:var(--neutral-bg);color:var(--neutral)}
+.prio-high{background:var(--danger-bg);color:var(--danger)}
+.prio-med{background:var(--warn-bg);color:var(--warn)}
+.prio-low{background:var(--neutral-bg);color:var(--neutral)}
+.invalid-section,.review-section{background:var(--surface);border:1px solid #fecaca;border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.invalid-section h2,.review-section h2{margin:0 0 8px;font-size:14px;color:var(--danger)}
+.err-list{margin:0;padding-left:18px;font-size:13px;color:var(--ink)}
+.error-msg,.alert-err{color:var(--danger);font-size:13px;margin-top:8px;font-weight:500}
+.hidden{display:none!important}
+.footnote,.disclaimer,.note{font-size:12px;color:var(--muted);margin-top:8px;white-space:pre-line}
+@media(max-width:720px){
+  body{padding:10px}
+  .file-row{grid-template-columns:1fr}
+  .controls{flex-direction:column;align-items:stretch}
+  .controls button,.preset-bar button{width:100%;text-align:center}
+  th,td{padding:6px 8px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header><h1>Пополнение запасов</h1><div class="preset-bar"><button type="button" class="preset-btn" data-preset="sample">Пример (sample)</button><button type="button" class="preset-btn" data-preset="holdout">Новый набор (holdout)</button><button type="button" class="preset-btn" data-preset="edge">Контрпример (edge)</button></div></header>
+
+<div class="controls">
+  <div class="field"><label for="items-file">Остатки и спрос</label><input type="file" id="items-file" accept=".csv,.txt"></div>
+  <button id="run-button">Рассчитать</button>
+  <button id="download-button" disabled>Выгрузить к заказу</button>
+</div>
+
+<div class="workspace"><div id="summary-section" class="summary hidden"></div>
+<div id="table-section" class="hidden"><div class="toolbar"><div class="tabs" aria-label="Фильтр"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="order" aria-pressed="false">К заказу</button><button data-filter="urgent" aria-pressed="false">Срочно</button><button data-filter="invalid" aria-pressed="false">Проверить</button></div><input id="row-search" type="search" placeholder="Артикул или название" aria-label="Поиск"><span id="visible-count"></span></div>
+  <div class="table-wrap">
+    <table class="data" id="results-table">
+      <thead>
+        <tr>
+          <th class="sortable" data-col="0">№</th><th class="sortable" data-col="1">Артикул</th><th class="sortable" data-col="2">Название / позиция</th><th class="sortable" data-col="3">Статус</th>
+          <th class="sortable" data-col="4">Доступно</th><th class="sortable" data-col="5">Спрос до поставки</th><th class="sortable" data-col="6">Цель</th>
+          <th class="sortable" data-col="7">Дефицит</th><th class="sortable" data-col="8">К заказу</th><th class="sortable" data-col="9">Срочно</th><th>Причина</th>
+        </tr>
+      </thead>
+      <tbody id="results-body"></tbody>
+    </table>
+  </div>
+</div></div><p class="footnote">Расчёт по спросу за 30 дней и подтверждённым поступлениям. Заказы не создаются автоматически.</p>
+<script>
+(function(){
+"use strict";
+
+var HEADERS=["sku","name","on_hand","reserved","inbound_due","demand_30d","lead_days","review_days","safety_days","pack","moq"];
+var NUMERIC_RE=/^(0|[1-9][0-9]*)$/;
+var SKU_RE=/^[A-Za-z0-9][A-Za-z0-9_-]*$/;
+
+function parseCSV(text){
+  if(text.charCodeAt(0)===0xFEFF) text=text.slice(1);
+  var rows=[];
+  var i=0,len=text.length;
+  while(i<len){
+    var row=[];
+    while(true){
+      var field="";
+      if(i<len&&text[i]==='"'){
+        i++;var closed=false;
+        while(i<len){
+          if(text[i]==='"'){
+            if(i+1<len&&text[i+1]==='"'){field+='"';i+=2}
+            else{i++;closed=true;break}
+          }else{field+=text[i];i++}
+        }
+      if(!closed||i<len&&text[i]!==','&&text[i]!=='\r'&&text[i]!=='\n')throw Error("Malformed CSV");
+      }else{
+        while(i<len&&text[i]!==','&&text[i]!=='\r'&&text[i]!=='\n'){field+=text[i];i++}
+      }
+      row.push(field);
+      if(i<len&&text[i]===','){i++}else{break}
+    }
+    if(i<len&&text[i]==='\r') i++;
+    if(i<len&&text[i]==='\n') i++;
+    rows.push(row);
+  }
+  return rows;
+}
+
+function validateRow(fields){
+  var errors=[];
+  if(fields.length!==HEADERS.length){errors.push("Неверное число полей");return errors}
+  var sku=fields[0];
+  if(!SKU_RE.test(sku)) errors.push("Недопустимый SKU: \u00ab"+sku+"\u00bb");
+  var numericIndices=[2,3,4,5,6,7,8,9,10];
+  var values={};
+  for(var k=0;k<numericIndices.length;k++){
+    var idx=numericIndices[k];
+    var v=fields[idx];
+    if(!NUMERIC_RE.test(v)){errors.push("Поле \u00ab"+HEADERS[idx]+"\u00bb не является целым числом: \u00ab"+v+"\u00bb");values[HEADERS[idx]]=null}
+    else{var n=parseInt(v,10);if(n>1000000){errors.push("Поле \u00ab"+HEADERS[idx]+"\u00bb превышает 1 000 000: "+n);values[HEADERS[idx]]=null}else{values[HEADERS[idx]]=n}}
+  }
+  if(values["pack"]!==null&&values["pack"]<1) errors.push("pack должен быть > 0");
+  var keys=["lead_days","review_days","safety_days"];
+  for(var j=0;j<keys.length;j++){if(values[keys[j]]!==null&&values[keys[j]]>365) errors.push(keys[j]+" не должен превышать 365")}
+  return errors;
+}
+
+function computeRow(fields){
+  var on_hand=parseInt(fields[2],10);
+  var reserved=parseInt(fields[3],10);
+  var inbound_due=parseInt(fields[4],10);
+  var demand_30d=parseInt(fields[5],10);
+  var lead_days=parseInt(fields[6],10);
+  var review_days=parseInt(fields[7],10);
+  var safety_days=parseInt(fields[8],10);
+  var pack=parseInt(fields[9],10);
+  var moq=parseInt(fields[10],10);
+  var available=on_hand-reserved+inbound_due;
+  var lead_need=Math.ceil(demand_30d*lead_days/30);
+  var target=Math.ceil(demand_30d*(lead_days+review_days+safety_days)/30);
+  var shortfall=Math.max(0,target-available);
+  var suggested_qty=0;
+  if(shortfall>0) suggested_qty=Math.ceil(Math.max(shortfall,moq)/pack)*pack;
+  var urgent=available<lead_need;
+  var status=suggested_qty>0?"order":"ok";
+  return{available:available,lead_need:lead_need,target:target,shortfall:shortfall,suggested_qty:suggested_qty,urgent:urgent,status:status};
+}
+
+function run(){
+  var fileInput=document.getElementById("items-file");
+  var downloadBtn=document.getElementById("download-button");
+  var summarySection=document.getElementById("summary-section");
+  var tableSection=document.getElementById("table-section");
+  var resultsBody=document.getElementById("results-body");
+
+  downloadBtn.disabled=true;
+  window.replenishmentApp=null;
+  summarySection.classList.add("hidden");
+  tableSection.classList.add("hidden");
+  resultsBody.innerHTML="";
+  tableSection.querySelectorAll("p").forEach(function(e){e.remove()});
+  if(!fileInput.files||fileInput.files.length===0){alert("Выберите CSV-файл.");return}
+
+  var file=fileInput.files[0];
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var text=e.target.result;
+    var rawRows;try{rawRows=parseCSV(text)}catch(e){alert("Некорректный CSV");return}
+    if(rawRows.length<2){alert("Файл пуст или содержит только заголовок.");return}
+
+    var headerRow=rawRows[0];
+    if(headerRow.length!==HEADERS.length){alert("Неверное число столбцов");return}
+    for(var h=0;h<HEADERS.length;h++){
+      if((headerRow[h]||"")!==HEADERS[h]){alert("Неверный заголовок. Ожидались: "+HEADERS.join(","));return}
+    }
+
+    var skuMap=Object.create(null);
+    for(var r=1;r<rawRows.length;r++){
+      var trimmedSku=(rawRows[r][0]||"").trim();
+      if(!skuMap[trimmedSku]) skuMap[trimmedSku]=[];
+      skuMap[trimmedSku].push(r);
+    }
+    var duplicateSkus=Object.create(null);
+    for(var k in skuMap){
+      if(skuMap[k].length>1){for(var j=0;j<skuMap[k].length;j++) duplicateSkus[skuMap[k][j]]=true}
+    }
+
+    var results=[];
+    var validCount=0,invalidCount=0,orderCount=0,urgentCount=0;
+
+    for(var r=1;r<rawRows.length;r++){
+      var fields=rawRows[r];
+      var rowNum=r;
+      var sku=fields[0]||"";
+
+      if(duplicateSkus[r]){
+        results.push({row:rowNum,sku:sku,status:"invalid",available:null,lead_need:null,target:null,shortfall:null,suggested_qty:null,urgent:null,reason:"Дубликат SKU"});
+        invalidCount++;continue;
+      }
+
+      var errors=validateRow(fields);
+      if(errors.length>0){
+        results.push({row:rowNum,sku:sku,status:"invalid",available:null,lead_need:null,target:null,shortfall:null,suggested_qty:null,urgent:null,reason:errors.join("; ")});
+        invalidCount++;continue;
+      }
+
+      var calc=computeRow(fields);
+      results.push({row:rowNum,sku:sku,status:calc.status,available:calc.available,lead_need:calc.lead_need,target:calc.target,shortfall:calc.shortfall,suggested_qty:calc.suggested_qty,urgent:calc.urgent,reason:null});
+      validCount++;
+      if(calc.status==="order") orderCount++;
+      if(calc.urgent) urgentCount++;
+    }
+
+    var csvLines=["row,sku,status,available,lead_need,target,shortfall,suggested_qty,urgent"];
+    for(var i=0;i<results.length;i++){
+      var r=results[i];
+      if(r.status==="order"){
+        csvLines.push([r.row,r.sku,r.status,r.available,r.lead_need,r.target,r.shortfall,r.suggested_qty,r.urgent?"true":"false"].join(","));
+      }
+    }
+    var csvContent=csvLines.join("\n");
+
+    window.replenishmentApp={
+      result:{results:results.map(function(r){return{row:r.row,sku:r.sku,status:r.status,available:r.available,lead_need:r.lead_need,target:r.target,shortfall:r.shortfall,suggested_qty:r.suggested_qty,urgent:r.urgent}})},
+      csv:csvContent
+    };
+
+    downloadBtn.disabled=(orderCount===0);
+
+    summarySection.classList.remove("hidden");
+    summarySection.innerHTML="";
+    var sumTable=document.createElement("table");
+    var rowsData=[["Всего строк",rawRows.length-1],["Принято",validCount],["На проверку",invalidCount],["К заказу",orderCount],["Срочно",urgentCount]];
+    for(var i=0;i<rowsData.length;i++){
+      var tr=document.createElement("tr");
+      var td1=document.createElement("td");td1.textContent=rowsData[i][0];
+      var td2=document.createElement("td");td2.textContent=String(rowsData[i][1]);
+      tr.appendChild(td1);tr.appendChild(td2);sumTable.appendChild(tr);
+    }
+    summarySection.appendChild(sumTable);
+
+    tableSection.classList.remove("hidden");
+    resultsBody.innerHTML="";
+
+    for(var i=0;i<results.length;i++){
+      var r=results[i];
+      var tr=document.createElement("tr");
+      if(r.status==="invalid") tr.className="invalid-row";
+      else if(r.urgent) tr.className="urgent-row";
+
+      tr.dataset.status=r.status;tr.dataset.urgent=r.urgent===true?"1":"0";var title=(rawRows[r.row]||[])[1]||"";tr.dataset.search=(r.sku+" "+title).toLowerCase();
+      var cells=[String(r.row),r.sku,title,null,
+        r.available!==null?String(r.available):"\u2014",
+        r.lead_need!==null?String(r.lead_need):"\u2014",
+        r.target!==null?String(r.target):"\u2014",
+        r.shortfall!==null?String(r.shortfall):"\u2014",
+        r.suggested_qty!==null?String(r.suggested_qty):"\u2014",
+        r.urgent!==null?(r.urgent?"Да":"Нет"):"\u2014",
+        r.reason||""];
+
+      for(var c=0;c<cells.length;c++){
+        var td=document.createElement("td");
+        if(c===3){
+          var badge=document.createElement("span");
+          if(r.status==="order"){badge.className="badge badge-order";badge.textContent="К заказу"}
+          else if(r.status==="ok"){badge.className="badge badge-ok";badge.textContent="Достаточно"}
+          else{badge.className="badge badge-invalid";badge.textContent="На проверку"}
+          td.appendChild(badge);
+        }else{
+          td.textContent=cells[c];
+        }
+        tr.appendChild(td);
+      }
+      resultsBody.appendChild(tr);
+    }
+
+    resetFilter();
+    if(invalidCount>0){
+      var noteP=document.createElement("p");
+      noteP.style.fontSize="0.82rem";noteP.style.marginTop="8px";noteP.style.color="#9a3412";
+      noteP.textContent="";
+    }
+  };
+  reader.readAsText(file,"UTF-8");
+}
+
+var filterMode='all';
+function applyFilter(){var term=document.getElementById('row-search').value.trim().toLowerCase(),visible=0;document.querySelectorAll('#results-body tr').forEach(function(tr){var ok=(filterMode==='all'||filterMode==='urgent'&&tr.dataset.urgent==='1'||tr.dataset.status===filterMode)&&(!term||tr.dataset.search.includes(term));tr.hidden=!ok;if(ok)visible++;});document.getElementById('visible-count').textContent=visible+' строк';}
+function resetFilter(){filterMode='all';document.getElementById('row-search').value='';document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='all')));applyFilter();}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filterMode=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyFilter();}));
+document.getElementById('row-search').addEventListener('input',applyFilter);
+
+function downloadCSV(){
+  if(!window.replenishmentApp||!window.replenishmentApp.csv) return;
+  var csv=window.replenishmentApp.csv;
+  var bom="\uFEFF";
+  var blob=new Blob([bom+csv],{type:"text/csv;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download="replenishment.csv";
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+
+document.getElementById("run-button").addEventListener("click",run);
+document.getElementById("download-button").addEventListener("click",downloadCSV);
+
+// === GEMINI ENHANCEMENTS: 1-click presets, sorting, stale-state reset ===
+(function(){
+  var P03_FX = {"sample": "sku,name,on_hand,reserved,inbound_due,demand_30d,lead_days,review_days,safety_days,pack,moq\nA-100,\"Крепёж, 100 шт\",30,10,8,90,7,7,3,10,20\nA-200,Кронштейн,90,5,0,30,10,7,3,5,5\nB-010,Втулка,0,8,0,0,2,7,2,6,12\nB-020,Кабель,5,0,0,31,1,2,0,4,1\nC-100,Ошибка данных,1.5,0,0,5,3,2,1,1,1\nDUP,Дубль,10,2,1,6,4,3,1,1,1\nDUP,Дубль 2,0,0,0,9,5,2,1,2,2\n", "holdout": "sku,name,on_hand,reserved,inbound_due,demand_30d,lead_days,review_days,safety_days,pack,moq\nK-01,=1+3,12,0,1,100,4,3,2,12,25\nK-02,Пластина,0,19,20,60,3,7,4,5,3\nK-03,Сальник,14,0,0,30,5,5,4,5,5\nK-04,Без спроса,8,8,0,0,8,7,3,3,10\nK-05,Неизвестный лид,5,0,0,10,,2,1,1,1\nK-06,Нулевой pack,6,0,0,15,7,7,3,0,1\n K-07 ,Пробел,10,0,0,30,7,7,1,10,10\nk-08,Шайба,0,0,1,1,1,1,0,1,1\nk-08,Дубль,1,0,0,1,1,1,0,1,1\nX-10,Кругление,0,0,0,31,1,1,1,6,7\nX-11,Порог,10,0,0,60,5,0,0,2,1\n", "edge": "sku,name,on_hand,reserved,inbound_due,demand_30d,lead_days,review_days,safety_days,pack,moq\nconstructor,Гайка,0,0,0,30,1,1,1,2,3\ntoString,\"Деталь \"\"X\"\", 2 шт\",0,0,0,1,1,1,0,1,1\nEXTRA,Лишнее поле,0,0,0,30,1,1,1,1,1,EXTRA\nSPACE,Пробел, 1,0,0,30,1,1,1,1,1\n"};
+  function clearStale(){
+    window.replenishmentApp = null;
+    var dl = document.getElementById('download-button'); if(dl) dl.disabled = true;
+    ['summary-section','table-section'].forEach(function(id){
+      var el = document.getElementById(id); if(el) el.classList.add('hidden');
+    });
+  }
+  var fIn = document.getElementById('items-file');
+  if(fIn) fIn.addEventListener('change', clearStale);
+
+  var sortState = {col:-1, dir:1};
+  document.querySelectorAll('#results-table th.sortable').forEach(function(th){
+    th.addEventListener('click', function(){
+      var col = Number(th.dataset.col);
+      sortState.dir = (sortState.col === col) ? -sortState.dir : 1;
+      sortState.col = col;
+      var tb = document.getElementById('results-body');
+      var rows = Array.from(tb.rows);
+      rows.sort(function(a,b){
+        var av = a.cells[col].textContent.trim();
+        var bv = b.cells[col].textContent.trim();
+        var an = Number(av), bn = Number(bv);
+        if(!isNaN(an) && !isNaN(bn) && av!=='' && bv!=='' && av!=='\u2014' && bv!=='\u2014') return (an - bn) * sortState.dir;
+        return av.localeCompare(bv, 'ru') * sortState.dir;
+      });
+      rows.forEach(function(r){ tb.appendChild(r); });
+    });
+  });
+
+  document.querySelectorAll('.preset-btn[data-preset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      clearStale();
+      var txt = P03_FX[btn.dataset.preset];
+      if(!txt) return;
+      var dt = new DataTransfer();
+      dt.items.add(new File([txt], btn.dataset.preset + '.csv', {type:'text/csv'}));
+      document.getElementById('items-file').files = dt.files;
+      document.getElementById('run-button').click();
+    });
+  });
+})();
+
+})();
+</script>
+</body>
+</html>

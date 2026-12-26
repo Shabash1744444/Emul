@@ -1,0 +1,9 @@
+{
+  "rejected_sales_rows": [],
+  "rejected_return_rows": [],
+  "source_sha256": {
+    "sales.csv": "315be416de8023805f9844ffc60468bd8f241a1c6597f15135c9e1d4c800654b",
+    "returns.csv": "f7e323dcd4f41c61902776039a8d3df633b4086832a6df6b0541461ca9f7816c"
+  },
+  "disclaimer": "Hypothetical policy triage only. Local offline classification of fictional return requests against a fictional retailer policy; no refunds, credits, payments, or financial authorization are performed. credit_cents is informational and never issued."
+}

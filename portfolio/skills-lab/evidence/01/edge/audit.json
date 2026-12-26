@@ -1,0 +1,29 @@
+{
+  "source_sha256": {
+    "orders.csv": "da0f28f38d19a1cb2a32b47cf930ed7f3c4877a2fcbf13ebba6b79949e342b44",
+    "order_exceptions.csv": "e314658d8c80a6a61549c778b2ba4fb322b5b4bf1b149b1df205518b06282724",
+    "replenishment.csv": "0adba2885c15bac90bcb08e35949f6261ad0614e59f73c7ce4f784b89be69c75"
+  },
+  "rejected_exception_rows": [
+    3,
+    4,
+    5,
+    6,
+    9
+  ],
+  "rejected_stock_rows": [
+    3,
+    4
+  ],
+  "master_errors": [
+    {
+      "data_row": 8,
+      "reason": "duplicate_trimmed_order_id"
+    },
+    {
+      "data_row": 9,
+      "reason": "duplicate_trimmed_order_id"
+    }
+  ],
+  "disclaimer": "This output contains quantity comparisons only. It does not constitute a procurement decision, does not guarantee delivery dates, and does not imply that absence of a stock recommendation means stock is sufficient. Recommended quantities may already include known demand; order deficits are never added to recommendations. No automatic purchase order is generated."
+}

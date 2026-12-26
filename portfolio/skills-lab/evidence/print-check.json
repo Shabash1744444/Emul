@@ -1,0 +1,11 @@
+{
+  "input_rows": 52,
+  "missing_line_ids": [],
+  "repeated_header_occurrences": 3,
+  "page_markers": [
+    "Page 1 of 3",
+    "Page 2 of 3",
+    "Page 3 of 3"
+  ],
+  "ui_controls_present": false
+}

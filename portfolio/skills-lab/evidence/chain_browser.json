@@ -1,0 +1,305 @@
+{
+  "rows": [
+    {
+      "sku": "2",
+      "orders": "4",
+      "disputes": "2",
+      "w": 1280,
+      "client": 1280,
+      "skuDisabled": false,
+      "width": 1280,
+      "preset": "sample",
+      "noOverflow": true,
+      "exports": {
+        "sku_actions.csv": {
+          "bytes": 103,
+          "sha256": "74e17f4181b7916ee568a42799e67de6c8c2978b667370b79c189a4d72b93b14",
+          "text": "﻿sku,open_order_shortage,recommendation_qty,state\r\nX3,10,12,quantity_only_covers\r\nZ9,0,6,stock_only\r\n"
+        },
+        "order_actions.csv": {
+          "bytes": 191,
+          "sha256": "a2cc8adae78f3d05fa61207915f979c022a1c14c8eab9d68faf2cac226ea0a9f",
+          "text": "﻿order_id,sku,status,shortage_qty,action\r\nA1,X1,overdue,0,expedite_order\r\nA3,X3,at_risk,10,check_procurement\r\nA4,X4,overdelivered,0,review_delivery\r\nA5,X5,completed_late,0,review_delivery\r\n"
+        },
+        "audit.json": {
+          "bytes": 931,
+          "sha256": "47f6540b6875cd87c6b512232fe8f764903c875eb498881ccb95de72e49c4f3c",
+          "data": {
+            "rejected_exception_rows": [],
+            "rejected_stock_rows": [],
+            "master_errors": [
+              {
+                "data_row": 7,
+                "reason": "duplicate_trimmed_order_id"
+              },
+              {
+                "data_row": 8,
+                "reason": "duplicate_trimmed_order_id"
+              }
+            ],
+            "disclaimer": "This output contains quantity comparisons only. It does not constitute a procurement decision, does not guarantee delivery dates, and does not imply that absence of a stock recommendation means stock is sufficient. Recommended quantities may already include known demand; order deficits are never added to recommendations. No automatic purchase order is generated.",
+            "source_sha256": {
+              "orders.csv": "b1938cdc1a56e66a33c86279e56d4334b218a9f919c1667ae40cb984462ae032",
+              "order_exceptions.csv": "db79982e4af382a09d0afefa6772fb60942fb39569c5f2a4fb82c96c36d50056",
+              "replenishment.csv": "b404caff35e920ab5fb4ac764405ae5ee59d8d087b4944381b21906b321b41e0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sku": "3",
+      "orders": "3",
+      "disputes": "2",
+      "w": 1280,
+      "client": 1280,
+      "skuDisabled": false,
+      "width": 1280,
+      "preset": "holdout",
+      "noOverflow": true,
+      "exports": {
+        "sku_actions.csv": {
+          "bytes": 124,
+          "sha256": "ae6d010129094a9b14e65f0773548e1969ee595dcf1c54485918f2a9d31b44d3",
+          "text": "﻿sku,open_order_shortage,recommendation_qty,state\r\nW3,5,4,quantity_gap\r\nW4,9,,no_recommendation_data\r\nW5,0,20,stock_only\r\n"
+        },
+        "order_actions.csv": {
+          "bytes": 154,
+          "sha256": "da8857aad6f3ef30ef177bf9dd3189ef3af72f04ec530ee9ac3baf00241dae1b",
+          "text": "﻿order_id,sku,status,shortage_qty,action\r\nB3,W3,at_risk,5,check_procurement\r\nB4,W4,overdue,9,check_procurement\r\nB7,W7,completed_late,0,review_delivery\r\n"
+        },
+        "audit.json": {
+          "bytes": 914,
+          "sha256": "393649fde8ae3db5c5e15f294e9ee17491c7091310bd36f3d542bb5a5cd83fcb",
+          "data": {
+            "rejected_exception_rows": [],
+            "rejected_stock_rows": [],
+            "master_errors": [
+              {
+                "data_row": 6,
+                "reason": "invalid_ordered_qty"
+              },
+              {
+                "data_row": 9,
+                "reason": "invalid_order_id"
+              }
+            ],
+            "disclaimer": "This output contains quantity comparisons only. It does not constitute a procurement decision, does not guarantee delivery dates, and does not imply that absence of a stock recommendation means stock is sufficient. Recommended quantities may already include known demand; order deficits are never added to recommendations. No automatic purchase order is generated.",
+            "source_sha256": {
+              "orders.csv": "d05192070dab1c4e0946054a23e95f26a85a19ccc25e68bed5d978bfd8ad691a",
+              "order_exceptions.csv": "6f1542991b7eaaa71451de3912819c9f36976b505ca3362ae4440c40e0a24b39",
+              "replenishment.csv": "eeff80a2b4f37607f6ad91ad37e2fa915f6e687e242765e3da4022b9aa8e2a2f"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sku": "4",
+      "orders": "4",
+      "disputes": "9",
+      "w": 1280,
+      "client": 1280,
+      "skuDisabled": false,
+      "width": 1280,
+      "preset": "edge",
+      "noOverflow": true,
+      "exports": {
+        "sku_actions.csv": {
+          "bytes": 161,
+          "sha256": "102c142d405d1cafaea72848be80b48b847b56a392b7569384f32dfb70205114",
+          "text": "﻿sku,open_order_shortage,recommendation_qty,state\r\nJ1,15,12,quantity_gap\r\nJ5,4,5,quantity_only_covers\r\nJ6,4,,no_recommendation_data\r\nUNRELATED,0,1,stock_only\r\n"
+        },
+        "order_actions.csv": {
+          "bytes": 184,
+          "sha256": "01f1cb780e7b45b14e5f1a532af4364ab717301a97dc46cfbb0ff4c2cb420a8c",
+          "text": "﻿order_id,sku,status,shortage_qty,action\r\nE1,J1,at_risk,9,check_procurement\r\nE2,J1,at_risk,6,check_procurement\r\nE6,J5,overdue,4,check_procurement\r\nE7,J6,overdue,4,check_procurement\r\n"
+        },
+        "audit.json": {
+          "bytes": 984,
+          "sha256": "8eed8ffde0ba555763108a3ddb97e498c69f032cf54b330004ee859639470c81",
+          "data": {
+            "rejected_exception_rows": [
+              3,
+              4,
+              5,
+              6,
+              9
+            ],
+            "rejected_stock_rows": [
+              3,
+              4
+            ],
+            "master_errors": [
+              {
+                "data_row": 8,
+                "reason": "duplicate_trimmed_order_id"
+              },
+              {
+                "data_row": 9,
+                "reason": "duplicate_trimmed_order_id"
+              }
+            ],
+            "disclaimer": "This output contains quantity comparisons only. It does not constitute a procurement decision, does not guarantee delivery dates, and does not imply that absence of a stock recommendation means stock is sufficient. Recommended quantities may already include known demand; order deficits are never added to recommendations. No automatic purchase order is generated.",
+            "source_sha256": {
+              "orders.csv": "da0f28f38d19a1cb2a32b47cf930ed7f3c4877a2fcbf13ebba6b79949e342b44",
+              "order_exceptions.csv": "e314658d8c80a6a61549c778b2ba4fb322b5b4bf1b149b1df205518b06282724",
+              "replenishment.csv": "0adba2885c15bac90bcb08e35949f6261ad0614e59f73c7ce4f784b89be69c75"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sku": "2",
+      "orders": "4",
+      "disputes": "2",
+      "w": 390,
+      "client": 390,
+      "skuDisabled": false,
+      "width": 390,
+      "preset": "sample",
+      "noOverflow": true,
+      "exports": {
+        "sku_actions.csv": {
+          "bytes": 103,
+          "sha256": "74e17f4181b7916ee568a42799e67de6c8c2978b667370b79c189a4d72b93b14",
+          "text": "﻿sku,open_order_shortage,recommendation_qty,state\r\nX3,10,12,quantity_only_covers\r\nZ9,0,6,stock_only\r\n"
+        },
+        "order_actions.csv": {
+          "bytes": 191,
+          "sha256": "a2cc8adae78f3d05fa61207915f979c022a1c14c8eab9d68faf2cac226ea0a9f",
+          "text": "﻿order_id,sku,status,shortage_qty,action\r\nA1,X1,overdue,0,expedite_order\r\nA3,X3,at_risk,10,check_procurement\r\nA4,X4,overdelivered,0,review_delivery\r\nA5,X5,completed_late,0,review_delivery\r\n"
+        },
+        "audit.json": {
+          "bytes": 931,
+          "sha256": "47f6540b6875cd87c6b512232fe8f764903c875eb498881ccb95de72e49c4f3c",
+          "data": {
+            "rejected_exception_rows": [],
+            "rejected_stock_rows": [],
+            "master_errors": [
+              {
+                "data_row": 7,
+                "reason": "duplicate_trimmed_order_id"
+              },
+              {
+                "data_row": 8,
+                "reason": "duplicate_trimmed_order_id"
+              }
+            ],
+            "disclaimer": "This output contains quantity comparisons only. It does not constitute a procurement decision, does not guarantee delivery dates, and does not imply that absence of a stock recommendation means stock is sufficient. Recommended quantities may already include known demand; order deficits are never added to recommendations. No automatic purchase order is generated.",
+            "source_sha256": {
+              "orders.csv": "b1938cdc1a56e66a33c86279e56d4334b218a9f919c1667ae40cb984462ae032",
+              "order_exceptions.csv": "db79982e4af382a09d0afefa6772fb60942fb39569c5f2a4fb82c96c36d50056",
+              "replenishment.csv": "b404caff35e920ab5fb4ac764405ae5ee59d8d087b4944381b21906b321b41e0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sku": "3",
+      "orders": "3",
+      "disputes": "2",
+      "w": 390,
+      "client": 390,
+      "skuDisabled": false,
+      "width": 390,
+      "preset": "holdout",
+      "noOverflow": true,
+      "exports": {
+        "sku_actions.csv": {
+          "bytes": 124,
+          "sha256": "ae6d010129094a9b14e65f0773548e1969ee595dcf1c54485918f2a9d31b44d3",
+          "text": "﻿sku,open_order_shortage,recommendation_qty,state\r\nW3,5,4,quantity_gap\r\nW4,9,,no_recommendation_data\r\nW5,0,20,stock_only\r\n"
+        },
+        "order_actions.csv": {
+          "bytes": 154,
+          "sha256": "da8857aad6f3ef30ef177bf9dd3189ef3af72f04ec530ee9ac3baf00241dae1b",
+          "text": "﻿order_id,sku,status,shortage_qty,action\r\nB3,W3,at_risk,5,check_procurement\r\nB4,W4,overdue,9,check_procurement\r\nB7,W7,completed_late,0,review_delivery\r\n"
+        },
+        "audit.json": {
+          "bytes": 914,
+          "sha256": "393649fde8ae3db5c5e15f294e9ee17491c7091310bd36f3d542bb5a5cd83fcb",
+          "data": {
+            "rejected_exception_rows": [],
+            "rejected_stock_rows": [],
+            "master_errors": [
+              {
+                "data_row": 6,
+                "reason": "invalid_ordered_qty"
+              },
+              {
+                "data_row": 9,
+                "reason": "invalid_order_id"
+              }
+            ],
+            "disclaimer": "This output contains quantity comparisons only. It does not constitute a procurement decision, does not guarantee delivery dates, and does not imply that absence of a stock recommendation means stock is sufficient. Recommended quantities may already include known demand; order deficits are never added to recommendations. No automatic purchase order is generated.",
+            "source_sha256": {
+              "orders.csv": "d05192070dab1c4e0946054a23e95f26a85a19ccc25e68bed5d978bfd8ad691a",
+              "order_exceptions.csv": "6f1542991b7eaaa71451de3912819c9f36976b505ca3362ae4440c40e0a24b39",
+              "replenishment.csv": "eeff80a2b4f37607f6ad91ad37e2fa915f6e687e242765e3da4022b9aa8e2a2f"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sku": "4",
+      "orders": "4",
+      "disputes": "9",
+      "w": 390,
+      "client": 390,
+      "skuDisabled": false,
+      "width": 390,
+      "preset": "edge",
+      "noOverflow": true,
+      "exports": {
+        "sku_actions.csv": {
+          "bytes": 161,
+          "sha256": "102c142d405d1cafaea72848be80b48b847b56a392b7569384f32dfb70205114",
+          "text": "﻿sku,open_order_shortage,recommendation_qty,state\r\nJ1,15,12,quantity_gap\r\nJ5,4,5,quantity_only_covers\r\nJ6,4,,no_recommendation_data\r\nUNRELATED,0,1,stock_only\r\n"
+        },
+        "order_actions.csv": {
+          "bytes": 184,
+          "sha256": "01f1cb780e7b45b14e5f1a532af4364ab717301a97dc46cfbb0ff4c2cb420a8c",
+          "text": "﻿order_id,sku,status,shortage_qty,action\r\nE1,J1,at_risk,9,check_procurement\r\nE2,J1,at_risk,6,check_procurement\r\nE6,J5,overdue,4,check_procurement\r\nE7,J6,overdue,4,check_procurement\r\n"
+        },
+        "audit.json": {
+          "bytes": 984,
+          "sha256": "8eed8ffde0ba555763108a3ddb97e498c69f032cf54b330004ee859639470c81",
+          "data": {
+            "rejected_exception_rows": [
+              3,
+              4,
+              5,
+              6,
+              9
+            ],
+            "rejected_stock_rows": [
+              3,
+              4
+            ],
+            "master_errors": [
+              {
+                "data_row": 8,
+                "reason": "duplicate_trimmed_order_id"
+              },
+              {
+                "data_row": 9,
+                "reason": "duplicate_trimmed_order_id"
+              }
+            ],
+            "disclaimer": "This output contains quantity comparisons only. It does not constitute a procurement decision, does not guarantee delivery dates, and does not imply that absence of a stock recommendation means stock is sufficient. Recommended quantities may already include known demand; order deficits are never added to recommendations. No automatic purchase order is generated.",
+            "source_sha256": {
+              "orders.csv": "da0f28f38d19a1cb2a32b47cf930ed7f3c4877a2fcbf13ebba6b79949e342b44",
+              "order_exceptions.csv": "e314658d8c80a6a61549c778b2ba4fb322b5b4bf1b149b1df205518b06282724",
+              "replenishment.csv": "0adba2885c15bac90bcb08e35949f6261ad0614e59f73c7ce4f784b89be69c75"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,5 @@
+﻿request_id,order_id,sku,return_qty,condition
+R1,A1,X1,2,sealed
+R2,A1,X1,1,opened
+R3,A2,X2,1,damaged
+R4,A3,X1,2,sealed

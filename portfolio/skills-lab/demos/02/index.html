@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,">
+<title>Контроль исполнения заказов</title>
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--border:#d8dee6;--border-soft:#e9eef4;--ink:#0f172a;--muted:#475569;--accent:#2563eb;--accent-h:#1d4ed8;--danger:#dc2626;--danger-bg:#fef2f2;--warn:#b45309;--warn-bg:#fffbeb;--ok:#047857;--ok-bg:#ecfdf5;--neutral:#475569;--neutral-bg:#f1f5f9;--radius:8px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);padding:16px}
+.wrap,header,.controls,.workspace,.footnote{max-width:1120px;margin-left:auto;margin-right:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+header h1,.wrap>h1{margin:0;font-size:20px;font-weight:650;letter-spacing:-.01em}
+.caption,.subtitle{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.preset-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
+.preset-btn,button{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{background:#f1f5f9;border-color:#cbd5e1}
+button:disabled{opacity:.45;cursor:not-allowed}
+#run-button,.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+#run-button:hover,.btn-primary:hover{background:var(--accent-h)}
+.controls,.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.card{display:block}
+.card h2{margin:0 0 10px;font-size:15px;font-weight:600}
+.field,.file-group{display:flex;flex-direction:column;gap:4px;min-width:160px;flex:1 1 180px}
+.field label,.file-group label{font-size:12px;font-weight:600;color:var(--muted)}
+input[type="file"],input[type="date"],input[type="search"],select{border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px;background:#fff;color:var(--ink);max-width:100%}
+.file-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card-row,.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.card-row>div,.summary-item,.summary .metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
+.summary table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.summary table td{padding:8px 12px;border-bottom:1px solid var(--border-soft)}
+.summary table td:last-child{text-align:right;font-weight:700}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button[aria-pressed="true"],.tab.active{background:#eff6ff;color:var(--accent);border-color:#bfdbfe;font-weight:600}
+.scroll-wrap,.table-wrap,.tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-soft);white-space:nowrap}
+th{background:#f8fafc;color:var(--muted);font-size:12px;font-weight:600;user-select:none}
+th.sortable{cursor:pointer}
+th.sortable:hover{color:var(--ink);background:#eef2f6}
+tr:hover td{background:#fafcff}
+tr.invalid-row td{background:#fef2f2}
+tr.urgent-row td{background:#fffbeb}
+.status-badge,.badge,.flag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:500}
+.status-overdue,.badge-invalid,.flag{background:var(--danger-bg);color:var(--danger)}
+.status-at_risk,.badge-order{background:var(--warn-bg);color:var(--warn)}
+.status-ok,.status-on_track,.status-completed,.badge-ok,.flag-ok{background:var(--ok-bg);color:var(--ok)}
+.status-overdelivered,.status-completed_late{background:var(--neutral-bg);color:var(--neutral)}
+.prio-high{background:var(--danger-bg);color:var(--danger)}
+.prio-med{background:var(--warn-bg);color:var(--warn)}
+.prio-low{background:var(--neutral-bg);color:var(--neutral)}
+.invalid-section,.review-section{background:var(--surface);border:1px solid #fecaca;border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.invalid-section h2,.review-section h2{margin:0 0 8px;font-size:14px;color:var(--danger)}
+.err-list{margin:0;padding-left:18px;font-size:13px;color:var(--ink)}
+.error-msg,.alert-err{color:var(--danger);font-size:13px;margin-top:8px;font-weight:500}
+.hidden{display:none!important}
+.footnote,.disclaimer,.note{font-size:12px;color:var(--muted);margin-top:8px;white-space:pre-line}
+@media(max-width:720px){
+  body{padding:10px}
+  .file-row{grid-template-columns:1fr}
+  .controls{flex-direction:column;align-items:stretch}
+  .controls button,.preset-bar button{width:100%;text-align:center}
+  th,td{padding:6px 8px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<header><h1>Исполнение заказов</h1><div class="preset-bar"><button type="button" class="preset-btn" data-preset="sample">Пример (sample)</button><button type="button" class="preset-btn" data-preset="holdout">Новый набор (holdout)</button></div></header>
+
+<div class="controls"><div class="field"><label for="orders-file">Заказы</label><input type="file" id="orders-file" accept=".csv,.txt"></div><div class="field"><label for="shipments-file">Отгрузки</label><input type="file" id="shipments-file" accept=".csv,.txt"></div><div class="field"><label for="asof-date">На дату</label><input type="date" id="asof-date" value="2026-12-26"></div><button id="run-button">Сверить</button><button id="download-button" disabled>Выгрузить проблемы</button></div>
+<div class="workspace">
+<div id="summary-cards" class="card-row hidden"></div>
+
+<div id="order-toolbar" class="toolbar hidden"><div class="tabs" aria-label="Фильтр"><button data-filter="problem" aria-pressed="true">Проблемы</button><button data-filter="all" aria-pressed="false">Все</button><button data-filter="overdue" aria-pressed="false">Просрочка</button><button data-filter="at_risk" aria-pressed="false">Нехватка</button></div><input type="search" id="row-search" placeholder="Номер заказа" aria-label="Поиск"><span id="visible-count"></span></div><div id="exception-table-wrap" class="scroll-wrap hidden">
+<table id="exception-table">
+<thead><tr><th class="sortable" data-col="0">№</th><th class="sortable" data-col="1">Заказ</th><th class="sortable" data-col="2">Статус</th><th class="sortable" data-col="3">Приоритет</th><th class="sortable" data-col="4">Доставлено</th><th class="sortable" data-col="5">Остаток</th><th class="sortable" data-col="6">Недостача</th><th class="sortable" data-col="7">Просрочка (дн)</th></tr></thead>
+<tbody id="exception-tbody"></tbody>
+</table>
+</div>
+
+<div id="invalid-section" class="invalid-section hidden">
+<h2>Недопустимые заказы</h2>
+<ul id="invalid-list" class="err-list"></ul>
+</div>
+
+<div id="review-section" class="review-section hidden">
+<h2>Строки отгрузок на проверку</h2>
+<ul id="review-list" class="err-list"></ul>
+</div>
+
+</div><p class="footnote">Заказы и отгрузки на проверку исключены из расчёта. Никаких действий в ERP.</p><script>
+(function(){
+"use strict";
+
+var ID_RE=/^[A-Za-z0-9][A-Za-z0-9_-]*$/;
+var NUM_RE=/^(0|[1-9][0-9]*)$/;
+var MAX_NUM=1000000;
+var ORDER_HEADERS=['order_id','sku','ordered_qty','promised_date','allocated_qty'];
+var SHIP_HEADERS=['shipment_id','order_id','delivered_qty','delivery_date'];
+
+function parseRFC4180(text){
+  if(text.charCodeAt(0)===0xFEFF) text=text.slice(1);
+  var rows=[];
+  var i=0,len=text.length;
+  while(i<len){
+    var row=[];
+    while(true){
+      var field="";
+      if(i<len&&text[i]==='"'){
+        i++;var closed=false;
+        while(i<len){
+          if(text[i]==='"'){
+            if(i+1<len&&text[i+1]==='"'){field+='"';i+=2}
+            else{i++;closed=true;break}
+          }else{field+=text[i];i++}
+        }
+      if(!closed||i<len&&text[i]!==','&&text[i]!=='\r'&&text[i]!=='\n')throw Error("Malformed CSV");
+      }else{
+        while(i<len&&text[i]!==','&&text[i]!=='\r'&&text[i]!=='\n'){field+=text[i];i++}
+      }
+      row.push(field);
+      if(i<len&&text[i]===','){i++}else{break}
+    }
+    if(i<len&&text[i]==='\r') i++;
+    if(i<len&&text[i]==='\n') i++;
+    rows.push(row);
+  }
+  return rows;
+}
+
+function isValidNum(s){
+  var t=s;
+  if(!NUM_RE.test(t))return false;
+  var n=Number(t);
+  return n<=MAX_NUM;
+}
+
+function parseISODate(s){
+  var t=s;
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
+  if(!m)return null;
+  var y=+m[1],mo=+m[2],d=+m[3];
+  if(mo<1||mo>12)return null;
+  var dim=[0,31,28,31,30,31,30,31,31,30,31,30,31];
+  var maxD=dim[mo];
+  if(mo===2&&((y%4===0&&y%100!==0)||y%400===0))maxD=29;
+  if(d<1||d>maxD)return null;
+  return{year:y,month:mo,day:d,ts:Date.UTC(y,mo-1,d)};
+}
+
+function daysBetween(tsA,tsB){return Math.round((tsA-tsB)/86400000);}
+
+function clearResults(){
+  document.getElementById('summary-cards').classList.add('hidden');document.getElementById('order-toolbar').classList.add('hidden');
+  document.getElementById('summary-cards').textContent='';
+  document.getElementById('exception-table-wrap').classList.add('hidden');
+  document.getElementById('exception-tbody').textContent='';
+  var inv=document.getElementById('invalid-section');
+  inv.classList.add('hidden');
+  inv.querySelector('h2').textContent='Недопустимые заказы';
+  document.getElementById('invalid-list').textContent='';
+  var rev=document.getElementById('review-section');
+  rev.classList.add('hidden');
+  document.getElementById('review-list').textContent='';
+  document.getElementById('download-button').disabled=true;
+  window.orderApp=null;
+}
+
+function showErrors(msgs){
+  clearResults();
+  var sec=document.getElementById('invalid-section');
+  sec.classList.remove('hidden');
+  sec.querySelector('h2').textContent='Ошибки анализа';
+  var ul=document.getElementById('invalid-list');
+  for(var i=0;i<msgs.length;i++){
+    var li=document.createElement('li');
+    li.textContent=msgs[i];
+    ul.appendChild(li);
+  }
+}
+
+function readFile(file){
+  return new Promise(function(resolve,reject){
+    if(!(file instanceof HTMLInputElement)||file.type!=='file'){
+      reject(new Error('Элемент не является файловым полем ввода'));return;
+    }
+    var f=file.files&&file.files[0];
+    if(!f){reject(new Error('Файл не выбран'));return;}
+    var reader=new FileReader();
+    reader.onload=function(e){resolve(e.target.result);};
+    reader.onerror=function(){reject(new Error('Ошибка чтения файла'));};
+    reader.readAsText(f,'UTF-8');
+  });
+}
+
+function runAnalysis(){
+  clearResults();
+  var asofStr=document.getElementById('asof-date').value;
+  var asofDate=parseISODate(asofStr);
+  if(!asofDate){showErrors(['Недопустимая дата «как есть»']);return;}
+
+  Promise.all([
+    readFile(document.getElementById('orders-file')),
+    readFile(document.getElementById('shipments-file'))
+  ]).then(function(texts){
+    var ordersText=texts[0],shipText=texts[1];
+    if(!ordersText.trim()){showErrors(['Файл orders.csv пуст']);return;}
+    if(!shipText.trim()){showErrors(['Файл shipments.csv пуст']);return;}
+
+    var orderRows=parseRFC4180(ordersText);
+    var shipRows=parseRFC4180(shipText);
+    if(orderRows.length<2){showErrors(['orders.csv: нет строк данных']);return;}
+    if(shipRows.length<2){showErrors(['shipments.csv: нет строк данных']);return;}
+
+    var oHdr=orderRows[0];if(oHdr.length!==ORDER_HEADERS.length){showErrors(["Неверное число столбцов заказов"]);return;}
+    for(var i=0;i<ORDER_HEADERS.length;i++){
+      if(oHdr[i]!==ORDER_HEADERS[i]){showErrors(['orders.csv: заголовок «'+ORDER_HEADERS[i]+'» не совпал (позиция '+(i+1)+')']);return;}
+    }
+    var sHdr=shipRows[0];if(sHdr.length!==SHIP_HEADERS.length){showErrors(["Неверное число столбцов отгрузок"]);return;}
+    for(var i=0;i<SHIP_HEADERS.length;i++){
+      if(sHdr[i]!==SHIP_HEADERS[i]){showErrors(['shipments.csv: заголовок «'+SHIP_HEADERS[i]+'» не совпал (позиция '+(i+1)+')']);return;}
+    }
+
+    /* Pass 1: validate orders, detect duplicates */
+    var invalidOrders=[];
+    var validOrders=Object.create(null);
+    var orderIdCount=Object.create(null);
+    var orderRowMap=Object.create(null);
+    for(var j=1;j<orderRows.length;j++){var key=String(orderRows[j][0]||"").trim();orderIdCount[key]=(orderIdCount[key]||0)+1;(orderRowMap[key]||(orderRowMap[key]=[])).push(j);}
+
+    for(var i=1;i<orderRows.length;i++){
+      var r=orderRows[i];
+      var rowNum=i;
+      if(r.length!==ORDER_HEADERS.length){
+        invalidOrders.push({row:rowNum,order_id:(r[0]||'').trim(),errors:['Полей '+r.length+', ожидалось '+ORDER_HEADERS.length]});
+        continue;
+      }
+      var oid=r[0];
+      var sku=r[1];
+      var oqtyStr=r[2];
+      var pdateStr=r[3];
+      var aqtyStr=r[4];
+
+      var errs=[];
+      if(!ID_RE.test(oid))errs.push('Недопустимый order_id: '+oid);
+      if(!ID_RE.test(sku))errs.push('Недопустимый sku');
+      if(!isValidNum(oqtyStr)){errs.push('Недопустимый ordered_qty: '+oqtyStr);}
+      else if(Number(oqtyStr)<=0){errs.push('ordered_qty должен быть >0');}
+      var pdate=parseISODate(pdateStr);
+      if(!pdate)errs.push('Недопустимая promised_date: '+pdateStr);
+      if(!isValidNum(aqtyStr)){errs.push('Недопустимый allocated_qty: '+aqtyStr);}
+
+
+
+      if(errs.length>0){
+        invalidOrders.push({row:rowNum,order_id:oid,errors:errs});
+      }else{
+        validOrders[oid]={row:rowNum,sku:sku,ordered_qty:Number(oqtyStr),promised_date:pdateStr,allocated_qty:Number(aqtyStr),promised_ts:pdate.ts};
+      }
+    }
+
+    /* Quarantine ALL duplicate order ID rows */
+    for(var oid in orderIdCount){
+      if(orderIdCount[oid]>1){
+        delete validOrders[oid];
+        var rows=orderRowMap[oid]||[];
+        for(var j=0;j<rows.length;j++){
+          invalidOrders.push({row:rows[j],order_id:orderRows[rows[j]][0],errors:['Дубликат order_id ('+orderIdCount[oid]+' строки) — карантин']});
+        }
+      }
+    }
+
+    /* Pass 2: shipment duplicate detection */
+    var shipIdCount=Object.create(null);
+    var shipRowMap=Object.create(null);
+    for(var i=1;i<shipRows.length;i++){
+      var r=shipRows[i];
+      var sid=String(r[0]||'').trim();
+      shipIdCount[sid]=(shipIdCount[sid]||0)+1;
+      if(!shipRowMap[sid])shipRowMap[sid]=[];
+      shipRowMap[sid].push(i);
+    }
+
+    /* Quarantine ALL duplicate shipment ID rows */
+    var quarantinedShipIds=Object.create(null);
+    for(var sid in shipIdCount){
+      if(shipIdCount[sid]>1){
+        quarantinedShipIds[sid]=true;
+      }
+    }
+
+    /* Pass 3: validate shipments, build deliveries */
+    var shipmentReviewRows=[];
+    var deliveriesByOrder=Object.create(null);
+
+    for(var i=1;i<shipRows.length;i++){
+      var r=shipRows[i];
+      if(r.length!==SHIP_HEADERS.length){shipmentReviewRows.push(i);continue;}
+      var sid=r[0];
+      var oid=r[1];
+
+      /* Duplicate shipment ID → review */
+      if(quarantinedShipIds[sid.trim()]){shipmentReviewRows.push(i);continue;}
+
+      var errs=[];
+      if(!ID_RE.test(sid))errs.push('Недопустимый shipment_id');
+      if(!ID_RE.test(oid))errs.push('Недопустимый order_id в отгрузке');
+      if(!isValidNum(r[2])||Number(r[2])<=0)errs.push('Недопустимый delivered_qty');
+      var ddate=parseISODate(r[3]);
+      if(!ddate)errs.push('Недопустимая delivery_date');
+      else if(ddate.ts>asofDate.ts)errs.push('delivery_date в будущем');
+
+      /* References missing or invalid order → review */
+      if(!validOrders[oid])errs.push('order_id отсутствует или недействителен: '+oid);
+
+      if(errs.length>0){shipmentReviewRows.push(i);continue;}
+
+      if(!deliveriesByOrder[oid])deliveriesByOrder[oid]=[];
+      deliveriesByOrder[oid].push({delivered_qty:Number(r[2]),delivery_ts:ddate.ts});
+    }
+
+    /* Pass 4: compute status for each valid order */
+    var results=[];
+    var exceptionResults=[];
+
+    for(var oid in validOrders){
+      var ord=validOrders[oid];
+      var deliveries=deliveriesByOrder[oid]||[];
+      var deliveredQty=0;
+      var latestDeliveryTs=-Infinity;
+      for(var j=0;j<deliveries.length;j++){
+        deliveredQty+=deliveries[j].delivered_qty;
+        if(deliveries[j].delivery_ts>latestDeliveryTs)latestDeliveryTs=deliveries[j].delivery_ts;
+      }
+
+      var remaining=Math.max(0,ord.ordered_qty-deliveredQty);
+      var shortage=Math.max(0,remaining-ord.allocated_qty);
+      var daysOverdue=0;
+      if(remaining>0){daysOverdue=Math.max(0,daysBetween(asofDate.ts,ord.promised_ts));}
+
+      var status;
+      if(deliveredQty>ord.ordered_qty)status='overdelivered';
+      else if(deliveredQty===ord.ordered_qty&&latestDeliveryTs>ord.promised_ts)status='completed_late';
+      else if(deliveredQty===ord.ordered_qty)status='completed';
+      else if(remaining>0&&daysOverdue>0)status='overdue';
+      else if(shortage>0)status='at_risk';
+      else status='on_track';
+
+      var entry={row:ord.row,order_id:oid,status:status,delivered_qty:deliveredQty,remaining_qty:remaining,shortage_qty:shortage,days_overdue:daysOverdue};
+      results.push(entry);
+      if(status==='overdue'||status==='at_risk'||status==='overdelivered'||status==='completed_late'){
+        exceptionResults.push(entry);
+      }
+    }
+
+    results.sort(function(a,b){return a.row-b.row;});
+    exceptionResults.sort(function(a,b){return a.row-b.row;});
+    shipmentReviewRows.sort(function(a,b){return a-b;});
+
+    renderSummary(results,invalidOrders,shipmentReviewRows);
+    renderExceptionTable(results);resetFilter();
+    renderInvalid(invalidOrders);
+    renderReview(shipmentReviewRows,shipRows);
+
+    var csvLines=['row,order_id,status,delivered_qty,remaining_qty,shortage_qty,days_overdue'];
+    for(var i=0;i<exceptionResults.length;i++){
+      var e=exceptionResults[i];
+      csvLines.push(e.row+','+e.order_id+','+e.status+','+e.delivered_qty+','+e.remaining_qty+','+e.shortage_qty+','+e.days_overdue);
+    }
+    var csvContent='\uFEFF'+csvLines.join('\r\n')+'\r\n';
+
+    var invalidByRow=Object.create(null);invalidOrders.forEach(function(a){invalidByRow[a.row]=a;});var allResults=results.slice();for(var i=1;i<orderRows.length;i++){if(invalidByRow[i])allResults.push({row:i,order_id:orderRows[i][0]||'',status:'invalid',delivered_qty:null,remaining_qty:null,shortage_qty:null,days_overdue:null});}allResults.sort(function(a,b){return a.row-b.row;});window.orderApp={result:{results:allResults,shipment_review_rows:shipmentReviewRows,csv:csvContent},csv:csvContent};
+    document.getElementById('download-button').disabled=false;
+  }).catch(function(err){
+    showErrors([err.message||'Неизвестная ошибка']);
+  });
+}
+
+function renderSummary(results,invalidOrders,reviewRows){
+  var wrap=document.getElementById('summary-cards');
+  wrap.classList.remove('hidden');
+  while(wrap.firstChild)wrap.removeChild(wrap.firstChild);
+
+  var counts={overdue:0,at_risk:0,overdelivered:0,completed_late:0,completed:0,on_track:0};
+  for(var i=0;i<results.length;i++)counts[results[i].status]++;
+
+  var cards=[
+    {cls:'overdue',num:counts.overdue,lbl:'Просрочено'},
+    {cls:'at_risk',num:counts.at_risk,lbl:'Риск недостачи'},
+    {cls:'overdelivered',num:counts.overdelivered,lbl:'Передоставка'},
+    {cls:'completed_late',num:counts.completed_late,lbl:'Завершено с опозданием'},
+    {cls:'',num:counts.completed+counts.on_track,lbl:'В норме / завершено'},
+    {cls:'invalid',num:invalidOrders.length,lbl:'Недопустимые заказы'},
+    {cls:'ship_review',num:reviewRows.length,lbl:'Строки отгрузок на проверку'}
+  ];
+
+  for(var i=0;i<cards.length;i++){
+    var c=cards[i];
+    var div=document.createElement('div');
+    div.className='card'+(c.cls?' '+c.cls:'');
+    var n=document.createElement('div');n.className='num';n.textContent=c.num;
+    var l=document.createElement('div');l.className='lbl';l.textContent=c.lbl;
+    div.appendChild(n);div.appendChild(l);wrap.appendChild(div);
+  }
+}
+
+function renderExceptionTable(exceptions){
+  document.getElementById('order-toolbar').classList.remove('hidden');
+  document.getElementById('exception-table-wrap').classList.remove('hidden');
+  var tbody=document.getElementById('exception-tbody');
+  while(tbody.firstChild)tbody.removeChild(tbody.firstChild);
+
+  for(var i=0;i<exceptions.length;i++){
+    var e=exceptions[i];
+    var tr=document.createElement('tr');tr.dataset.status=e.status;tr.dataset.search=e.order_id.toLowerCase();
+    var vals=[e.row,e.order_id,null,e.delivered_qty,e.remaining_qty,e.shortage_qty,e.days_overdue];
+    for(var j=0;j<vals.length;j++){
+      var td=document.createElement('td');
+      if(j===2){
+        var badge=document.createElement('span');
+        badge.className='status-badge status-'+e.status;
+        badge.textContent=({overdue:"Просрочен",at_risk:"Риск нехватки",overdelivered:"Сверх заказа",completed_late:"Закрыт с опозданием",completed:"Закрыт",on_track:"В срок"})[e.status]||e.status;
+        td.appendChild(badge);
+      }else{
+        td.textContent=String(vals[j]);
+      }
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+}
+
+function renderInvalid(invalidOrders){
+  if(invalidOrders.length===0)return;
+  var sec=document.getElementById('invalid-section');
+  sec.classList.remove('hidden');
+  var ul=document.getElementById('invalid-list');
+  while(ul.firstChild)ul.removeChild(ul.firstChild);
+  for(var i=0;i<invalidOrders.length;i++){
+    var io=invalidOrders[i];
+    var li=document.createElement('li');
+    var prefix=io.row>0?'Строка '+io.row:'';
+    li.textContent=(prefix?prefix+': ':'')+'Заказ '+io.order_id+' — '+io.errors.join('; ');
+    ul.appendChild(li);
+  }
+}
+
+function renderReview(reviewRows,shipRows){
+  if(reviewRows.length===0)return;
+  var sec=document.getElementById('review-section');
+  sec.classList.remove('hidden');
+  var ul=document.getElementById('review-list');
+  while(ul.firstChild)ul.removeChild(ul.firstChild);
+  for(var i=0;i<reviewRows.length;i++){
+    var rn=reviewRows[i];
+    var r=shipRows[rn];
+    var desc='Строка '+rn;
+    if(r&&r.length>=SHIP_HEADERS.length){
+      desc+=': отгрузка '+r[0].trim()+', заказ '+r[1].trim();
+    }else if(r){
+      desc+=': полей '+r.length+', ожидалось '+SHIP_HEADERS.length;
+    }
+    var li=document.createElement('li');
+    li.textContent=desc;
+    ul.appendChild(li);
+  }
+}
+
+var filterMode='problem';
+function applyFilter(){var term=document.getElementById('row-search').value.trim().toLowerCase(),visible=0;document.querySelectorAll('#exception-tbody tr').forEach(function(tr){var problem=['overdue','at_risk','overdelivered','completed_late'].includes(tr.dataset.status);var ok=(filterMode==='all'||filterMode==='problem'&&problem||tr.dataset.status===filterMode)&&(!term||tr.dataset.search.includes(term));tr.hidden=!ok;if(ok)visible++;});document.getElementById('visible-count').textContent=visible+' строк';}
+function resetFilter(){filterMode='problem';document.getElementById('row-search').value='';document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='problem')));applyFilter();}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filterMode=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyFilter();}));
+document.getElementById('row-search').addEventListener('input',applyFilter);
+
+document.getElementById('download-button').addEventListener('click',function(){
+  if(!window.orderApp||!window.orderApp.result)return;
+  var csv=window.orderApp.result.csv;
+  var blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;
+  a.download='order_exceptions.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById('run-button').addEventListener('click',runAnalysis);
+
+
+// === GEMINI ENHANCEMENTS: priority, sorting, 1-click presets, stale-state reset ===
+(function(){
+  var P02_FX = {"sample": {"orders": "order_id,sku,ordered_qty,promised_date,allocated_qty\nA1,X1,10,2026-12-24,9\nA2,X2,8,2026-12-26,1\nA3,X3,12,2026-12-28,2\nA4,X4,3,2026-12-20,0\nA5,X5,5,2026-12-24,5\nA6,X6,5,2026-12-31,5\nDUP,X7,3,2026-12-30,0\nDUP,X7,4,2026-12-30,1\n", "shipments": "shipment_id,order_id,delivered_qty,delivery_date\nS1,A1,4,2026-12-23\nS2,A1,2,2026-12-24\nS3,A2,8,2026-12-26\nS4,A4,4,2026-12-25\nS5,A5,5,2026-12-25\nS6,A6,1,2026-12-27\nS7,UNKNOWN,3,2026-12-24\nS8,DUP,3,2026-12-24\n"}, "holdout": {"orders": "order_id,sku,ordered_qty,promised_date,allocated_qty\nB1,W1,4,2026-12-26,0\nB2,W2,20,2026-12-27,20\nB3,W3,10,2026-12-28,2\nB4,W4,9,2026-12-16,0\nB5,W5,4,2026-02-30,2\nB6,W6,1.5,2026-12-30,0\nconstructor,K1,4,2026-12-30,4\nB7,W7,3,2026-12-10,1\n B8 ,W8,4,2026-12-30,2\n", "shipments": "shipment_id,order_id,delivered_qty,delivery_date\nK1,B1,4,2026-12-26\nK2,B2,2,2026-12-25\nK3,B3,3,2026-12-24\nK4,B4,2,2026-12-20\nK4,B4,7,2026-12-21\nK5,B4,1.5,2026-12-23\nK6,B5,2,2026-12-24\nK7,B7,2,2026-12-11\nK8,B7,1,2026-12-12\n"}};
+  function prioInfo(st){
+    if(st==='overdue'||st==='at_risk') return ['Высокий','prio-high',3];
+    if(st==='overdelivered'||st==='completed_late') return ['Средний','prio-med',2];
+    return ['Низкий','prio-low',1];
+  }
+  function enhanceRows(){
+    var tb = document.getElementById('exception-tbody');
+    if(!tb) return;
+    Array.from(tb.rows).forEach(function(tr){
+      if(tr.cells.length === 7){
+        var p = prioInfo(tr.dataset.status);
+        var td = document.createElement('td');
+        td.dataset.sortVal = String(p[2]);
+        var sp = document.createElement('span');
+        sp.className = 'badge ' + p[1];
+        sp.textContent = p[0];
+        td.appendChild(sp);
+        tr.insertBefore(td, tr.cells[3]);
+      }
+    });
+  }
+  var obs = new MutationObserver(enhanceRows);
+  var tbEl = document.getElementById('exception-tbody');
+  if(tbEl) obs.observe(tbEl, {childList:true});
+
+  function clearStale(){
+    window.orderApp = null;
+    var dl = document.getElementById('download-button'); if(dl) dl.disabled = true;
+    ['summary-cards','order-toolbar','exception-table-wrap','invalid-section','review-section'].forEach(function(id){
+      var el = document.getElementById(id); if(el) el.classList.add('hidden');
+    });
+  }
+  ['orders-file','shipments-file','asof-date'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener('change', clearStale);
+  });
+
+  // Sorting
+  var sortState = {col:-1, dir:1};
+  document.querySelectorAll('#exception-table th.sortable').forEach(function(th){
+    th.addEventListener('click', function(){
+      var col = Number(th.dataset.col);
+      sortState.dir = (sortState.col === col) ? -sortState.dir : 1;
+      sortState.col = col;
+      var tb = document.getElementById('exception-tbody');
+      var rows = Array.from(tb.rows);
+      rows.sort(function(a,b){
+        var av = a.cells[col].dataset.sortVal || a.cells[col].textContent.trim();
+        var bv = b.cells[col].dataset.sortVal || b.cells[col].textContent.trim();
+        var an = Number(av), bn = Number(bv);
+        if(!isNaN(an) && !isNaN(bn) && av!=='' && bv!=='') return (an - bn) * sortState.dir;
+        return av.localeCompare(bv, 'ru') * sortState.dir;
+      });
+      rows.forEach(function(r){ tb.appendChild(r); });
+    });
+  });
+
+  // 1-click presets via DataTransfer
+  document.querySelectorAll('.preset-btn[data-preset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      clearStale();
+      var fx = P02_FX[btn.dataset.preset];
+      if(!fx) return;
+      var dt1 = new DataTransfer();
+      dt1.items.add(new File([fx.orders], btn.dataset.preset + '_orders.csv', {type:'text/csv'}));
+      document.getElementById('orders-file').files = dt1.files;
+      var dt2 = new DataTransfer();
+      dt2.items.add(new File([fx.shipments], btn.dataset.preset + '_shipments.csv', {type:'text/csv'}));
+      document.getElementById('shipments-file').files = dt2.files;
+      document.getElementById('asof-date').value = '2026-12-26';
+      document.getElementById('run-button').click();
+    });
+  });
+})();
+
+})();
+</script>
+</body>
+</html>

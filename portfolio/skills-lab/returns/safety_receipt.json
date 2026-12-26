@@ -1,0 +1,133 @@
+{
+  "model": "qwen4-35b-a3b local Strata IQ2_S",
+  "scope": "Qwen targeted patch from observed reused-output counterexample; old source untouched",
+  "gpu_before_gib": 3.108722686767578,
+  "original_sha256": "75525536b7063a1d54ae21ab8d3244417d9c03374ef41debedcc4da60462e65a",
+  "stage": "complete",
+  "load_s": 20.014,
+  "gpu_loaded_gib": 16.1832275390625,
+  "inference_s": 8.926,
+  "usage": {
+    "prompt_tokens": 1860,
+    "completion_tokens": 833,
+    "total_tokens": 2693,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 656
+    },
+    "service_tier": "standard"
+  },
+  "finish_reason": "stop",
+  "patched_sha256": "76baac01308904d3de9d738f4920054b23612ae31dea7e94942162e8b0e380fa",
+  "gpu_after_gib": 3.108722686767578,
+  "gpu_released": true,
+  "cases": {
+    "sample": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.083,
+      "stderr": "",
+      "before": {},
+      "after": {
+        "return_actions.csv": "be19570d2f3598b9de19873c774e4a2af0646ca05d6a10d4914c7e5b53fef41b",
+        "sku_summary.csv": "dea79520d0c631edf64943f94faa82ff7826773acb991cc067d45dc7f1b89982",
+        "audit.json": "aa96d75336b48394e2cbba8f94d218c1f7597ca97e1f43f7eb110be337c048d5"
+      },
+      "matches": {
+        "return_actions.csv": true,
+        "sku_summary.csv": true,
+        "audit.json": true
+      },
+      "preserved": null
+    },
+    "holdout": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.1009,
+      "stderr": "",
+      "before": {},
+      "after": {
+        "return_actions.csv": "191fba1e3470c844e9f906b6a51f073610da03bea4763a38037b11e8202f4f4a",
+        "sku_summary.csv": "9b14ca1f2166aff20562058afd25d76e9bfa2a41317a535747bcafeeb3ded41b",
+        "audit.json": "bb3cc1b35e8b8e911a3d25c6570c44facf440abaece044fbddf1a6c89cdf0ac8"
+      },
+      "matches": {
+        "return_actions.csv": true,
+        "sku_summary.csv": true,
+        "audit.json": true
+      },
+      "preserved": null
+    },
+    "edge": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0862,
+      "stderr": "",
+      "before": {},
+      "after": {
+        "return_actions.csv": "54a6b81f8acb522c716ae34953f1134d0c0a6da3a2981bdc9edfd0e97f41b062",
+        "sku_summary.csv": "a82468d5357bca91babbe9628b54b54553676bcff4dc0f8c254d73dc6161db51",
+        "audit.json": "98fd69af96362f34ac7809419f208a4049bd4ecaa3e1ecc5fb6571574386606b"
+      },
+      "matches": {
+        "return_actions.csv": true,
+        "sku_summary.csv": true,
+        "audit.json": true
+      },
+      "preserved": null
+    },
+    "malformed-fresh": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0784,
+      "stderr": "error: /inputs/returns.csv header must be request_id,order_id,sku,return_qty,condition\n",
+      "before": {},
+      "after": {},
+      "matches": {},
+      "preserved": true
+    },
+    "malformed-reused": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0768,
+      "stderr": "error: --output directory must be empty; existing results are never overwritten or deleted\n",
+      "before": {
+        "return_actions.csv": "be19570d2f3598b9de19873c774e4a2af0646ca05d6a10d4914c7e5b53fef41b",
+        "sku_summary.csv": "dea79520d0c631edf64943f94faa82ff7826773acb991cc067d45dc7f1b89982",
+        "audit.json": "aa96d75336b48394e2cbba8f94d218c1f7597ca97e1f43f7eb110be337c048d5",
+        "owner-note.txt": "dc4b9a71b774b4663bf19963900ad954c829e924afebb275bf01421217d0f5b2"
+      },
+      "after": {
+        "return_actions.csv": "be19570d2f3598b9de19873c774e4a2af0646ca05d6a10d4914c7e5b53fef41b",
+        "sku_summary.csv": "dea79520d0c631edf64943f94faa82ff7826773acb991cc067d45dc7f1b89982",
+        "audit.json": "aa96d75336b48394e2cbba8f94d218c1f7597ca97e1f43f7eb110be337c048d5",
+        "owner-note.txt": "dc4b9a71b774b4663bf19963900ad954c829e924afebb275bf01421217d0f5b2"
+      },
+      "matches": {},
+      "preserved": true
+    },
+    "valid-reused": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0718,
+      "stderr": "error: --output directory must be empty; existing results are never overwritten or deleted\n",
+      "before": {
+        "return_actions.csv": "be19570d2f3598b9de19873c774e4a2af0646ca05d6a10d4914c7e5b53fef41b",
+        "sku_summary.csv": "dea79520d0c631edf64943f94faa82ff7826773acb991cc067d45dc7f1b89982",
+        "audit.json": "aa96d75336b48394e2cbba8f94d218c1f7597ca97e1f43f7eb110be337c048d5",
+        "owner-note.txt": "dc4b9a71b774b4663bf19963900ad954c829e924afebb275bf01421217d0f5b2"
+      },
+      "after": {
+        "return_actions.csv": "be19570d2f3598b9de19873c774e4a2af0646ca05d6a10d4914c7e5b53fef41b",
+        "sku_summary.csv": "dea79520d0c631edf64943f94faa82ff7826773acb991cc067d45dc7f1b89982",
+        "audit.json": "aa96d75336b48394e2cbba8f94d218c1f7597ca97e1f43f7eb110be337c048d5",
+        "owner-note.txt": "dc4b9a71b774b4663bf19963900ad954c829e924afebb275bf01421217d0f5b2"
+      },
+      "matches": {},
+      "preserved": true
+    }
+  },
+  "all_pass": true
+}

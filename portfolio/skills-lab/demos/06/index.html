@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор маржи B2B</title>
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--border:#d8dee6;--border-soft:#e9eef4;--ink:#0f172a;--muted:#475569;--accent:#2563eb;--accent-h:#1d4ed8;--danger:#dc2626;--danger-bg:#fef2f2;--warn:#b45309;--warn-bg:#fffbeb;--ok:#047857;--ok-bg:#ecfdf5;--neutral:#475569;--neutral-bg:#f1f5f9;--radius:8px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);padding:16px}
+.container,.wrap,body>h1,body>.toolbar,body>.card,body>.ref-info,body>.summary,body>.table-wrap{max-width:1120px;margin-left:auto;margin-right:auto}
+h1{margin:0 0 8px;font-size:20px;font-weight:650;letter-spacing:-.01em}
+h2{margin:0 0 10px;font-size:15px;font-weight:600}
+.subtitle{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.card,.toolbar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.toolbar label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.preset-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+button,.btn{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover,.btn:hover{background:#f1f5f9;border-color:#cbd5e1}
+button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed}
+#run-button,.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+#run-button:hover,.btn-primary:hover{background:var(--accent-h)}
+.btn-success{background:var(--ok);color:#fff;border-color:var(--ok)}
+input[type="file"],input[type="text"],input[type="date"],input[type="search"],select{border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px;background:#fff;color:var(--ink);max-width:100%}
+.upload-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+.upload-group{display:flex;flex-direction:column;gap:4px}
+.upload-group label{font-size:12px;font-weight:600;color:var(--muted)}
+.btn-row,.filter-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab.active{background:#eff6ff;color:var(--accent);border-color:#bfdbfe;font-weight:600}
+.stats,.summary,.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.stat-box,.summary-item,.summary-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
+.stat-box .num{font-size:20px;font-weight:700}
+.stat-box .lbl{font-size:12px;color:var(--muted)}
+.table-wrap,.tbl-wrap,.scroll-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-soft);white-space:nowrap}
+th{background:#f8fafc;color:var(--muted);font-size:12px;font-weight:600}
+tr:hover td{background:#fafcff}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:500}
+.badge-ok,.badge-clean{background:var(--ok-bg);color:var(--ok)}
+.badge-review,.badge-warn,.badge-discrepancy{background:var(--warn-bg);color:var(--warn)}
+.badge-invalid,.badge-err,.badge-error{background:var(--danger-bg);color:var(--danger)}
+.err-msg,.error-box{color:var(--danger);font-size:13px;margin:8px 0;font-weight:500}
+.info-box,.note,.disclaimer{font-size:12px;color:var(--muted);margin-top:8px}
+.gantt-wrap{margin-bottom:14px;overflow-x:auto}
+.gantt-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;min-width:480px}
+.gantt-label{width:110px;font-size:12px;font-weight:600;flex-shrink:0;overflow:hidden;text-overflow:ellipsis}
+.gantt-track{flex:1;position:relative;height:26px;background:#f1f5f9;border-radius:4px;border:1px solid var(--border-soft);overflow:hidden}
+.gantt-bar{position:absolute;top:2px;bottom:2px;border-radius:3px;font-size:11px;color:#fff;padding:0 5px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gantt-bar.ok{background:#2563eb}
+.gantt-bar.late{background:#dc2626}
+@media(max-width:720px){
+  body{padding:10px}
+  .upload-row{grid-template-columns:1fr}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .toolbar button,.preset-bar button{width:100%;text-align:center}
+  th,td{padding:6px 8px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<h1>Калькулятор предложения и маржи</h1>
+
+<div class="card">
+  <label for="quote-file">CSV (UTF-8, RFC 4180):</label>
+  <input type="file" id="quote-file" accept=".csv,.txt">
+  <button id="run-button" disabled>Рассчитать</button>
+  <button id="download-button" disabled>Скачать CSV</button> <button type="button" id="p06-sample">Загрузить пример (sample)</button>
+  <div id="summary"></div>
+  <div id="err-msg" class="err-msg"></div>
+</div>
+
+<div class="card">
+  <div class="filter-bar" id="p06-filters" style="display:none"><div class="tabs"><button type="button" class="tab active" data-f6="all">Все</button><button type="button" class="tab" data-f6="OK">OK</button><button type="button" class="tab" data-f6="REVIEW">REVIEW</button><button type="button" class="tab" data-f6="INVALID">INVALID</button></div><input type="search" id="p06-search" placeholder="Поиск артикула..."></div><div class="tbl-wrap">
+    <table id="result-table">
+      <thead>
+        <tr>
+          <th>Артикул</th>
+          <th>Статус</th>
+          <th>Цена ед.</th>
+          <th>Выручка</th>
+          <th>Затраты</th>
+          <th>Прибыль</th>
+          <th>Маржа %</th>
+          <th>Мин. цена</th>
+          <th>Итого с НДС</th>
+        </tr>
+      </thead>
+      <tbody id="result-body"></tbody>
+    </table>
+  </div>
+  <div class="note" id="legend">
+    <b>Легенда:</b> <span class="badge badge-ok">OK</span> маржа ≥ целевой ·
+    <span class="badge badge-review">REVIEW</span> маржа &lt; целевой или выручка=0 ·
+    <span class="badge badge-invalid">INVALID</span> некорректные данные (исключены из экспорта).<br>
+    Мин. цена = ceil до копейки: total_cost / qty / (1 − target_margin/100) — безопасный порог, а не округление вниз.<br>
+    Скидка применяется к list_net_rub; НДС задан пользователем; налоговых/юридических допущений нет.
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ===== RFC 4180 CSV parser (handles quoted fields, embedded commas/newlines) ===== */
+function parseCSV(text) {
+  // Strip BOM
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  const rows = [];
+  let i = 0;
+  const len = text.length;
+
+  function parseRow() {
+    const fields = [];
+    while (true) {
+      if (i >= len) { fields.push(''); break; }
+      if (text[i] === '"') {
+        // quoted field
+        i++;
+        let val = '';
+        while (i < len) {
+          if (text[i] === '"') {
+            if (i + 1 < len && text[i + 1] === '"') { val += '"'; i += 2; }
+            else { i++; break; }
+          } else { val += text[i]; i++; }
+        }
+        fields.push(val);
+        // after closing quote, expect comma or end/newline
+        if (i >= len) break;
+        if (text[i] === ',') { i++; continue; }
+        if (text[i] === '\r' && i + 1 < len && text[i + 1] === '\n') { i += 2; break; }
+        if (text[i] === '\n') { i++; break; }
+        // malformed: treat as field separator anyway
+        if (text[i] === ',') { i++; continue; }
+        break;
+      } else {
+        let val = '';
+        while (i < len && text[i] !== ',' && text[i] !== '\r' && text[i] !== '\n') {
+          val += text[i]; i++;
+        }
+        fields.push(val);
+        if (i >= len) break;
+        if (text[i] === ',') { i++; continue; }
+        if (text[i] === '\r' && i + 1 < len && text[i + 1] === '\n') { i += 2; break; }
+        if (text[i] === '\n') { i++; break; }
+      }
+    }
+    return fields;
+  }
+
+  while (i < len) {
+    rows.push(parseRow());
+  }
+  return rows;
+}
+
+/* ===== Decimal comma parser: "1234,56" → 1234.56 ===== */
+function parseDecimal(s) {
+  const t = s.trim().replace(',', '.');
+  if (t === '') return NaN;
+  const n = Number(t);
+  return isNaN(n) ? NaN : n;
+}
+
+/* ===== ROUND_HALF_UP to N decimal places ===== */
+function roundHalfUp(val, dp) {
+  const factor = Math.pow(10, dp);
+  // Use string-based approach for precision
+  const shifted = val * factor;
+  const floored = Math.floor(shifted);
+  const frac = shifted - floored;
+  if (frac >= 0.5) return (floored + 1) / factor;
+  return floored / factor;
+}
+
+/* ===== CEILING to kopeck (2 decimal places) ===== */
+function ceilToKopeck(val) {
+  const shifted = val * 100;
+  const ceiled = Math.ceil(shifted - 1e-9); // tiny epsilon for float safety
+  return ceiled / 100;
+}
+
+/* ===== Format number for display (ru locale, comma decimal) ===== */
+function fmtRub(n) {
+  if (n === null || n === undefined) return '—';
+  return n.toFixed(2).replace('.', ',');
+}
+
+/* ===== Validation & computation ===== */
+const REQUIRED_HEADERS = ['sku','qty','cost_net_rub','list_net_rub','discount_pct','freight_net_rub','vat_pct','target_margin_pct'];
+
+function computeResults(rows) {
+  if (rows.length < 2) return { error: 'CSV пуст или содержит только заголовок.' };
+
+  // Normalize headers
+  const headerRow = rows[0].map(h => h.trim().toLowerCase());
+  const colMap = {};
+  for (const h of REQUIRED_HEADERS) {
+    const idx = headerRow.indexOf(h);
+    if (idx === -1) return { error: 'Отсутствует колонка: ' + h };
+    colMap[h] = idx;
+  }
+
+  const results = [];
+  for (let r = 1; r < rows.length; r++) {
+    const row = rows[r];
+    if (row.length === 0 || (row.length === 1 && row[0].trim() === '')) continue; // skip empty lines
+
+    const sku = (row[colMap.sku] || '').trim();
+    const qtyRaw = (row[colMap.qty] || '').trim();
+    const costRaw = (row[colMap.cost_net_rub] || '').trim();
+    const listRaw = (row[colMap.list_net_rub] || '').trim();
+    const discRaw = (row[colMap.discount_pct] || '').trim();
+    const freightRaw = (row[colMap.freight_net_rub] || '').trim();
+    const vatRaw = (row[colMap.vat_pct] || '').trim();
+    const targetRaw = (row[colMap.target_margin_pct] || '').trim();
+
+    // Parse values
+    const qty = parseInt(qtyRaw, 10);
+    const cost_net_rub = parseDecimal(costRaw);
+    const list_net_rub = parseDecimal(listRaw);
+    const discount_pct = parseDecimal(discRaw);
+    const freight_net_rub = parseDecimal(freightRaw);
+    const vat_pct = parseDecimal(vatRaw);
+    const target_margin_pct = parseDecimal(targetRaw);
+
+    // Validate
+    let valid = true;
+    const errors = [];
+
+    if (!Number.isInteger(qty) || qty <= 0) { valid = false; errors.push('qty: положительное целое'); }
+    if (isNaN(cost_net_rub) || cost_net_rub < 0) { valid = false; errors.push('cost_net_rub: ≥0'); }
+    if (isNaN(list_net_rub) || list_net_rub < 0) { valid = false; errors.push('list_net_rub: ≥0'); }
+    if (isNaN(discount_pct) || discount_pct < 0 || discount_pct > 100) { valid = false; errors.push('discount_pct: 0–100'); }
+    if (isNaN(freight_net_rub) || freight_net_rub < 0) { valid = false; errors.push('freight_net_rub: ≥0'); }
+    if (isNaN(vat_pct) || vat_pct < 0) { valid = false; errors.push('vat_pct: ≥0'); }
+    if (isNaN(target_margin_pct) || target_margin_pct < 0 || target_margin_pct >= 100) { valid = false; errors.push('target_margin_pct: 0–<100'); }
+
+    if (!valid) {
+      results.push({ sku, status: 'invalid', errors: errors.join('; '), unit_net_rub: null, revenue_net_rub: null, total_cost_net_rub: null, profit_net_rub: null, margin_pct: null, min_unit_net_rub: null, total_gross_rub: null });
+      continue;
+    }
+
+    // Compute
+    const unit_net_rub = roundHalfUp(list_net_rub * (1 - discount_pct / 100), 2);
+    const revenue_net_rub = unit_net_rub * qty;
+    const total_cost_net_rub = cost_net_rub * qty + freight_net_rub;
+    const profit_net_rub = revenue_net_rub - total_cost_net_rub;
+
+    let margin_pct = null;
+    if (revenue_net_rub > 0) {
+      margin_pct = roundHalfUp(profit_net_rub / revenue_net_rub * 100, 2);
+    }
+
+    // min_unit_net_rub: ceiling to kopeck of total_cost/qty/(1-target/100)
+    const divisor = 1 - target_margin_pct / 100;
+    let min_unit_net_rub = null;
+    if (divisor > 0 && qty > 0) {
+      min_unit_net_rub = ceilToKopeck(total_cost_net_rub / qty / divisor);
+    }
+
+    const total_gross_rub = roundHalfUp(revenue_net_rub * (1 + vat_pct / 100), 2);
+
+    // Status
+    let status = 'ok';
+    if (margin_pct === null) {
+      status = 'review';
+    } else if (margin_pct < target_margin_pct) {
+      status = 'review';
+    }
+
+    results.push({ sku, status, unit_net_rub, revenue_net_rub, total_cost_net_rub, profit_net_rub, margin_pct, min_unit_net_rub, total_gross_rub });
+  }
+
+  return { results };
+}
+
+/* ===== CSV export (valid rows only) ===== */
+function buildExportCSV(results) {
+  const headers = ['sku','status','unit_net_rub','revenue_net_rub','total_cost_net_rub','profit_net_rub','margin_pct','min_unit_net_rub','total_gross_rub'];
+  const lines = [headers.join(',')];
+  for (const r of results) {
+    if (r.status === 'invalid') continue;
+    const row = [
+      csvField(r.sku),
+      r.status,
+      r.unit_net_rub !== null ? r.unit_net_rub.toFixed(2) : '',
+      r.revenue_net_rub !== null ? r.revenue_net_rub.toFixed(2) : '',
+      r.total_cost_net_rub !== null ? r.total_cost_net_rub.toFixed(2) : '',
+      r.profit_net_rub !== null ? r.profit_net_rub.toFixed(2) : '',
+      r.margin_pct !== null ? r.margin_pct.toFixed(2) : '',
+      r.min_unit_net_rub !== null ? r.min_unit_net_rub.toFixed(2) : '',
+      r.total_gross_rub !== null ? r.total_gross_rub.toFixed(2) : ''
+    ];
+    lines.push(row.join(','));
+  }
+  return '\uFEFF' + lines.join('\r\n');
+}
+
+function csvField(s) {
+  if (s.includes(',') || s.includes('"') || s.includes('\n') || s.includes('\r')) {
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+
+/* ===== DOM rendering ===== */
+function renderResults(results) {
+  const tbody = document.getElementById('result-body');
+  tbody.textContent = '';
+
+  let okCount = 0, reviewCount = 0, invalidCount = 0;
+
+  for (const r of results) {
+    const tr = document.createElement('tr');
+    if (r.status === 'ok') { tr.className = 'st-ok'; okCount++; }
+    else if (r.status === 'review') { tr.className = 'st-review'; reviewCount++; }
+    else { tr.className = 'st-invalid'; invalidCount++; }
+
+    const tdSku = document.createElement('td');
+    tdSku.textContent = r.sku;
+    tdSku.title = r.sku + (r.errors ? ' — ' + r.errors : '');
+    tr.appendChild(tdSku);
+
+    const tdStatus = document.createElement('td');
+    const badge = document.createElement('span');
+    if (r.status === 'ok') { badge.className = 'badge badge-ok'; badge.textContent = 'OK'; }
+    else if (r.status === 'review') { badge.className = 'badge badge-review'; badge.textContent = 'REVIEW'; }
+    else { badge.className = 'badge badge-invalid'; badge.textContent = 'INVALID'; }
+    tdStatus.appendChild(badge);
+    tr.appendChild(tdStatus);
+
+    const cols = [r.unit_net_rub, r.revenue_net_rub, r.total_cost_net_rub, r.profit_net_rub];
+    for (const v of cols) {
+      const td = document.createElement('td');
+      td.textContent = fmtRub(v);
+      tr.appendChild(td);
+    }
+
+    const tdMargin = document.createElement('td');
+    tdMargin.textContent = r.margin_pct !== null ? fmtRub(r.margin_pct) + '%' : '—';
+    if (r.profit_net_rub !== null && r.profit_net_rub < 0) {
+      tdMargin.style.color = '#c62828';
+      tdMargin.style.fontWeight = '700';
+    }
+    tr.appendChild(tdMargin);
+
+    const tdMin = document.createElement('td');
+    tdMin.textContent = fmtRub(r.min_unit_net_rub);
+    tr.appendChild(tdMin);
+
+    const tdGross = document.createElement('td');
+    tdGross.textContent = fmtRub(r.total_gross_rub);
+    tr.appendChild(tdGross);
+
+    tbody.appendChild(tr);
+  }
+
+  document.getElementById('summary').textContent =
+    'Всего: ' + results.length + ' | OK: ' + okCount + ' | REVIEW: ' + reviewCount + ' | INVALID: ' + invalidCount;
+}
+
+/* ===== File handling ===== */
+let currentCSVText = null;
+const fileInput = document.getElementById('quote-file');
+const runBtn = document.getElementById('run-button');
+const dlBtn = document.getElementById('download-button');
+const errMsg = document.getElementById('err-msg');
+
+fileInput.addEventListener('change', function() {
+  const f = this.files[0];
+  if (!f) { currentCSVText = null; runBtn.disabled = true; return; }
+  runBtn.disabled = false;
+  dlBtn.disabled = true;
+  errMsg.textContent = '';
+});
+
+runBtn.addEventListener('click', function() {
+  const f = fileInput.files[0];
+  if (!f) return;
+  errMsg.textContent = '';
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    currentCSVText = e.target.result;
+    try {
+      const rows = parseCSV(currentCSVText);
+      const out = computeResults(rows);
+      if (out.error) {
+        errMsg.textContent = out.error;
+        document.getElementById('result-body').textContent = '';
+        document.getElementById('summary').textContent = '';
+        dlBtn.disabled = true;
+        window.marginApp = null;
+        return;
+      }
+      renderResults(out.results);
+      const csvStr = buildExportCSV(out.results);
+      dlBtn.disabled = false;
+
+      // Machine contract
+      window.marginApp = {
+        result: { results: out.results },
+        csv: csvStr
+      };
+    } catch (ex) {
+      errMsg.textContent = 'Ошибка парсинга: ' + ex.message;
+      document.getElementById('result-body').textContent = '';
+      document.getElementById('summary').textContent = '';
+      dlBtn.disabled = true;
+      window.marginApp = null;
+    }
+  };
+  reader.onerror = function() {
+    errMsg.textContent = 'Ошибка чтения файла.';
+  };
+  reader.readAsText(f, 'UTF-8');
+});
+
+dlBtn.addEventListener('click', function() {
+  if (!window.marginApp || !window.marginApp.csv) return;
+  const blob = new Blob([window.marginApp.csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'quote_result.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+
+// === GEMINI ENHANCEMENTS: 1-click sample, status filters, search, stale-state reset ===
+(function(){
+  var FX = "sku,qty,cost_net_rub,list_net_rub,discount_pct,freight_net_rub,vat_pct,target_margin_pct\nA-1,10,100.00,150.00,10,100.00,20,20\nA-2,5,50,60,20,20,0,15\nA-3,3,20,50,0,5,20,30\n";
+  var f6 = 'all';
+  function applyF6(){
+    var q = (document.getElementById('p06-search').value || '').trim().toLowerCase();
+    var tb = document.getElementById('result-body');
+    var bar = document.getElementById('p06-filters');
+    if(bar) bar.style.display = tb.rows.length ? 'flex' : 'none';
+    Array.from(tb.rows).forEach(function(tr){
+      var st = (tr.cells[1] ? tr.cells[1].textContent.trim() : '');
+      var sku = (tr.cells[0] ? tr.cells[0].textContent.toLowerCase() : '');
+      tr.hidden = !((f6 === 'all' || st === f6) && (!q || sku.includes(q)));
+    });
+  }
+  var obs = new MutationObserver(applyF6);
+  obs.observe(document.getElementById('result-body'), {childList:true});
+  document.querySelectorAll('[data-f6]').forEach(function(b){
+    b.addEventListener('click', function(){
+      f6 = b.dataset.f6;
+      document.querySelectorAll('[data-f6]').forEach(function(x){ x.classList.toggle('active', x===b); });
+      applyF6();
+    });
+  });
+  document.getElementById('p06-search').addEventListener('input', applyF6);
+  document.getElementById('quote-file').addEventListener('change', function(){
+    document.getElementById('result-body').innerHTML = '';
+    document.getElementById('summary').innerHTML = '';
+    document.getElementById('err-msg').textContent = '';
+    document.getElementById('download-button').disabled = true;
+    document.getElementById('p06-filters').style.display = 'none';
+  });
+  document.getElementById('p06-sample').addEventListener('click', function(){
+    var dt = new DataTransfer();
+    dt.items.add(new File([FX], 'quote.csv', {type:'text/csv'}));
+    var inp = document.getElementById('quote-file');
+    inp.files = dt.files;
+    inp.dispatchEvent(new Event('change'));
+    document.getElementById('run-button').disabled = false;
+    document.getElementById('run-button').click();
+  });
+})();
+
+</script>
+
+</body>
+</html>

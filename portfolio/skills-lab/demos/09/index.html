@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приёмка — складской отчёт</title>
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--border:#d8dee6;--border-soft:#e9eef4;--ink:#0f172a;--muted:#475569;--accent:#2563eb;--accent-h:#1d4ed8;--danger:#dc2626;--danger-bg:#fef2f2;--warn:#b45309;--warn-bg:#fffbeb;--ok:#047857;--ok-bg:#ecfdf5;--neutral:#475569;--neutral-bg:#f1f5f9;--radius:8px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);padding:16px}
+.container,.wrap,body>h1,body>.toolbar,body>.card,body>.ref-info,body>.summary,body>.table-wrap{max-width:1120px;margin-left:auto;margin-right:auto}
+h1{margin:0 0 8px;font-size:20px;font-weight:650;letter-spacing:-.01em}
+h2{margin:0 0 10px;font-size:15px;font-weight:600}
+.subtitle{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.card,.toolbar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.toolbar label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.preset-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+button,.btn{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover,.btn:hover{background:#f1f5f9;border-color:#cbd5e1}
+button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed}
+#run-button,.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+#run-button:hover,.btn-primary:hover{background:var(--accent-h)}
+.btn-success{background:var(--ok);color:#fff;border-color:var(--ok)}
+input[type="file"],input[type="text"],input[type="date"],input[type="search"],select{border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px;background:#fff;color:var(--ink);max-width:100%}
+.upload-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+.upload-group{display:flex;flex-direction:column;gap:4px}
+.upload-group label{font-size:12px;font-weight:600;color:var(--muted)}
+.btn-row,.filter-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab.active{background:#eff6ff;color:var(--accent);border-color:#bfdbfe;font-weight:600}
+.stats,.summary,.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.stat-box,.summary-item,.summary-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
+.stat-box .num{font-size:20px;font-weight:700}
+.stat-box .lbl{font-size:12px;color:var(--muted)}
+.table-wrap,.tbl-wrap,.scroll-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-soft);white-space:nowrap}
+th{background:#f8fafc;color:var(--muted);font-size:12px;font-weight:600}
+tr:hover td{background:#fafcff}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:500}
+.badge-ok,.badge-clean{background:var(--ok-bg);color:var(--ok)}
+.badge-review,.badge-warn,.badge-discrepancy{background:var(--warn-bg);color:var(--warn)}
+.badge-invalid,.badge-err,.badge-error{background:var(--danger-bg);color:var(--danger)}
+.err-msg,.error-box{color:var(--danger);font-size:13px;margin:8px 0;font-weight:500}
+.info-box,.note,.disclaimer{font-size:12px;color:var(--muted);margin-top:8px}
+.gantt-wrap{margin-bottom:14px;overflow-x:auto}
+.gantt-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;min-width:480px}
+.gantt-label{width:110px;font-size:12px;font-weight:600;flex-shrink:0;overflow:hidden;text-overflow:ellipsis}
+.gantt-track{flex:1;position:relative;height:26px;background:#f1f5f9;border-radius:4px;border:1px solid var(--border-soft);overflow:hidden}
+.gantt-bar{position:absolute;top:2px;bottom:2px;border-radius:3px;font-size:11px;color:#fff;padding:0 5px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gantt-bar.ok{background:#2563eb}
+.gantt-bar.late{background:#dc2626}
+@media(max-width:720px){
+  body{padding:10px}
+  .upload-row{grid-template-columns:1fr}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .toolbar button,.preset-bar button{width:100%;text-align:center}
+  th,td{padding:6px 8px;font-size:12px}
+}
+
+@media print{
+  @page{size:A4 landscape;margin:15mm;
+    @bottom-right{content:"Page " counter(page) " of " counter(pages);font-size:9pt;color:#666}}
+  body{background:#fff;padding:0;font-size:12px}
+  .toolbar,#download-button,#print-button,.no-print{display:none!important}
+  .table-wrap{overflow:visible!important;border:none;max-height:none}
+  table{min-width:0!important}
+  thead{display:table-header-group}
+  tbody tr[hidden]{display:table-row!important}
+  tr{page-break-inside:avoid}
+  .summary{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<h1>Приёмка по распознанным этикеткам (Vision + Акт)</h1><div class="preset-bar no-print"><button type="button" data-p09="sample">Пример (sample: 3 в акт / 2 в audit)</button><button type="button" data-p09="holdout">Holdout (1 в акт / 5 в audit)</button><label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#475569;margin-left:auto">audit.json (обязательный): <input type="file" id="audit-file" accept=".json"></label></div><div class="card no-print" id="audit-panel" style="display:none;border-color:#fde68a;background:#fffbeb"><h2>Аудит нераспознанных и отклонённых позиций (audit.json)</h2><div id="audit-summary" style="font-size:13px;margin-bottom:8px"></div><div class="table-wrap"><table id="audit-table"><thead><tr><th>Источник / файл</th><th>Статус</th><th>Детали / причина</th></tr></thead><tbody id="audit-body"></tbody></table></div><div class="note">Отчёт о приёмке и PDF содержат только подтверждённые позиции; audit.json обязателен для ручного разбора.</div></div>
+<div class="toolbar no-print">
+  <label>CSV-файл поставки
+    <input type="file" id="delivery-file" accept=".csv">
+  </label>
+  <label>Документ (номер)
+    <input type="text" id="document-ref" placeholder="Напр. НАК-0042">
+  </label>
+  <label>Дата документа
+    <input type="date" id="document-date">
+  </label>
+  <button id="run-button">Обработать</button>
+  <button id="download-button" disabled>Скачать CSV</button>
+  <button id="print-button" disabled>Печать / PDF</button>
+</div>
+
+<div class="ref-info" id="ref-display"></div>
+<div class="summary" id="summary-block"></div>
+<div class="filter-bar no-print" id="p05-filters" style="display:none"><div class="tabs"><button type="button" class="tab active" data-f5="all">Все</button><button type="button" class="tab" data-f5="diff">Расхождения</button><button type="button" class="tab" data-f5="invalid">Ошибки</button><button type="button" class="tab" data-f5="ok">Без расхождений</button></div><input type="search" id="p05-search" placeholder="Поиск артикула или наименования..."></div><div class="table-wrap">
+  <table id="results-table">
+    <thead><tr>
+      <th>Строка</th><th>ID строки</th><th>Артикул</th><th>Наименование</th>
+      <th>Ожид.</th><th>Поставл.</th><th>Брак</th><th>Принято</th>
+      <th>Недостача</th><th>Излишек</th><th>Статус</th><th>Примечание</th>
+    </tr></thead>
+    <tbody id="results-body"></tbody>
+  </table>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+const fileInput = document.getElementById("delivery-file");
+const refInput = document.getElementById("document-ref");
+const dateInput = document.getElementById("document-date");
+const runBtn = document.getElementById("run-button");
+const dlBtn = document.getElementById("download-button");
+const printBtn = document.getElementById("print-button");
+const refDisplay = document.getElementById("ref-display");
+const summaryBlock = document.getElementById("summary-block");
+const resultsBody = document.getElementById("results-body");
+
+let currentResult = null;
+
+function clearReport(){
+  currentResult = null;
+  resultsBody.textContent = "";
+  summaryBlock.textContent = "";
+  refDisplay.textContent = "";
+  dlBtn.disabled = true;
+  printBtn.disabled = true;
+  window.receivingApp = undefined;
+}
+
+fileInput.addEventListener("change", clearReport);
+refInput.addEventListener("input", clearReport);
+dateInput.addEventListener("input", clearReport);
+
+function stripBOM(str){ return str.charCodeAt(0)===0xFEFE ? str.slice(1) : str.replace(/^\uFEFF/,""); }
+
+function parseCSVLine(line){
+  // RFC4180 parser
+  const fields=[];
+  let i=0;
+  while(i<line.length){
+    if(line[i]==='"'){
+      let val="";i++;
+      while(i<line.length){
+        if(line[i]==='"'){
+          if(i+1<line.length && line[i+1]==='"'){val+='"';i+=2;}
+          else{i++;break;}
+        }else{val+=line[i];i++;}
+      }
+      fields.push(val);
+      if(i<line.length && line[i]===","){i++;}
+      else break;
+    }else{
+      let val="";
+      while(i<line.length && line[i]!==","){val+=line[i];i++;}
+      fields.push(val);
+      if(i<line.length){i++;}
+      else break;
+    }
+  }
+  return fields;
+}
+
+function parseCSV(text){
+  text = stripBOM(text);
+  // Normalize line endings, split respecting quoted fields
+  const rows=[];
+  let cur="";let inQuote=false;const lines=[];
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(ch==='"'){inQuote=!inQuote;}
+    if((ch==="\n"||ch==="\r")&&!inQuote){
+      if(cur.trim()!=="")lines.push(cur);
+      cur="";
+      // skip \r\n
+      if(ch==="\r"&&i+1<text.length&&text[i+1]==="\n")i++;
+    }else{cur+=ch;}
+  }
+  if(cur.trim()!=="")lines.push(cur);
+
+  if(lines.length<1) return {headers:[],data:[]};
+  const headers=parseCSVLine(lines[0]).map(h=>h.trim());
+  const data=[];
+  for(let i=1;i<lines.length;i++){
+    data.push(parseCSVLine(lines[i]));
+  }
+  return {headers,data};
+}
+
+function isValidLineId(id){ return /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id); }
+function isValidQty(v){ if(typeof v!=='string') return false; const t=v.trim(); if(t==='') return false; if(!/^\d{1,7}$/.test(t)) return false; const n=Number(t); return n>=0&&n<=1000000; }
+
+function processCSV(parsed){
+  const {headers,data}=parsed;
+  // Find column indices
+  const colMap={};
+  headers.forEach((h,i)=>colMap[h]=i);
+  const required=["line_id","sku","item_name","expected_qty","delivered_qty","damaged_qty","note"];
+  for(const r of required){if(!(r in colMap))throw new Error("Отсутствует колонка: "+r);}
+
+  // Count line_id occurrences
+  const idCount=Object.create(null);
+  data.forEach(row=>{
+    const id=(row[colMap["line_id"]]||"").trim();
+    idCount[id]=(idCount[id]||0)+1;
+  });
+
+  const results=[];
+  let totals={accepted_qty:0,short_qty:0,excess_qty:0,damaged_qty:0,review_count:0,invalid_count:0};
+
+  data.forEach((row,idx)=>{
+    const rowNum=idx+1;
+    const lineId=(row[colMap["line_id"]]||"").trim();
+    const sku=(row[colMap["sku"]]||"").trim();
+    const itemName=(row[colMap["item_name"]]||"").trim();
+    const expectedRaw=row[colMap["expected_qty"]]||"";
+    const deliveredRaw=row[colMap["delivered_qty"]]||"";
+    const damagedRaw=row[colMap["damaged_qty"]]||"";
+    const note=(row[colMap["note"]]||"").trim();
+
+    // Validate
+    let valid=true;
+    if(!isValidLineId(lineId))valid=false;
+    if(idCount[lineId]>1)valid=false;
+    if(sku==="")valid=false;
+    if(!isValidQty(expectedRaw)||!isValidQty(deliveredRaw)||!isValidQty(damagedRaw)){valid=false;}
+    const expected=parseInt(expectedRaw,10)||0;
+    const delivered=parseInt(deliveredRaw,10)||0;
+    const damaged=parseInt(damagedRaw,10)||0;
+    if(valid && damaged>delivered)valid=false;
+
+    if(!valid){
+      results.push({row:rowNum,line_id:lineId,status:"invalid",accepted_qty:null,short_qty:null,excess_qty:null,damaged_qty:null,_sku:sku,_name:itemName,_expected:expectedRaw,_delivered:deliveredRaw,_damaged:damagedRaw,_note:note});
+      totals.invalid_count++;
+    }else{
+      const accepted=delivered-damaged;
+      const short=Math.max(0,expected-accepted);
+      const excess=Math.max(0,accepted-expected);
+      let status="ok";
+      if(short>0||excess>0||damaged>0)status="review";
+      results.push({row:rowNum,line_id:lineId,status,accepted_qty:accepted,short_qty:short,excess_qty:excess,damaged_qty:damaged,_sku:sku,_name:itemName,_expected:expected,_delivered:delivered,_damaged:damaged,_note:note});
+      totals.accepted_qty+=accepted;
+      totals.short_qty+=short;
+      totals.excess_qty+=excess;
+      totals.damaged_qty+=damaged;
+      if(status==="review")totals.review_count++;
+    }
+  });
+
+  return {results,totals};
+}
+
+function renderTable(result){
+  resultsBody.textContent="";
+  result.results.forEach(r=>{
+    const tr=document.createElement("tr");
+    tr.className=r.status;
+    const cells=[r.row,r.line_id,r._sku,r._name,
+      r.status==="invalid"?"—":String(r._expected),
+      r.status==="invalid"?"—":String(r._delivered),
+      r.status==="invalid"?"—":String(r._damaged),
+      r.status==="invalid"?"—":String(r.accepted_qty),
+      r.status==="invalid"?"—":String(r.short_qty),
+      r.status==="invalid"?"—":String(r.excess_qty),
+      r.status,
+      r._note];
+    cells.forEach((c,i)=>{
+      const td=document.createElement("td");
+      if(i===10){
+        const badge=document.createElement("span");
+        badge.className="status-badge status-"+r.status;
+        badge.textContent=r.status==="ok"?"OK":r.status==="review"?"Проверить":"Некорректно";
+        td.appendChild(badge);
+      }else{
+        td.textContent=c;
+      }
+      tr.appendChild(td);
+    });
+    resultsBody.appendChild(tr);
+  });
+}
+
+function renderSummary(result){
+  summaryBlock.textContent="";
+  const t=result.totals;
+  const items=[
+    ["Принято",t.accepted_qty],
+    ["Недостача",t.short_qty],
+    ["Излишек",t.excess_qty],
+    ["Брак",t.damaged_qty],
+    ["Проверить",t.review_count],
+    ["Некорректных",t.invalid_count]
+  ];
+  items.forEach(([label,val])=>{
+    const span=document.createElement("span");
+    span.textContent=label+": "+val;
+    summaryBlock.appendChild(span);
+    summaryBlock.appendChild(document.createTextNode(" | "));
+  });
+}
+
+function buildCSV(result){
+  // Only valid+review rows (not invalid)
+  const header="row,line_id,status,accepted_qty,short_qty,excess_qty,damaged_qty";
+  const lines=[header];
+  result.results.forEach(r=>{
+    if(r.status==="invalid")return;
+    lines.push([r.row,r.line_id,r.status,r.accepted_qty,r.short_qty,r.excess_qty,r.damaged_qty].join(","));
+  });
+  return "\uFEFF"+lines.join("\n");
+}
+
+function sanitizeCSVField(val){
+  // Formula injection guard: prefix with ' if starts with =,+,-,@
+  const s=String(val);
+  if(/^[=+\-@]/.test(s))return "'"+s;
+  return s;
+}
+
+function downloadCSV(csv){
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="receiving_report.csv";
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+
+runBtn.addEventListener("click",()=>{
+  clearReport();
+  if(!window.audit9){alert('Сначала загрузите корректный audit.json вместе с delivery.csv.');return;}
+  const file=fileInput.files[0];
+  if(!file){alert("Выберите CSV-файл.");return;}
+
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const parsed=parseCSV(e.target.result);
+      if(parsed.data.length===0){alert("Файл пуст или не содержит данных.");return;}
+      const result=processCSV(parsed);
+      const ready=window.audit9.orders.filter(x=>x.status==='ready');
+      if(new Set(ready.map(x=>x.line_id)).size!==ready.length || result.results.length!==ready.length ||
+         result.results.some(r=>r.status==='invalid'||!ready.some(a=>a.line_id===r.line_id && Number(a.delivered_qty)===r._delivered && Number(a.damaged_qty)===r._damaged))){
+        throw new Error('CSV не соответствует строкам ready в audit.json: проверьте идентификаторы и количество.');
+      }
+      document.getElementById('audit-summary').dataset.pair='matched';
+      currentResult=result;
+
+      // Ref display
+      const ref=refInput.value.trim();
+      const dt=dateInput.value.trim();
+      let refText="";
+      if(ref)refText+="Документ: "+ref;
+      if(dt){
+        // Convert YYYY-MM-DD to DD.MM.YYYY for display
+        const parts=dt.split("-");
+        refText+=(refText?" | ":"")+"Дата: "+parts[2]+"."+parts[1]+"."+parts[0];
+      }
+      refDisplay.textContent=refText;
+
+      renderTable(result);
+      renderSummary(result);
+
+      // Build CSV with sanitized fields for export (no invalid rows)
+      const csvLines=["row,line_id,status,accepted_qty,short_qty,excess_qty,damaged_qty"];
+      result.results.forEach(r=>{
+        if(r.status==="invalid")return;
+        csvLines.push([r.row,r.line_id,r.status,r.accepted_qty,r.short_qty,r.excess_qty,r.damaged_qty].join(","));
+      });
+      const csv="\uFEFF"+csvLines.join("\n");
+
+      dlBtn.disabled=false;
+      printBtn.disabled=false;
+
+      // Expose actual result
+      window.receivingApp={result:{results:result.results.map(r=>({row:r.row,line_id:r.line_id,status:r.status,accepted_qty:r.accepted_qty,short_qty:r.short_qty,excess_qty:r.excess_qty,damaged_qty:r.damaged_qty})),totals:result.totals},csv};
+    }catch(err){
+      alert("Ошибка обработки: "+err.message);
+    }
+  };
+  reader.readAsText(file,"UTF-8");
+});
+
+dlBtn.addEventListener("click",()=>{
+  if(!currentResult)return;
+  downloadCSV(buildCSV(currentResult));
+});
+
+printBtn.addEventListener("click",()=>{
+  window.print();
+});
+
+})();
+
+
+// === GEMINI ENHANCEMENTS: 1-click presets, filters, stale-state reset ===
+(function(){
+  var FX = {"sample": "line_id,sku,item_name,expected_qty,delivered_qty,damaged_qty,note\nRC001,SKU-A,\"Крепёж, комплект\",10,10,0,\nRC002,SKU-B,Пластиковая деталь,20,18,1,Брак упаковки\nRC003,SKU-C,Профиль,8,10,0,лишние\nRC004,SKU-D,Крышка,5,4,6,ошибка данных\n", "holdout": "line_id,sku,item_name,expected_qty,delivered_qty,damaged_qty,note\nCHK001,ART-001,Деталь 1,13,12,0,\nCHK002,ART-002,Деталь 2,16,16,0,\nCHK003,ART-003,Деталь 3,19,20,0,\nCHK004,ART-004,Деталь 4,22,24,0,\nCHK005,ART-005,Деталь 5,25,23,0,\nCHK006,ART-006,\"Деталь 6, длинное наименование изделия для проверки переносов\",28,27,0,\nCHK007,ART-007,Деталь 7,31,31,1,\"проверить, повреждение\"\nCHK008,ART-008,Деталь 8,11,12,0,\nCHK009,ART-009,Деталь 9,14,16,0,\nCHK010,ART-010,Деталь 10,17,15,0,\nCHK011,ART-011,Деталь 11,20,19,0,\nCHK012,ART-012,\"Деталь 12, длинное наименование изделия для проверки переносов\",23,23,24,\nCHK013,ART-013,Деталь 13,26,27,0,\nCHK014,ART-014,Деталь 14,29,31,1,\"проверить, повреждение\"\nCHK015,ART-015,Деталь 15,32,30,0,\nCHK016,ART-016,Деталь 16,12,11,0,\nCHK017,ART-017,Деталь 17,15,15,0,<img src=x onerror=alert(1)>\nCHK018,ART-018,\"Деталь 18, длинное наименование изделия для проверки переносов\",18,19,0,=2+2\nCHK019,ART-019,Деталь 19,21,23,0,\nCHK020,ART-020,Деталь 20,24,22,0,\nCHK021,ART-021,Деталь 21,27,26,1,\"проверить, повреждение\"\nCHK022,ART-022,Деталь 22,30,30,0,\nCHK023,ART-023,Деталь 23,10,11,0,\nCHK024,ART-024,\"Деталь 24, длинное наименование изделия для проверки переносов\",13,15,0,\nCHK025,ART-025,Деталь 25,16,14,0,\nCHK026,ART-026,Деталь 26,19,18,0,\nCHK027,ART-027,Деталь 27,22,22,0,\nCHK028,ART-028,Деталь 28,25,26,1,\"проверить, повреждение\"\nCHK029,ART-029,Деталь 29,28,30,0,\nCHK030,ART-030,\"Деталь 30, длинное наименование изделия для проверки переносов\",31,29,0,\nCHK031,ART-031,Деталь 31,11,10,0,\nCHK032,ART-032,Деталь 32,14,14,0,\nCHK033,ART-033,Деталь 33,17,18,0,\nCHK034,ART-034,Деталь 34,20,-1,0,\nCHK035,ART-035,Деталь 35,23,21,1,\"проверить, повреждение\"\nCHK036,ART-036,\"Деталь 36, длинное наименование изделия для проверки переносов\",26,25,0,\nCHK037,ART-037,Деталь 37,29,29,0,\nCHK038,ART-038,Деталь 38,32,33,0,\nCHK039,ART-039,Деталь 39,12,14,0,\nCHK040,ART-040,Деталь 40,15,13,0,\nCHK041,ART-041,Деталь 41,18,17,0,\nCHK042,ART-042,\"Деталь 42, длинное наименование изделия для проверки переносов\",21,21,1,\"проверить, повреждение\"\nCHK043,ART-043,Деталь 43,24,25,0,\nCHK044,ART-044,Деталь 44,27,29,0,\nCHK045,ART-045,Деталь 45,30,28,0,\nCHK046,ART-046,Деталь 46,10,9,0,\nCHK047,ART-047,Деталь 47,13,13,0,\nCHK048,ART-048,\"Деталь 48, длинное наименование изделия для проверки переносов\",16,17,0,\nCHK049,ART-049,Деталь 49,19,21,1,\"проверить, повреждение\"\nCHK050,ART-050,Деталь 50,22,20,0,\nCHK051,ART-051,Деталь 51,25,24,0,\nCHK052,ART-052,Деталь 52,28,28,0,\n", "edge": "line_id,sku,item_name,expected_qty,delivered_qty,damaged_qty,note\nDUP,X,Duplicate,10,10,0,\n DUP ,X,Duplicate whitespace,9,9,0,\nEDGE003,X,Decimal,5,2.5,0,\nEDGE004,X,Trailing characters,12abc,8,0,\nEDGE005,X,Blank,,8,0,\nconstructor,X,Valid identifier,0,0,0,\nEDGE007,X,zero,0,0,0,\nEDGE008,X,one,1,0,0,\nEDGE009,X,\"Long quote, 1\",3,4,0,\"safe, text\"\n=EVIL,X,Invalid ID,10,10,0,\n"};
+  var fMode = 'all';
+  function applyF(){
+    var q = (document.getElementById('p05-search').value || '').trim().toLowerCase();
+    var tb = document.getElementById('results-body');
+    var bar = document.getElementById('p05-filters');
+    if(bar) bar.style.display = tb.rows.length ? 'flex' : 'none';
+    Array.from(tb.rows).forEach(function(tr){
+      var txt = tr.textContent.toLowerCase();
+      var stCell = (tr.cells[10] ? tr.cells[10].textContent.toLowerCase() : '');
+      var isInv = stCell.includes('ошиб') || stCell.includes('некорр') || stCell.includes('invalid') || tr.className.includes('invalid');
+      var isOk = !isInv && (stCell.includes('ок') || stCell.includes('ok') || stCell.includes('принят') || stCell.includes('совпад'));
+      var isDiff = !isInv && !isOk;
+      var ok = (fMode==='all') || (fMode==='invalid'&&isInv) || (fMode==='ok'&&isOk) || (fMode==='diff'&&isDiff);
+      tr.hidden = !(ok && (!q || txt.includes(q)));
+    });
+  }
+  var obs = new MutationObserver(applyF);
+  obs.observe(document.getElementById('results-body'), {childList:true});
+  document.querySelectorAll('[data-f5]').forEach(function(b){
+    b.addEventListener('click', function(){
+      fMode = b.dataset.f5;
+      document.querySelectorAll('[data-f5]').forEach(function(x){ x.classList.toggle('active', x===b); });
+      applyF();
+    });
+  });
+  document.getElementById('p05-search').addEventListener('input', applyF);
+  document.getElementById('delivery-file').addEventListener('change', function(){
+    document.getElementById('results-body').innerHTML = '';
+    document.getElementById('summary-block').innerHTML = '';
+    document.getElementById('download-button').disabled = true;
+    document.getElementById('print-button').disabled = true;
+    document.getElementById('p05-filters').style.display = 'none';
+  });
+  document.querySelectorAll('[data-p05]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.dataset.p05;
+      var dt = new DataTransfer();
+      dt.items.add(new File([FX[k]], k + '_delivery.csv', {type:'text/csv'}));
+      document.getElementById('delivery-file').files = dt.files;
+      document.getElementById('document-ref').value = k === 'holdout' ? 'НАК-0052' : (k === 'edge' ? 'НАК-EDGE' : 'НАК-0042');
+      document.getElementById('document-date').value = '2026-12-26';
+      document.getElementById('run-button').click();
+    });
+  });
+})();
+
+
+
+// === GEMINI 09 VISION WORKFLOW ENHANCEMENTS ===
+(function(){
+  var FX9 = {"sample": {"delivery": "\"line_id\",\"sku\",\"item_name\",\"expected_qty\",\"delivered_qty\",\"damaged_qty\",\"note\"\n\"P01\",\"ST-9051\",\"Гайка\",\"20\",\"18\",\"1\",\"lot=L-0264; source=holdout/label_04.jpg\"\n\"P02\",\"ST-2608\",\"Втулка\",\"60\",\"60\",\"0\",\"lot=L-8153; source=holdout/label_05.jpg\"\n\"P03\",\"ST-7041\",\"Фиксатор\",\"10\",\"13\",\"0\",\"lot=L-1980; source=holdout/label_09.jpg\"\n", "audit": {"orders": [{"line_id": "P01", "status": "ready", "reason": "", "sources": ["holdout/label_04.jpg"], "delivered_qty": 18, "damaged_qty": 1}, {"line_id": "P02", "status": "ready", "reason": "", "sources": ["holdout/label_05.jpg"], "delivered_qty": 60, "damaged_qty": 0}, {"line_id": "P03", "status": "ready", "reason": "", "sources": ["holdout/label_09.jpg"], "delivered_qty": 13, "damaged_qty": 0}, {"line_id": "P04", "status": "review", "reason": "source 'holdout/label_07.jpg' on review for this pair: source present in review JSON only; must appear exactly once in both files"}, {"line_id": "P05", "status": "review", "reason": "no accepted source labels for this (SKU,LOT)"}], "sources": [{"source_file": "holdout/label_04.jpg", "status": "used", "reason": "valid accepted source exported to matched order", "sku": "ST-9051", "lot": "L-0264", "source_sha256": "0993fca9cc81345a22cf668c5d12c61ab3a9e3a006bbc2609edd95705d323b2f"}, {"source_file": "holdout/label_05.jpg", "status": "used", "reason": "valid accepted source exported to matched order", "sku": "ST-2608", "lot": "L-8153", "source_sha256": "22a26bfe7996a6abe852bb63beebdf0bfe00f006880017bed93ac9d3433e9046"}, {"source_file": "holdout/label_06.jpg", "status": "review", "reason": "source present in review JSON only; must appear exactly once in both files"}, {"source_file": "holdout/label_07.jpg", "status": "review", "reason": "source present in review JSON only; must appear exactly once in both files"}, {"source_file": "holdout/label_08.jpg", "status": "review", "reason": "source present in review JSON only; must appear exactly once in both files"}, {"source_file": "holdout/label_09.jpg", "status": "used", "reason": "valid accepted source exported to matched order", "sku": "ST-7041", "lot": "L-1980", "source_sha256": "36823857e40f5e00b1d9ab1b76bdd049719ab8078d4d8265ee844b14bffb4247"}, {"source_file": "sample/label_01.jpg", "status": "unmatched", "reason": "valid accepted source but no matching ready order exported", "sku": "ST-4827", "lot": "L-1936", "source_sha256": "d0cb48cac60628721008a0736babd4fd31233a267383d858ff5cf3505a6a9f13"}, {"source_file": "sample/label_02.jpg", "status": "review", "reason": "source present in review JSON only; must appear exactly once in both files"}, {"source_file": "sample/label_03.jpg", "status": "review", "reason": "source present in review JSON only; must appear exactly once in both files"}]}}, "holdout": {"delivery": "\"line_id\",\"sku\",\"item_name\",\"expected_qty\",\"delivered_qty\",\"damaged_qty\",\"note\"\n\"H01\",\"ST-1111\",\"Болт\",\"14\",\"15\",\"2\",\"lot=L-1111; source=A.jpg; source=B.jpg\"\n", "audit": {"orders": [{"line_id": "H01", "status": "ready", "reason": "", "sources": ["A.jpg", "B.jpg"], "delivered_qty": 15, "damaged_qty": 2}, {"line_id": "H02", "status": "review", "reason": "source 'D.jpg' on review for this pair: source present in review JSON only; must appear exactly once in both files"}, {"line_id": "H03", "status": "review", "reason": "source 'E.jpg' on review for this pair: qty mismatch: CSV=70 JSON=6"}, {"line_id": "H04", "status": "review", "reason": "source 'F.jpg' on review for this pair: duplicate source_file in accepted CSV (2 entries)"}, {"line_id": "H05", "status": "review", "reason": "damaged_qty 3 invalid (must be 0..2)"}, {"line_id": "H06", "status": "review", "reason": "no accepted source labels for this (SKU,LOT)"}], "sources": [{"source_file": "A.jpg", "status": "used", "reason": "valid accepted source exported to matched order", "sku": "ST-1111", "lot": "L-1111", "source_sha256": "synthetic"}, {"source_file": "B.jpg", "status": "used", "reason": "valid accepted source exported to matched order", "sku": "ST-1111", "lot": "L-1111", "source_sha256": "synthetic"}, {"source_file": "C.jpg", "status": "unmatched", "reason": "valid accepted source but no matching ready order exported", "sku": "ST-2222", "lot": "L-2222", "source_sha256": "synthetic"}, {"source_file": "D.jpg", "status": "review", "reason": "source present in review JSON only; must appear exactly once in both files"}, {"source_file": "E.jpg", "status": "review", "reason": "qty mismatch: CSV=70 JSON=6", "sku": "ST-3333", "lot": "L-3333", "source_sha256": "synthetic"}, {"source_file": "F.jpg", "status": "review", "reason": "duplicate source_file in accepted CSV (2 entries)"}, {"source_file": "G.jpg", "status": "unmatched", "reason": "valid accepted source but no matching ready order exported", "sku": "ST-5555", "lot": "L-5555", "source_sha256": "synthetic"}, {"source_file": "H.jpg", "status": "unmatched", "reason": "valid accepted source but no matching ready order exported", "sku": "ST-6666", "lot": "L-6666", "source_sha256": "synthetic"}]}}};
+  function renderAudit9(aud){
+    var panel=document.getElementById('audit-panel'), sum=document.getElementById('audit-summary'), tb=document.getElementById('audit-body');
+    if(!aud||!Array.isArray(aud.orders)||!Array.isArray(aud.sources)||!aud.orders.every(x=>x && typeof x.line_id==='string' && typeof x.status==='string')||!aud.sources.every(x=>x && typeof x.source_file==='string' && typeof x.status==='string')){
+      window.audit9=null; panel.style.display='none'; tb.textContent=''; sum.textContent=''; return false;
+    }
+    window.audit9=aud; panel.style.display='block'; sum.dataset.pair='pending';
+    const orders=aud.orders, sources=aud.sources;
+    sum.textContent='Строк заказов: '+orders.length+' (на разбор: '+orders.filter(x=>x.status!=='ready').length+'); источников: '+sources.length+' (не использовано: '+sources.filter(x=>x.status!=='used').length+')';
+    tb.textContent='';
+    for(const [kind,items] of [['Заказ',orders],['Источник',sources]]) for(const it of items){
+      const tr=document.createElement('tr');
+      for(const value of [kind+': '+(it.line_id||it.source_file),it.status,it.reason||'—']){
+        const td=document.createElement('td');td.textContent=String(value);td.style.whiteSpace='normal';tr.appendChild(td);
+      }
+      tb.appendChild(tr);
+    }
+    return true;
+  }
+  function invalidateReport9(){
+    for(const id of ['download-button','print-button'])document.getElementById(id).disabled=true;
+    document.getElementById('results-body').textContent='';document.getElementById('summary-block').textContent='';
+    document.getElementById('audit-summary').dataset.pair='pending';window.receivingApp=undefined;
+  }
+  document.getElementById('delivery-file').addEventListener('change',invalidateReport9);
+  document.getElementById('audit-file').addEventListener('change',function(e){
+    invalidateReport9();renderAudit9(null);
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();r.onload=function(){try{if(!renderAudit9(JSON.parse(r.result)))throw Error('ожидаются массивы orders и sources');}catch(err){alert('Ошибка audit.json: '+err.message);}};r.readAsText(f,'utf-8');
+  });
+  document.getElementById('download-button').addEventListener('click',function(e){if(document.getElementById('audit-summary').dataset.pair!=='matched'){e.preventDefault();e.stopImmediatePropagation();}},true);
+  document.getElementById('print-button').addEventListener('click',function(e){if(document.getElementById('audit-summary').dataset.pair!=='matched'){e.preventDefault();e.stopImmediatePropagation();}},true);
+  document.querySelectorAll('[data-p09]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.dataset.p09;
+      var dt = new DataTransfer();
+      dt.items.add(new File([FX9[k].delivery], k + '_delivery.csv', {type:'text/csv'}));
+      document.getElementById('delivery-file').files = dt.files;
+      document.getElementById('document-ref').value = 'Только подтверждённые (' + k + '): audit.json обязателен';
+      document.getElementById('document-date').value = '2026-12-26';
+      var da = new DataTransfer(); da.items.add(new File([JSON.stringify(FX9[k].audit)], k+'_audit.json', {type:'application/json'})); document.getElementById('audit-file').files=da.files;
+      renderAudit9(FX9[k].audit);
+      document.getElementById('run-button').click();
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

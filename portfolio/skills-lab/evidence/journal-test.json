@@ -1,0 +1,69 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "initial": {
+        "title": "Как агент учится решать бизнес-задачи",
+        "tools": 10,
+        "noOverflow": true,
+        "actions": 10
+      },
+      "sampleActions": 4,
+      "holdoutActions": 6,
+      "edgeActions": 10,
+      "english": true,
+      "finance": 2,
+      "search": 1,
+      "reset": 10,
+      "open": true,
+      "openNoOverflow": true,
+      "draft": true,
+      "draftExport": true,
+      "russian": true,
+      "noOverflowFinal": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "initial": {
+        "title": "Как агент учится решать бизнес-задачи",
+        "tools": 10,
+        "noOverflow": true,
+        "actions": 10
+      },
+      "sampleActions": 4,
+      "holdoutActions": 6,
+      "edgeActions": 10,
+      "english": true,
+      "finance": 2,
+      "search": 1,
+      "reset": 10,
+      "open": true,
+      "openNoOverflow": true,
+      "draft": true,
+      "draftExport": true,
+      "russian": true,
+      "noOverflowFinal": true,
+      "errors": []
+    }
+  ],
+  "chainRows": [
+    {
+      "width": 1280,
+      "resetFirst": true,
+      "rawHashes": true,
+      "resetAgain": true,
+      "badHeaderBlocked": true,
+      "errorVisible": true
+    },
+    {
+      "width": 390,
+      "resetFirst": true,
+      "rawHashes": true,
+      "resetAgain": true,
+      "badHeaderBlocked": true,
+      "errorVisible": true
+    }
+  ],
+  "errors": []
+}
