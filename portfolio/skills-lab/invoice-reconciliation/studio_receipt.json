@@ -1,0 +1,18 @@
+{
+  "status": "exact_installed_32k_main_business_pass_desk_reconfirm_failed",
+  "scope": "private isolated actual Studio browser backend chat / Qwen and independent frozen six cases; no real data, no manual edits",
+  "candidate_sha256": "6b347b368797f9e8b227ec40c8c129afa0ffa8ad42bc9791ddba891d3c711c54",
+  "context": 32768,
+  "main_wall_seconds": 252.04,
+  "turn_seconds": 236.494,
+  "first_visible_seconds": 230.584,
+  "reasoning_item_elapsed_seconds": 172.435,
+  "actual_skill_read_calls": 1,
+  "terminal_status": "completed",
+  "source_sha256": "e4cc1947a1257944544a93138bdd6e39a2734a78f67342517760846678cbda9d",
+  "verification_sha256": "98045675a9a4ed24308e8d09ab395e5b85f37c6504bd4eeeb35cbce8a1581a9a",
+  "generate_log_sha256": "011484862ed1e4eede7d93240f0b2af4d309d3cc7a19e89462ce493092a7c118",
+  "all_six_frozen_tests_pass": true,
+  "desk_status": "unknown HTTP503 failed re-confirm default 16K; not complete desk",
+  "fix_candidate_sha256": "dd50576c66f2767715b50e4d0a136317d18146a35c5122bbdff61bdb26a7f9ce"
+}

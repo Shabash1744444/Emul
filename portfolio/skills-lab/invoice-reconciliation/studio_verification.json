@@ -1,0 +1,138 @@
+{
+  "source_sha256": "e4cc1947a1257944544a93138bdd6e39a2734a78f67342517760846678cbda9d",
+  "scope": "independent synthetic fixtures frozen before actual installed-Qwen model call; no manual code changes; read-only input, isolated output, no network",
+  "cases": {
+    "sample": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0739,
+      "stderr": "",
+      "stdout": "",
+      "before": {},
+      "after": {
+        "invoice_actions.csv": "c1a5e99f6e40099988d683a56c16602d10294f0ad345893501c6f96f0194827d",
+        "po_ledger.csv": "5fc4f0e83d01f7929e2a7cf5b50f65f1e518242734938ee1ac7bb2aec761b1ae",
+        "audit.json": "d5a2fba25f9e4904521e354400d46629f3e6cbabf12b6246c09e1c7beed7bd5b"
+      },
+      "matches": {
+        "invoice_actions.csv": true,
+        "po_ledger.csv": true,
+        "rejected_po_rows": true,
+        "rejected_receipt_rows": true,
+        "rejected_invoice_rows": true,
+        "source_sha256": true,
+        "disclaimer": true,
+        "output_file_set": true
+      },
+      "preserved": null,
+      "error": null
+    },
+    "holdout": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0731,
+      "stderr": "",
+      "stdout": "",
+      "before": {},
+      "after": {
+        "invoice_actions.csv": "a18c4ff0544c72ba68c122b2a4441004e0f96abdde7c24a3da1b434c611d181e",
+        "po_ledger.csv": "6e6b7256b13f20bf27df45ef0aaac4ad1e1e402536c986664a2582a52b78cbd9",
+        "audit.json": "caa67d7be05c99fe9b33fbca37e23aa06b3377fbfd3ad877a5cd6c720a33139b"
+      },
+      "matches": {
+        "invoice_actions.csv": true,
+        "po_ledger.csv": true,
+        "rejected_po_rows": true,
+        "rejected_receipt_rows": true,
+        "rejected_invoice_rows": true,
+        "source_sha256": true,
+        "disclaimer": true,
+        "output_file_set": true
+      },
+      "preserved": null,
+      "error": null
+    },
+    "edge": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0728,
+      "stderr": "",
+      "stdout": "",
+      "before": {},
+      "after": {
+        "invoice_actions.csv": "f882fd84f3e140ad4105bf6d19a0a0374389300adbfbd86f8c69aeae0ae8edca",
+        "po_ledger.csv": "22d7757d5630b7f101e362bb80d2b0e86462dbf9d361f4cc07749a15e4d487b5",
+        "audit.json": "7647cbaa0c69f4cd0c90da25c027ae65b1c8158628cc461a58c4357898c2e289"
+      },
+      "matches": {
+        "invoice_actions.csv": true,
+        "po_ledger.csv": true,
+        "rejected_po_rows": true,
+        "rejected_receipt_rows": true,
+        "rejected_invoice_rows": true,
+        "source_sha256": true,
+        "disclaimer": true,
+        "output_file_set": true
+      },
+      "preserved": null,
+      "error": null
+    },
+    "malformed-fresh": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0634,
+      "stderr": "error: invoices.csv: bad header, expected invoice_line,supplier,po_line,qty,unit_cents\n",
+      "stdout": "",
+      "before": {},
+      "after": {},
+      "matches": {},
+      "preserved": true,
+      "error": null
+    },
+    "reused-valid": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0723,
+      "stderr": "error: output directory must be absent or empty\n",
+      "stdout": "",
+      "before": {
+        "owner-note.txt": "a8d83e411cc0efc2205d544bcffd2f0afd89ebf7846caa96a3c6b5372c5b8dc4",
+        "invoice_actions.csv": "c1a5e99f6e40099988d683a56c16602d10294f0ad345893501c6f96f0194827d",
+        "po_ledger.csv": "5fc4f0e83d01f7929e2a7cf5b50f65f1e518242734938ee1ac7bb2aec761b1ae",
+        "audit.json": "d5a2fba25f9e4904521e354400d46629f3e6cbabf12b6246c09e1c7beed7bd5b"
+      },
+      "after": {
+        "owner-note.txt": "a8d83e411cc0efc2205d544bcffd2f0afd89ebf7846caa96a3c6b5372c5b8dc4",
+        "invoice_actions.csv": "c1a5e99f6e40099988d683a56c16602d10294f0ad345893501c6f96f0194827d",
+        "po_ledger.csv": "5fc4f0e83d01f7929e2a7cf5b50f65f1e518242734938ee1ac7bb2aec761b1ae",
+        "audit.json": "d5a2fba25f9e4904521e354400d46629f3e6cbabf12b6246c09e1c7beed7bd5b"
+      },
+      "matches": {},
+      "preserved": true,
+      "error": null
+    },
+    "reused-malformed": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0708,
+      "stderr": "error: output directory must be absent or empty\n",
+      "stdout": "",
+      "before": {
+        "owner-note.txt": "a8d83e411cc0efc2205d544bcffd2f0afd89ebf7846caa96a3c6b5372c5b8dc4",
+        "invoice_actions.csv": "c1a5e99f6e40099988d683a56c16602d10294f0ad345893501c6f96f0194827d",
+        "po_ledger.csv": "5fc4f0e83d01f7929e2a7cf5b50f65f1e518242734938ee1ac7bb2aec761b1ae",
+        "audit.json": "d5a2fba25f9e4904521e354400d46629f3e6cbabf12b6246c09e1c7beed7bd5b"
+      },
+      "after": {
+        "owner-note.txt": "a8d83e411cc0efc2205d544bcffd2f0afd89ebf7846caa96a3c6b5372c5b8dc4",
+        "invoice_actions.csv": "c1a5e99f6e40099988d683a56c16602d10294f0ad345893501c6f96f0194827d",
+        "po_ledger.csv": "5fc4f0e83d01f7929e2a7cf5b50f65f1e518242734938ee1ac7bb2aec761b1ae",
+        "audit.json": "d5a2fba25f9e4904521e354400d46629f3e6cbabf12b6246c09e1c7beed7bd5b"
+      },
+      "matches": {},
+      "preserved": true,
+      "error": null
+    }
+  },
+  "all_pass": true
+}
