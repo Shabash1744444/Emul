@@ -1,0 +1,7 @@
+line_id,order_id,sku,requested_qty,allocated_qty,backorder_qty,status
+A3,T0,K,2,2,0,full
+A4,T1,K,7,7,0,full
+A1,T3,N,2,2,0,full
+A2,T1,N,5,2,3,partial
+A5,T2,K,4,0,4,backorder
+A6,T3,M,1,0,1,backorder

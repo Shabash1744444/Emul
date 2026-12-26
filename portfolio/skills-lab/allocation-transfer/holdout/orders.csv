@@ -1,0 +1,7 @@
+﻿line_id,order_id,priority,requested_date,warehouse,sku,qty,allow_transfer
+A5,T2,standard,2026-04-04,W3,K,4,no
+A4,T1,urgent,2026-04-03,W3,K,7,yes
+A3,T0,urgent,2026-04-03,W2,K,2,yes
+A2,T1,standard,2026-04-02,W2,N,5,yes
+A1,T3,standard,2026-04-02,W2,N,2,no
+A6,T3,standard,2026-04-04,W1,M,1,yes

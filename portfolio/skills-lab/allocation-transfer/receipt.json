@@ -1,0 +1,174 @@
+{
+  "stage": "complete",
+  "scope": "independent transfer to cross-warehouse allocation, three hidden synthetic fixtures frozen before inference, no real stock actions or weights changed",
+  "cases": {
+    "sample": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0967,
+      "stderr": "",
+      "before": {},
+      "after": {
+        "line_actions.csv": "d6d993044d39efde8ab2cc5b42fdee11990689d070ddbea6085aa7589f2bdb5b",
+        "allocations.csv": "3538dc41937554a48f54eddc7785e58ba32672fc481cd8193c5a399f3d8b7aff",
+        "stock_summary.csv": "e27a04c47babd530524cdf66d85979abce1e45bcd223c7b16f965d4081317dc6",
+        "audit.json": "f2e3cf872166870a3564713ed27ab9e74f1286a48b8b556483e472f9aadec895"
+      },
+      "matches": {
+        "line_actions.csv": true,
+        "allocations.csv": true,
+        "stock_summary.csv": true,
+        "rejected_stock_rows": true,
+        "rejected_order_rows": true,
+        "source_sha256": true,
+        "disclaimer": true
+      },
+      "preserved": null,
+      "error": null
+    },
+    "holdout": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.1061,
+      "stderr": "",
+      "before": {},
+      "after": {
+        "line_actions.csv": "24b436252c3413fc776fdf842746120db3ce22333f8902c439b9a5e6fd037207",
+        "allocations.csv": "b2376d8d4c02f473fde1aba840f498b797529822a3863c5782b15b86e25d1317",
+        "stock_summary.csv": "c869e1c8ab9a32b897b6fe4bac64699cdc6b6afbe9de34b12dc3f65647955454",
+        "audit.json": "3f5a4c0b0bc8282756d4df54316847f3f1d73b81fb5078b0f29061b6520868a4"
+      },
+      "matches": {
+        "line_actions.csv": true,
+        "allocations.csv": true,
+        "stock_summary.csv": true,
+        "rejected_stock_rows": true,
+        "rejected_order_rows": true,
+        "source_sha256": true,
+        "disclaimer": true
+      },
+      "preserved": null,
+      "error": null
+    },
+    "edge": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.1016,
+      "stderr": "",
+      "before": {},
+      "after": {
+        "line_actions.csv": "ef1c0d6c234f75fd262bb17769daa8dc3e826b4202b4c70f6f06669c479b4938",
+        "allocations.csv": "d625a606d3322d5b7cdb8b1578b4910c8fd2bae459cced0b7ab504226353fb0e",
+        "stock_summary.csv": "1965848856d34931517d547268898b56473c0e55a4b8b74cf7bc06d1d117b20e",
+        "audit.json": "1ea3f428568f2eb94a74ba6df9ed5e55381304d7cf885f565be4c1e0302a5a99"
+      },
+      "matches": {
+        "line_actions.csv": true,
+        "allocations.csv": true,
+        "stock_summary.csv": true,
+        "rejected_stock_rows": true,
+        "rejected_order_rows": true,
+        "source_sha256": true,
+        "disclaimer": true
+      },
+      "preserved": null,
+      "error": null
+    },
+    "malformed-fresh": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0922,
+      "stderr": "error: orders.csv: header must be exactly line_id,order_id,priority,requested_date,warehouse,sku,qty,allow_transfer\n",
+      "before": {},
+      "after": {},
+      "matches": {},
+      "preserved": true,
+      "error": null
+    },
+    "reused-valid": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0866,
+      "stderr": "error: output directory is not empty; refusing to alter existing files: /output\n",
+      "before": {
+        "owner-note.txt": "ab8841a2dcc6ad00a648b7f8048085c981f1f40c6e0b4feba8ed6550bda166aa",
+        "line_actions.csv": "d6d993044d39efde8ab2cc5b42fdee11990689d070ddbea6085aa7589f2bdb5b",
+        "allocations.csv": "3538dc41937554a48f54eddc7785e58ba32672fc481cd8193c5a399f3d8b7aff",
+        "stock_summary.csv": "e27a04c47babd530524cdf66d85979abce1e45bcd223c7b16f965d4081317dc6",
+        "audit.json": "f2e3cf872166870a3564713ed27ab9e74f1286a48b8b556483e472f9aadec895"
+      },
+      "after": {
+        "owner-note.txt": "ab8841a2dcc6ad00a648b7f8048085c981f1f40c6e0b4feba8ed6550bda166aa",
+        "line_actions.csv": "d6d993044d39efde8ab2cc5b42fdee11990689d070ddbea6085aa7589f2bdb5b",
+        "allocations.csv": "3538dc41937554a48f54eddc7785e58ba32672fc481cd8193c5a399f3d8b7aff",
+        "stock_summary.csv": "e27a04c47babd530524cdf66d85979abce1e45bcd223c7b16f965d4081317dc6",
+        "audit.json": "f2e3cf872166870a3564713ed27ab9e74f1286a48b8b556483e472f9aadec895"
+      },
+      "matches": {},
+      "preserved": true,
+      "error": null
+    },
+    "reused-malformed": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0993,
+      "stderr": "error: output directory is not empty; refusing to alter existing files: /output\n",
+      "before": {
+        "owner-note.txt": "ab8841a2dcc6ad00a648b7f8048085c981f1f40c6e0b4feba8ed6550bda166aa",
+        "line_actions.csv": "d6d993044d39efde8ab2cc5b42fdee11990689d070ddbea6085aa7589f2bdb5b",
+        "allocations.csv": "3538dc41937554a48f54eddc7785e58ba32672fc481cd8193c5a399f3d8b7aff",
+        "stock_summary.csv": "e27a04c47babd530524cdf66d85979abce1e45bcd223c7b16f965d4081317dc6",
+        "audit.json": "f2e3cf872166870a3564713ed27ab9e74f1286a48b8b556483e472f9aadec895"
+      },
+      "after": {
+        "owner-note.txt": "ab8841a2dcc6ad00a648b7f8048085c981f1f40c6e0b4feba8ed6550bda166aa",
+        "line_actions.csv": "d6d993044d39efde8ab2cc5b42fdee11990689d070ddbea6085aa7589f2bdb5b",
+        "allocations.csv": "3538dc41937554a48f54eddc7785e58ba32672fc481cd8193c5a399f3d8b7aff",
+        "stock_summary.csv": "e27a04c47babd530524cdf66d85979abce1e45bcd223c7b16f965d4081317dc6",
+        "audit.json": "f2e3cf872166870a3564713ed27ab9e74f1286a48b8b556483e472f9aadec895"
+      },
+      "matches": {},
+      "preserved": true,
+      "error": null
+    }
+  },
+  "prior_skill_sha256": "78bd7b65b3f12f1482a91749e5c75211ac2214c2f8342fa0ae0dfe3c62dde282",
+  "fixtures": {
+    "sample": {
+      "stock.csv": "caeef07611c3095ec63a4d1cd8a593e117799b4b6cda7d26e99922580c04cd6b",
+      "orders.csv": "4ade4872455cd8063f4e9ae10989bb03575fa9ce14f03ed0f4edbf8abec682af",
+      "expected.json": "31154ff6b154acd610a0885cd0a0dfae75df1b825fa0222ece9d4c170b540d92"
+    },
+    "holdout": {
+      "stock.csv": "f7fd1630d612db3fea869ee2d17abd3d4f9c3e93e41928c123f637c05e466b1c",
+      "orders.csv": "0f297ebd4affaef805ee742e3876569b9029ea1c0f366ec18affbb79bb7ceeaa",
+      "expected.json": "ac7ed73c114cf13d2ad5c0556033c2d31665dce086c1236e31fccc353f6db32e"
+    },
+    "edge": {
+      "stock.csv": "e122ac86fd54c4a5e686c99c039ba91138476b2538d0ae6865cb12d953c7595e",
+      "orders.csv": "78f949412f0b786257b3dae940eaeab3cd0a9f10649672e261047ab763517056",
+      "expected.json": "44349bc5baf6caaa2e63d6cc8dc7f875c0570b4f93778abdb11dabfa5ceea3f6"
+    }
+  },
+  "gpu_before_gib": 3.108989715576172,
+  "load_s": 20.013,
+  "gpu_loaded_gib": 16.188186645507812,
+  "inference_s": 56.45,
+  "usage": {
+    "prompt_tokens": 671,
+    "completion_tokens": 10014,
+    "total_tokens": 10685,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7600
+    },
+    "service_tier": "standard"
+  },
+  "finish_reason": "stop",
+  "source_sha256": "2c6110b6ea51c4cac3182af72930ad613ead474707933c9d1993f3c79c592d72",
+  "gpu_after_gib": 3.1095123291015625,
+  "gpu_released": true,
+  "all_pass": true
+}

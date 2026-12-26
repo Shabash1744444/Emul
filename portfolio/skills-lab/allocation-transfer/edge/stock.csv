@@ -1,0 +1,12 @@
+﻿warehouse,sku,on_hand,reserved
+W1,D,6,1
+ W1 ,D,9,0
+W2,D,3,2
+W3,D,4,0
+W1,N,2,3
+W1,Q,0,0
+W2,Q,1,0
+W3,Q,4,0
+=unsafe,Q,2,0
+W3,T,1.0,0
+W4,T,10,0

@@ -1,0 +1,9 @@
+{
+  "rejected_stock_rows": [],
+  "rejected_order_rows": [],
+  "source_sha256": {
+    "stock.csv": "f7fd1630d612db3fea869ee2d17abd3d4f9c3e93e41928c123f637c05e466b1c",
+    "orders.csv": "0f297ebd4affaef805ee742e3876569b9029ea1c0f366ec18affbb79bb7ceeaa"
+  },
+  "disclaimer": "Synthetic experiment output: recommendations only; no actual order, payment, or stock operations were performed."
+}

@@ -2156,6 +2156,14 @@
       },
       "url": "evidence/audit-pair-test.json",
       "kind": "artifact"
+    },
+    {
+      "label": {
+        "ru": "Новый holdout: межскладское распределение 6/6",
+        "en": "New holdout: cross-warehouse allocation 6/6"
+      },
+      "url": "allocation-transfer/",
+      "kind": "demo"
     }
   ],
   "alpha": {
@@ -2163,5 +2171,20 @@
     "en": "Studio / DOT’s Life: voluntary alpha testing. This is experimental software; models and applications are configured separately, and not every feature has been verified on a clean installation. If it is useful, you may optionally support development. A donation is not a purchase, subscription or guarantee of features or delivery dates.",
     "donation_url": "https://boosty.to/arcadehub",
     "release_url": "../index.html#studio"
+  },
+  "allocation_transfer": {
+    "scope": {
+      "ru": "Самостоятельный перенос проверенной процедуры в новый бизнес-процесс",
+      "en": "Independent transfer of the tested procedure to a new business process"
+    },
+    "tests": 6,
+    "passed": 6,
+    "calls": 1,
+    "inference_s": 56.45,
+    "tokens": 10685,
+    "reasoning_tokens": 7600,
+    "artifact": "allocation-transfer/receipt.json",
+    "source": "allocation-transfer/allocation.py",
+    "input_scope": "synthetic"
   }
 }

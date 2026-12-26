@@ -1,0 +1,6 @@
+line_id,order_id,sku,requested_qty,allocated_qty,backorder_qty,status
+L5,O4,Z,3,2,1,partial
+L2,O2,X,5,5,0,full
+L3,O3,X,6,5,1,partial
+L4,O3,Y,3,3,0,full
+L1,O1,X,5,0,5,backorder

@@ -1,0 +1,5 @@
+﻿warehouse,sku,on_hand,reserved
+A,X,8,2
+B,X,5,1
+A,Y,3,0
+C,Z,2,0

@@ -1,0 +1,13 @@
+﻿line_id,order_id,priority,requested_date,warehouse,sku,qty,allow_transfer
+E1,A,urgent,2026-02-28,W1,D,5,yes
+E2,A,standard,2026-02-28,W2,D,1,yes
+ E2 ,B,standard,2026-01-01,W3,D,1,yes
+E3,B,standard,2026-02-30,W3,D,1,yes
+E4,C,emergency,2026-01-01,W3,D,2,yes
+E5,D,standard,2026-01-01,W1,Q,3,yes
+E6,D,standard,2026-01-01,W3,Q,0,yes
+E7,E,standard,2026-01-01,W3,Q,1,YES
+=bad,F,standard,2026-01-01,W4,T,1,no
+E9,F,urgent,2026-01-02,W4,T,2,no
+E10,F,standard,2026-01-03,W4,T,9,yes
+E11,F,standard,2026-01-03,W1,N,2,yes

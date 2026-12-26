@@ -1,0 +1,135 @@
+{
+  "line_actions.csv": [
+    {
+      "line_id": "A3",
+      "order_id": "T0",
+      "sku": "K",
+      "requested_qty": "2",
+      "allocated_qty": "2",
+      "backorder_qty": "0",
+      "status": "full"
+    },
+    {
+      "line_id": "A4",
+      "order_id": "T1",
+      "sku": "K",
+      "requested_qty": "7",
+      "allocated_qty": "7",
+      "backorder_qty": "0",
+      "status": "full"
+    },
+    {
+      "line_id": "A1",
+      "order_id": "T3",
+      "sku": "N",
+      "requested_qty": "2",
+      "allocated_qty": "2",
+      "backorder_qty": "0",
+      "status": "full"
+    },
+    {
+      "line_id": "A2",
+      "order_id": "T1",
+      "sku": "N",
+      "requested_qty": "5",
+      "allocated_qty": "2",
+      "backorder_qty": "3",
+      "status": "partial"
+    },
+    {
+      "line_id": "A5",
+      "order_id": "T2",
+      "sku": "K",
+      "requested_qty": "4",
+      "allocated_qty": "0",
+      "backorder_qty": "4",
+      "status": "backorder"
+    },
+    {
+      "line_id": "A6",
+      "order_id": "T3",
+      "sku": "M",
+      "requested_qty": "1",
+      "allocated_qty": "0",
+      "backorder_qty": "1",
+      "status": "backorder"
+    }
+  ],
+  "allocations.csv": [
+    {
+      "line_id": "A3",
+      "warehouse": "W2",
+      "sku": "K",
+      "allocated_qty": "2"
+    },
+    {
+      "line_id": "A4",
+      "warehouse": "W1",
+      "sku": "K",
+      "allocated_qty": "3"
+    },
+    {
+      "line_id": "A4",
+      "warehouse": "W2",
+      "sku": "K",
+      "allocated_qty": "4"
+    },
+    {
+      "line_id": "A1",
+      "warehouse": "W2",
+      "sku": "N",
+      "allocated_qty": "2"
+    },
+    {
+      "line_id": "A2",
+      "warehouse": "W2",
+      "sku": "N",
+      "allocated_qty": "1"
+    },
+    {
+      "line_id": "A2",
+      "warehouse": "W1",
+      "sku": "N",
+      "allocated_qty": "1"
+    }
+  ],
+  "stock_summary.csv": [
+    {
+      "warehouse": "W1",
+      "sku": "K",
+      "initial_available": "3",
+      "allocated_qty": "3",
+      "remaining_available": "0"
+    },
+    {
+      "warehouse": "W1",
+      "sku": "N",
+      "initial_available": "1",
+      "allocated_qty": "1",
+      "remaining_available": "0"
+    },
+    {
+      "warehouse": "W2",
+      "sku": "K",
+      "initial_available": "8",
+      "allocated_qty": "6",
+      "remaining_available": "2"
+    },
+    {
+      "warehouse": "W2",
+      "sku": "N",
+      "initial_available": "3",
+      "allocated_qty": "3",
+      "remaining_available": "0"
+    },
+    {
+      "warehouse": "W3",
+      "sku": "K",
+      "initial_available": "0",
+      "allocated_qty": "0",
+      "remaining_available": "0"
+    }
+  ],
+  "rejected_stock_rows": [],
+  "rejected_order_rows": []
+}

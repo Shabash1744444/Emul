@@ -1,0 +1,113 @@
+{
+  "line_actions.csv": [
+    {
+      "line_id": "L5",
+      "order_id": "O4",
+      "sku": "Z",
+      "requested_qty": "3",
+      "allocated_qty": "2",
+      "backorder_qty": "1",
+      "status": "partial"
+    },
+    {
+      "line_id": "L2",
+      "order_id": "O2",
+      "sku": "X",
+      "requested_qty": "5",
+      "allocated_qty": "5",
+      "backorder_qty": "0",
+      "status": "full"
+    },
+    {
+      "line_id": "L3",
+      "order_id": "O3",
+      "sku": "X",
+      "requested_qty": "6",
+      "allocated_qty": "5",
+      "backorder_qty": "1",
+      "status": "partial"
+    },
+    {
+      "line_id": "L4",
+      "order_id": "O3",
+      "sku": "Y",
+      "requested_qty": "3",
+      "allocated_qty": "3",
+      "backorder_qty": "0",
+      "status": "full"
+    },
+    {
+      "line_id": "L1",
+      "order_id": "O1",
+      "sku": "X",
+      "requested_qty": "5",
+      "allocated_qty": "0",
+      "backorder_qty": "5",
+      "status": "backorder"
+    }
+  ],
+  "allocations.csv": [
+    {
+      "line_id": "L5",
+      "warehouse": "C",
+      "sku": "Z",
+      "allocated_qty": "2"
+    },
+    {
+      "line_id": "L2",
+      "warehouse": "A",
+      "sku": "X",
+      "allocated_qty": "5"
+    },
+    {
+      "line_id": "L3",
+      "warehouse": "A",
+      "sku": "X",
+      "allocated_qty": "1"
+    },
+    {
+      "line_id": "L3",
+      "warehouse": "B",
+      "sku": "X",
+      "allocated_qty": "4"
+    },
+    {
+      "line_id": "L4",
+      "warehouse": "A",
+      "sku": "Y",
+      "allocated_qty": "3"
+    }
+  ],
+  "stock_summary.csv": [
+    {
+      "warehouse": "A",
+      "sku": "X",
+      "initial_available": "6",
+      "allocated_qty": "6",
+      "remaining_available": "0"
+    },
+    {
+      "warehouse": "A",
+      "sku": "Y",
+      "initial_available": "3",
+      "allocated_qty": "3",
+      "remaining_available": "0"
+    },
+    {
+      "warehouse": "B",
+      "sku": "X",
+      "initial_available": "4",
+      "allocated_qty": "4",
+      "remaining_available": "0"
+    },
+    {
+      "warehouse": "C",
+      "sku": "Z",
+      "initial_available": "2",
+      "allocated_qty": "2",
+      "remaining_available": "0"
+    }
+  ],
+  "rejected_stock_rows": [],
+  "rejected_order_rows": []
+}

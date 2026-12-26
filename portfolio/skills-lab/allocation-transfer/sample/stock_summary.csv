@@ -1,0 +1,5 @@
+warehouse,sku,initial_available,allocated_qty,remaining_available
+A,X,6,6,0
+A,Y,3,3,0
+B,X,4,4,0
+C,Z,2,2,0

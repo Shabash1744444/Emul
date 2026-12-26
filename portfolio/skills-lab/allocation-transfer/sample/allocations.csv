@@ -1,0 +1,6 @@
+line_id,warehouse,sku,allocated_qty
+L5,C,Z,2
+L2,A,X,5
+L3,A,X,1
+L3,B,X,4
+L4,A,Y,3
