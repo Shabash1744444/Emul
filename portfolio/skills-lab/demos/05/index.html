@@ -65,7 +65,19 @@ tr:hover td{background:#fafcff}
   body{background:#fff;padding:0;font-size:12px}
   .toolbar,#download-button,#print-button,.no-print{display:none!important}
   .table-wrap{overflow:visible!important;border:none;max-height:none}
-  table{min-width:0!important}
+  table{min-width:0!important;width:100%;table-layout:fixed;font-size:12px;line-height:1.28}
+  #results-table th,#results-table td{white-space:normal!important;overflow-wrap:anywhere;word-break:normal;padding:5px 4px;vertical-align:top}
+  #results-table th{font-size:11px}
+  #results-table th:nth-child(1),#results-table th:nth-child(7){width:5%}
+  #results-table th:nth-child(2),#results-table th:nth-child(9){width:8%}
+  #results-table th:nth-child(3),#results-table th:nth-child(6),#results-table th:nth-child(8),#results-table th:nth-child(10){width:7%}
+  #results-table th:nth-child(4){width:17%}
+  #results-table th:nth-child(5){width:6%}
+  #results-table th:nth-child(11){width:9%}
+  #results-table th:nth-child(12){width:14%}
+  #results-table .status-badge{white-space:normal!important;overflow-wrap:anywhere}
+  body:not([data-report5-ready="yes"]) #results-table,body:not([data-report5-ready="yes"]) #ref-display,body:not([data-report5-ready="yes"]) #summary-block{display:none!important}
+  body:not([data-report5-ready="yes"]) #print-empty5{display:block!important}
   thead{display:table-header-group}
   tbody tr[hidden]{display:table-row!important}
   tr{page-break-inside:avoid}
@@ -90,6 +102,7 @@ tr:hover td{background:#fafcff}
   <button id="print-button" disabled>Печать / PDF</button>
 </div>
 
+<p id="print-empty5" style="display:none">Отчёт не сформирован. Загрузите CSV и нажмите «Обработать».</p>
 <div class="ref-info" id="ref-display"></div>
 <div class="summary" id="summary-block"></div>
 <div class="filter-bar no-print" id="p05-filters" style="display:none"><div class="tabs"><button type="button" class="tab active" data-f5="all">Все</button><button type="button" class="tab" data-f5="diff">Расхождения</button><button type="button" class="tab" data-f5="invalid">Ошибки</button><button type="button" class="tab" data-f5="ok">Без расхождений</button></div><input type="search" id="p05-search" placeholder="Поиск артикула или наименования..."></div><div class="table-wrap">
@@ -118,8 +131,11 @@ const summaryBlock = document.getElementById("summary-block");
 const resultsBody = document.getElementById("results-body");
 
 let currentResult = null;
+let reportGeneration = 0;
 
 function clearReport(){
+  reportGeneration++;
+  document.body.dataset.report5Ready='no';
   currentResult = null;
   resultsBody.textContent = "";
   summaryBlock.textContent = "";
@@ -329,11 +345,13 @@ function downloadCSV(csv){
 
 runBtn.addEventListener("click",()=>{
   clearReport();
+  const generation=reportGeneration;
   const file=fileInput.files[0];
   if(!file){alert("Выберите CSV-файл.");return;}
 
   const reader=new FileReader();
   reader.onload=function(e){
+    if(generation!==reportGeneration)return;
     try{
       const parsed=parseCSV(e.target.result);
       if(parsed.data.length===0){alert("Файл пуст или не содержит данных.");return;}
@@ -363,15 +381,18 @@ runBtn.addEventListener("click",()=>{
       });
       const csv="\uFEFF"+csvLines.join("\n");
 
+      document.body.dataset.report5Ready='yes';
       dlBtn.disabled=false;
       printBtn.disabled=false;
 
       // Expose actual result
       window.receivingApp={result:{results:result.results.map(r=>({row:r.row,line_id:r.line_id,status:r.status,accepted_qty:r.accepted_qty,short_qty:r.short_qty,excess_qty:r.excess_qty,damaged_qty:r.damaged_qty})),totals:result.totals},csv};
     }catch(err){
+      clearReport();
       alert("Ошибка обработки: "+err.message);
     }
   };
+  reader.onerror=function(){if(generation===reportGeneration){clearReport();alert("Не удалось прочитать CSV.");}};
   reader.readAsText(file,"UTF-8");
 });
 
