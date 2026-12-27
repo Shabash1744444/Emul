@@ -70,6 +70,9 @@ tr:hover td{background:#fafcff}
   tbody tr[hidden]{display:table-row!important}
   tr{page-break-inside:avoid}
   .summary{margin-top:8px}
+  body:not([data-report9-matched="yes"]) #results-table,body:not([data-report9-matched="yes"]) #ref-display,body:not([data-report9-matched="yes"]) #summary-block{display:none!important}
+  body:not([data-report9-matched="yes"]) #print-unmatched9{display:block!important}
+
 }
 </style>
 </head>
@@ -90,6 +93,7 @@ tr:hover td{background:#fafcff}
   <button id="print-button" disabled>Печать / PDF</button>
 </div>
 
+<p id="print-unmatched9" style="display:none">Акт не сформирован. Загрузите согласованные delivery.csv и audit.json.</p>
 <div class="ref-info" id="ref-display"></div>
 <div class="summary" id="summary-block"></div>
 <div class="filter-bar no-print" id="p05-filters" style="display:none"><div class="tabs"><button type="button" class="tab active" data-f5="all">Все</button><button type="button" class="tab" data-f5="diff">Расхождения</button><button type="button" class="tab" data-f5="invalid">Ошибки</button><button type="button" class="tab" data-f5="ok">Без расхождений</button></div><input type="search" id="p05-search" placeholder="Поиск артикула или наименования..."></div><div class="table-wrap">
@@ -118,8 +122,12 @@ const summaryBlock = document.getElementById("summary-block");
 const resultsBody = document.getElementById("results-body");
 
 let currentResult = null;
+let reportGeneration = 0;
 
 function clearReport(){
+  reportGeneration++;
+  document.getElementById('audit-summary').dataset.pair='pending';
+  document.body.dataset.report9Matched='no';
   currentResult = null;
   resultsBody.textContent = "";
   summaryBlock.textContent = "";
@@ -129,6 +137,7 @@ function clearReport(){
   window.receivingApp = undefined;
 }
 
+window.clearReceivingReport9=clearReport;
 fileInput.addEventListener("change", clearReport);
 refInput.addEventListener("input", clearReport);
 dateInput.addEventListener("input", clearReport);
@@ -327,24 +336,67 @@ function downloadCSV(csv){
   document.body.removeChild(a);URL.revokeObjectURL(url);
 }
 
+// Consistency check for the paired files from adapter.py, not a proof of
+// source authenticity: audit has no independent expected_qty or item_name.
+function validateAuditPair9(audit,result){
+  const fail=reason=>{throw new Error('Пара CSV и audit.json не согласована: '+reason);};
+  const sourceMap=new Map();
+  for(const src of audit.sources){
+    if((!src.source_file && src.status==='used') || sourceMap.has(src.source_file)) fail('дубли или пустые идентификаторы источников');
+    sourceMap.set(src.source_file,src);
+  }
+  const readyMap=new Map();
+  const reviewIds=new Set(audit.orders.filter(x=>x.status==='review').map(x=>x.line_id));
+  for(const order of audit.orders.filter(x=>x.status==='ready')){
+    if(readyMap.has(order.line_id)||reviewIds.has(order.line_id)) fail('противоречивые статусы или дубли ID заказа');
+    readyMap.set(order.line_id,order);
+  }
+  if(result.results.length!==readyMap.size) fail('число строк ready отличается');
+  const used=new Set();
+  const pairs=new Set();
+  const adapterSafeSKU=s=>/^[=+\-@\t\r]/.test(s)?"'"+s:s;
+  for(const r of result.results){
+    const order=readyMap.get(r.line_id);
+    if(r.status==='invalid'||!order||!Number.isSafeInteger(order.delivered_qty)||!Number.isSafeInteger(order.damaged_qty)||order.delivered_qty!==r._delivered||order.damaged_qty!==r._damaged) fail('ID, количество или брак не совпадают');
+    if(!Array.isArray(order.sources)||!order.sources.length) fail('у ready-заказа нет списка источников');
+    let lot=null,rawSKU=null;
+    for(const id of order.sources){
+      if(typeof id!=='string'||!id||used.has(id)) fail('дубли или повторное использование источника');
+      const src=sourceMap.get(id);
+      if(!src||src.status!=='used'||typeof src.sku!=='string'||!src.sku||adapterSafeSKU(src.sku)!==r._sku||typeof src.lot!=='string'||!src.lot) fail('источник не used или артикул/партия не совпадают');
+      if(lot!==null&&(lot!==src.lot||rawSKU!==src.sku)) fail('разные артикулы/партии в одной строке');
+      lot=src.lot;rawSKU=src.sku;used.add(id);
+    }
+    const pair=JSON.stringify([rawSKU,lot]);
+    if(pairs.has(pair)) fail('одна пара SKU/LOT в разных ready-заказах');
+    pairs.add(pair);
+    if(audit.sources.some(src=>src.sku===rawSKU&&src.lot===lot&&src.status!=='used')) fail('конфликтующий источник для готовой пары SKU/LOT');
+    // adapter.py records its sorted source identifiers verbatim in the note.
+    // Reconstruct rather than parse delimiters whose text may occur in filenames.
+    const expectedNote=['lot='+lot,...order.sources.map(id=>'source='+id)].join('; ');
+    if(r._note!==expectedNote) fail('партия или ссылки на источники в CSV не совпадают');
+  }
+  if(audit.sources.some(src=>src.status==='used'&&!used.has(src.source_file))) fail('источник used отсутствует в ready-заказах');
+}
+
 runBtn.addEventListener("click",()=>{
   clearReport();
-  if(!window.audit9){alert('Сначала загрузите корректный audit.json вместе с delivery.csv.');return;}
+  const generation=reportGeneration;
+  const audit=window.audit9;
+  if(!audit){alert('Сначала загрузите корректный audit.json вместе с delivery.csv.');return;}
   const file=fileInput.files[0];
   if(!file){alert("Выберите CSV-файл.");return;}
 
   const reader=new FileReader();
   reader.onload=function(e){
+    if(generation!==reportGeneration||window.audit9!==audit)return;
     try{
       const parsed=parseCSV(e.target.result);
       if(parsed.data.length===0){alert("Файл пуст или не содержит данных.");return;}
       const result=processCSV(parsed);
-      const ready=window.audit9.orders.filter(x=>x.status==='ready');
-      if(new Set(ready.map(x=>x.line_id)).size!==ready.length || result.results.length!==ready.length ||
-         result.results.some(r=>r.status==='invalid'||!ready.some(a=>a.line_id===r.line_id && Number(a.delivered_qty)===r._delivered && Number(a.damaged_qty)===r._damaged))){
-        throw new Error('CSV не соответствует строкам ready в audit.json: проверьте идентификаторы и количество.');
-      }
+      validateAuditPair9(audit,result);
       document.getElementById('audit-summary').dataset.pair='matched';
+      document.body.dataset.report9Matched='yes';
       currentResult=result;
 
       // Ref display
@@ -376,9 +428,11 @@ runBtn.addEventListener("click",()=>{
       // Expose actual result
       window.receivingApp={result:{results:result.results.map(r=>({row:r.row,line_id:r.line_id,status:r.status,accepted_qty:r.accepted_qty,short_qty:r.short_qty,excess_qty:r.excess_qty,damaged_qty:r.damaged_qty})),totals:result.totals},csv};
     }catch(err){
+      clearReport();
       alert("Ошибка обработки: "+err.message);
     }
   };
+  reader.onerror=function(){if(generation===reportGeneration){clearReport();alert("Не удалось прочитать CSV.");}};
   reader.readAsText(file,"UTF-8");
 });
 
@@ -448,9 +502,11 @@ printBtn.addEventListener("click",()=>{
 // === GEMINI 09 VISION WORKFLOW ENHANCEMENTS ===
 (function(){
   var FX9 = {"sample": {"delivery": "\"line_id\",\"sku\",\"item_name\",\"expected_qty\",\"delivered_qty\",\"damaged_qty\",\"note\"\n\"P01\",\"ST-9051\",\"Гайка\",\"20\",\"18\",\"1\",\"lot=L-0264; source=holdout/label_04.jpg\"\n\"P02\",\"ST-2608\",\"Втулка\",\"60\",\"60\",\"0\",\"lot=L-8153; source=holdout/label_05.jpg\"\n\"P03\",\"ST-7041\",\"Фиксатор\",\"10\",\"13\",\"0\",\"lot=L-1980; source=holdout/label_09.jpg\"\n", "audit": {"orders": [{"line_id": "P01", "status": "ready", "reason": "", "sources": ["holdout/label_04.jpg"], "delivered_qty": 18, "damaged_qty": 1}, {"line_id": "P02", "status": "ready", "reason": "", "sources": ["holdout/label_05.jpg"], "delivered_qty": 60, "damaged_qty": 0}, {"line_id": "P03", "status": "ready", "reason": "", "sources": ["holdout/label_09.jpg"], "delivered_qty": 13, "damaged_qty": 0}, {"line_id": "P04", "status": "review", "reason": "source 'holdout/label_07.jpg' on review for this pair: source present in review JSON only; must appear exactly once in both files"}, {"line_id": "P05", "status": "review", "reason": "no accepted source labels for this (SKU,LOT)"}], "sources": [{"source_file": "holdout/label_04.jpg", "status": "used", "reason": "valid accepted source exported to matched order", "sku": "ST-9051", "lot": "L-0264", "source_sha256": "0993fca9cc81345a22cf668c5d12c61ab3a9e3a006bbc2609edd95705d323b2f"}, {"source_file": "holdout/label_05.jpg", "status": "used", "reason": "valid accepted source exported to matched order", "sku": "ST-2608", "lot": "L-8153", "source_sha256": "22a26bfe7996a6abe852bb63beebdf0bfe00f006880017bed93ac9d3433e9046"}, {"source_file": "holdout/label_06.jpg", "status": "review", "reason": "source present in review JSON only; must appear exactly once in both files"}, {"source_file": "holdout/label_07.jpg", "status": "review", "reason": "source present in review JSON only; must appear exactly once in both files"}, {"source_file": "holdout/label_08.jpg", "status": "review", "reason": "source present in review JSON only; must appear exactly once in both files"}, {"source_file": "holdout/label_09.jpg", "status": "used", "reason": "valid accepted source exported to matched order", "sku": "ST-7041", "lot": "L-1980", "source_sha256": "36823857e40f5e00b1d9ab1b76bdd049719ab8078d4d8265ee844b14bffb4247"}, {"source_file": "sample/label_01.jpg", "status": "unmatched", "reason": "valid accepted source but no matching ready order exported", "sku": "ST-4827", "lot": "L-1936", "source_sha256": "d0cb48cac60628721008a0736babd4fd31233a267383d858ff5cf3505a6a9f13"}, {"source_file": "sample/label_02.jpg", "status": "review", "reason": "source present in review JSON only; must appear exactly once in both files"}, {"source_file": "sample/label_03.jpg", "status": "review", "reason": "source present in review JSON only; must appear exactly once in both files"}]}}, "holdout": {"delivery": "\"line_id\",\"sku\",\"item_name\",\"expected_qty\",\"delivered_qty\",\"damaged_qty\",\"note\"\n\"H01\",\"ST-1111\",\"Болт\",\"14\",\"15\",\"2\",\"lot=L-1111; source=A.jpg; source=B.jpg\"\n", "audit": {"orders": [{"line_id": "H01", "status": "ready", "reason": "", "sources": ["A.jpg", "B.jpg"], "delivered_qty": 15, "damaged_qty": 2}, {"line_id": "H02", "status": "review", "reason": "source 'D.jpg' on review for this pair: source present in review JSON only; must appear exactly once in both files"}, {"line_id": "H03", "status": "review", "reason": "source 'E.jpg' on review for this pair: qty mismatch: CSV=70 JSON=6"}, {"line_id": "H04", "status": "review", "reason": "source 'F.jpg' on review for this pair: duplicate source_file in accepted CSV (2 entries)"}, {"line_id": "H05", "status": "review", "reason": "damaged_qty 3 invalid (must be 0..2)"}, {"line_id": "H06", "status": "review", "reason": "no accepted source labels for this (SKU,LOT)"}], "sources": [{"source_file": "A.jpg", "status": "used", "reason": "valid accepted source exported to matched order", "sku": "ST-1111", "lot": "L-1111", "source_sha256": "synthetic"}, {"source_file": "B.jpg", "status": "used", "reason": "valid accepted source exported to matched order", "sku": "ST-1111", "lot": "L-1111", "source_sha256": "synthetic"}, {"source_file": "C.jpg", "status": "unmatched", "reason": "valid accepted source but no matching ready order exported", "sku": "ST-2222", "lot": "L-2222", "source_sha256": "synthetic"}, {"source_file": "D.jpg", "status": "review", "reason": "source present in review JSON only; must appear exactly once in both files"}, {"source_file": "E.jpg", "status": "review", "reason": "qty mismatch: CSV=70 JSON=6", "sku": "ST-3333", "lot": "L-3333", "source_sha256": "synthetic"}, {"source_file": "F.jpg", "status": "review", "reason": "duplicate source_file in accepted CSV (2 entries)"}, {"source_file": "G.jpg", "status": "unmatched", "reason": "valid accepted source but no matching ready order exported", "sku": "ST-5555", "lot": "L-5555", "source_sha256": "synthetic"}, {"source_file": "H.jpg", "status": "unmatched", "reason": "valid accepted source but no matching ready order exported", "sku": "ST-6666", "lot": "L-6666", "source_sha256": "synthetic"}]}}};
+  let auditReadGeneration=0;
   function renderAudit9(aud){
+    window.clearReceivingReport9();
     var panel=document.getElementById('audit-panel'), sum=document.getElementById('audit-summary'), tb=document.getElementById('audit-body');
-    if(!aud||!Array.isArray(aud.orders)||!Array.isArray(aud.sources)||!aud.orders.every(x=>x && typeof x.line_id==='string' && typeof x.status==='string')||!aud.sources.every(x=>x && typeof x.source_file==='string' && typeof x.status==='string')){
+    if(!aud||!Array.isArray(aud.orders)||!Array.isArray(aud.sources)||!aud.orders.every(x=>x && typeof x.line_id==='string' && ['ready','review'].includes(x.status))||!aud.sources.every(x=>x && typeof x.source_file==='string' && ['used','review','unmatched'].includes(x.status))){
       window.audit9=null; panel.style.display='none'; tb.textContent=''; sum.textContent=''; return false;
     }
     window.audit9=aud; panel.style.display='block'; sum.dataset.pair='pending';
@@ -459,28 +515,32 @@ printBtn.addEventListener("click",()=>{
     tb.textContent='';
     for(const [kind,items] of [['Заказ',orders],['Источник',sources]]) for(const it of items){
       const tr=document.createElement('tr');
-      for(const value of [kind+': '+(it.line_id||it.source_file),it.status,it.reason||'—']){
+      for(const value of [kind+': '+((kind==='Заказ'?it.line_id:it.source_file)||'(нет ID)'),it.status,it.reason||'—']){
         const td=document.createElement('td');td.textContent=String(value);td.style.whiteSpace='normal';tr.appendChild(td);
       }
       tb.appendChild(tr);
     }
     return true;
   }
-  function invalidateReport9(){
-    for(const id of ['download-button','print-button'])document.getElementById(id).disabled=true;
-    document.getElementById('results-body').textContent='';document.getElementById('summary-block').textContent='';
-    document.getElementById('audit-summary').dataset.pair='pending';window.receivingApp=undefined;
-  }
-  document.getElementById('delivery-file').addEventListener('change',invalidateReport9);
+  function invalidateReport9(){window.clearReceivingReport9();}
   document.getElementById('audit-file').addEventListener('change',function(e){
+    const generation=++auditReadGeneration;
     invalidateReport9();renderAudit9(null);
     const f=e.target.files[0];if(!f)return;
-    const r=new FileReader();r.onload=function(){try{if(!renderAudit9(JSON.parse(r.result)))throw Error('ожидаются массивы orders и sources');}catch(err){alert('Ошибка audit.json: '+err.message);}};r.readAsText(f,'utf-8');
+    const r=new FileReader();
+    r.onload=function(){
+      if(generation!==auditReadGeneration)return;
+      try{if(!renderAudit9(JSON.parse(r.result)))throw Error('ожидаются массивы orders и sources с допустимыми статусами');}
+      catch(err){alert('Ошибка audit.json: '+err.message);}
+    };
+    r.onerror=function(){if(generation===auditReadGeneration){renderAudit9(null);alert('Не удалось прочитать audit.json.');}};
+    r.readAsText(f,'utf-8');
   });
   document.getElementById('download-button').addEventListener('click',function(e){if(document.getElementById('audit-summary').dataset.pair!=='matched'){e.preventDefault();e.stopImmediatePropagation();}},true);
   document.getElementById('print-button').addEventListener('click',function(e){if(document.getElementById('audit-summary').dataset.pair!=='matched'){e.preventDefault();e.stopImmediatePropagation();}},true);
   document.querySelectorAll('[data-p09]').forEach(function(b){
     b.addEventListener('click', function(){
+      ++auditReadGeneration;
       var k = b.dataset.p09;
       var dt = new DataTransfer();
       dt.items.add(new File([FX9[k].delivery], k + '_delivery.csv', {type:'text/csv'}));
