@@ -1,0 +1,98 @@
+{
+  "source_sha256": "536363b281664c743943667784f205e2e34d51706ecd8793331e84e2db1b8160",
+  "frozen_sha256": "d34f031875f43a34e2e5d27238435d64fa984302ee27ec57650e137b3a038fb5",
+  "scope": "independent synthetic fixtures, no manual edits, isolated read-only inputs",
+  "cases": {
+    "sample": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0482,
+      "matches": {
+        "allocations": true,
+        "invoice_balances": true,
+        "receipt_balances": true,
+        "rejected_invoices": true,
+        "rejected_receipts": true,
+        "source_sha256": true,
+        "totals": true,
+        "disclaimer": true,
+        "keys": true,
+        "output": true
+      },
+      "error": null,
+      "stderr": ""
+    },
+    "edge": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0413,
+      "matches": {
+        "allocations": true,
+        "invoice_balances": true,
+        "receipt_balances": true,
+        "rejected_invoices": true,
+        "rejected_receipts": true,
+        "source_sha256": true,
+        "totals": true,
+        "disclaimer": true,
+        "keys": true,
+        "output": true
+      },
+      "error": null,
+      "stderr": ""
+    },
+    "empty": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0434,
+      "matches": {
+        "allocations": true,
+        "invoice_balances": true,
+        "receipt_balances": true,
+        "rejected_invoices": true,
+        "rejected_receipts": true,
+        "source_sha256": true,
+        "totals": true,
+        "disclaimer": true,
+        "keys": true,
+        "output": true
+      },
+      "error": null,
+      "stderr": ""
+    },
+    "broken": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0393,
+      "matches": {
+        "preserved": true,
+        "stderr": true
+      },
+      "error": null,
+      "stderr": "error: keys invoices and receipts must both be arrays\n"
+    },
+    "missing": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0445,
+      "matches": {
+        "preserved": true,
+        "stderr": true
+      },
+      "error": null,
+      "stderr": "error: cannot read input file '/fixture.json': [Errno 2] No such file or directory: '/fixture.json'\n"
+    },
+    "used": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0414,
+      "matches": {
+        "preserved": true,
+        "stderr": true
+      },
+      "error": null,
+      "stderr": "error: output directory is not empty: /output\n"
+    }
+  },
+  "all_pass": true
+}

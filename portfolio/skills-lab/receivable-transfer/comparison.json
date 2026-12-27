@@ -1,0 +1,27 @@
+{
+  "scope": "one matched synthetic comparison, not causal evidence",
+  "same_installer_and_context": true,
+  "frozen_fixture_sha256": "d34f031875f43a34e2e5d27238435d64fa984302ee27ec57650e137b3a038fb5",
+  "with_pack": {
+    "pack_entries": 150,
+    "actual_exact_read": true,
+    "passed": 6,
+    "wall_s": 217.88,
+    "turn_s": 194.436,
+    "first_visible_s": 183.683,
+    "source_sha256": "be0f3c6a8d383e690dd4ed9f614e376a48c83ab79012be428334310190543799"
+  },
+  "no_pack": {
+    "pack_bound": false,
+    "actual_skill_read": false,
+    "passed": 6,
+    "wall_s": 291.59,
+    "turn_s": 276.937,
+    "first_visible_s": 206.89,
+    "tool_count": 2,
+    "tool_elapsed_s": 0.006,
+    "source_sha256": "536363b281664c743943667784f205e2e34d51706ecd8793331e84e2db1b8160",
+    "verification_sha256": "c0201720a2cc71bf0e6dde78ae44e433a6b1f2166248167a72acc4e7a294f084"
+  },
+  "limitation": "Both independently passed; observed wall time was about 25.3% lower with skill in this one pair, stochastic variation and prompt difference confound cause; no training weight change."
+}
