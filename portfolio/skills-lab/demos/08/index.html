@@ -49,6 +49,8 @@ tr:hover td{background:#fafcff}
 .gantt-label{width:110px;font-size:12px;font-weight:600;flex-shrink:0;overflow:hidden;text-overflow:ellipsis}
 .gantt-track{flex:1;position:relative;height:26px;background:#f1f5f9;border-radius:4px;border:1px solid var(--border-soft);overflow:hidden}
 .gantt-bar{position:absolute;top:2px;bottom:2px;border-radius:3px;font-size:11px;color:#fff;padding:0 5px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gantt-row[hidden],.gantt-bar[hidden]{display:none}
+.gantt-bar{padding:0;justify-content:center}
 .gantt-bar.ok{background:#2563eb}
 .gantt-bar.late{background:#dc2626}
 @media(max-width:720px){
@@ -437,6 +439,8 @@ function renderResults(data) {
   const tbody = document.createElement('tbody');
   for (const r of data.results) {
     const tr = document.createElement('tr');
+    tr.dataset.resource = r.resource;
+    tr.dataset.status = r.status;
     if (r.status === 'invalid') tr.className = 'invalid';
     else if (r.status === 'late') tr.className = 'late';
 
@@ -507,6 +511,7 @@ function renderResults(data) {
   summaryCard.style.display = '';
   disclaimerBox.style.display = '';
   downloadBtn.style.display = ''; downloadBtn.disabled = false;
+  window.renderCapacityGantt(data);
 }
 
 /* ===== File Reading & Run ===== */
@@ -522,9 +527,11 @@ function readFile(input) {
 }
 
 let currentCSV = '';
+let runGeneration = 0;
 
 document.getElementById('run-button').addEventListener('click', async () => {
-  currentCSV = null;
+  window.clearCapacityRun();
+  const generation = runGeneration;
   const errorBox = document.getElementById('error-box');
   const infoBox = document.getElementById('info-box');
   errorBox.style.display = 'none';
@@ -534,6 +541,7 @@ document.getElementById('run-button').addEventListener('click', async () => {
   try {
     const jobsText = await readFile(document.getElementById('jobs-file'));
     const resourcesText = await readFile(document.getElementById('resources-file'));
+    if (generation !== runGeneration) return;
     const data = runPlanning(jobsText, resourcesText);
 
     if (data.error) {
@@ -565,6 +573,7 @@ document.getElementById('run-button').addEventListener('click', async () => {
 
     renderResults(data);
   } catch (e) {
+    if (generation !== runGeneration) return;
     errorBox.textContent = e.message;
     errorBox.style.display = '';
     window.capacityApp = { result: null, csv: '' };
@@ -589,59 +598,62 @@ document.getElementById('download-button').addEventListener('click', () => {
 (function(){
   var FX = {"jobs": "job_id,resource,duration_minutes,due_day,priority,name\nA3,CUT,350,2,1,Комплект A3\nA1,CUT,400,1,1,Комплект A1\nA2,CUT,100,1,3,Комплект A2\nP1,PACK,240,1,1,Упаковка\nP2,PACK,250,2,2,Два дня\nZ1,UNKNOWN,10,1,1,Нет участка\n", "resources": "resource,capacity_minutes\nCUT,480\nPACK,240\n"};
   var f8 = 'all';
-  function buildGanttAndFilters(){
-    var tw = document.getElementById('table-wrap');
-    var tbl = tw ? tw.querySelector('table') : null;
-    var gantt = document.getElementById('p08-gantt');
-    var sel = document.getElementById('p08-res-filter');
-    if(!tbl || !gantt) return;
-    var rows = Array.from(tbl.querySelectorAll('tbody tr'));
-    var resMap = {};
-    var maxEnd = 1;
-    rows.forEach(function(tr){
-      var c = Array.from(tr.cells).map(function(td){ return td.textContent.trim(); });
-      if(c.length < 7) return;
-      var jobId = c[0], res = c[1], stDay = parseInt(c[3],10), stMin = parseInt(c[4],10), enDay = parseInt(c[5],10), enMin = parseInt(c[6],10);
-      var late = (tr.textContent.toLowerCase().includes('late') || tr.textContent.toLowerCase().includes('просроч') || (c[7] && parseInt(c[7],10) > 0));
-      if(res && res !== '—' && !isNaN(stDay) && !isNaN(enDay)){
-        var s = (stDay - 1) * 480 + (isNaN(stMin) ? 0 : stMin);
-        var e = (enDay - 1) * 480 + (isNaN(enMin) ? 480 : enMin);
-        if(e <= s) e = s + 60;
-        if(e > maxEnd) maxEnd = e;
-        if(!resMap[res]) resMap[res] = [];
-        resMap[res].push({jobId:jobId, s:s, e:e, late:late, label: jobId + ' (д' + stDay + '–' + enDay + ')'});
+  // Common axis in working days; each resource's fraction uses its own capacity.
+  // Never recover schedule values from formatted table text.
+  window.renderCapacityGantt = function(data){
+    const gantt = document.getElementById('p08-gantt');
+    const sel = document.getElementById('p08-res-filter');
+    const caps = new Map(data.summaries.map(x => [x.resource, x.capacity]));
+    const grouped = new Map();
+    const resources = [...new Set(data.results.map(x=>x.resource))].sort();
+    const previous = sel.value;
+    sel.replaceChildren(new Option('Все участки',''));
+    for (const resource of resources) sel.add(new Option(resource,resource));
+    if (resources.includes(previous)) sel.value=previous;
+    let extent=1;
+    for(const job of data.results){
+      if(job.status==='invalid') continue;
+      const cap=caps.get(job.resource);
+      const start=job.start_day-1+job.start_minute/cap;
+      const end=job.finish_day-1+job.finish_minute/cap;
+      extent=Math.max(extent,end);
+      if(!grouped.has(job.resource)) grouped.set(job.resource,[]);
+      grouped.get(job.resource).push({job,start,end});
+    }
+    gantt.replaceChildren();
+    const axis=document.createElement('p');
+    axis.className='note'; axis.textContent='Шкала рабочих дней: 0–'+Math.ceil(extent)+'; доли дня учитывают ёмкость каждого участка.';
+    gantt.append(axis);
+    const scale=Math.ceil(extent);
+    for(const resource of [...grouped.keys()].sort()){
+      const row=document.createElement('div'); row.className='gantt-row'; row.dataset.resource=resource;
+      const label=document.createElement('div'); label.className='gantt-label'; label.textContent=resource; label.title=resource;
+      const track=document.createElement('div'); track.className='gantt-track';
+      for(const {job,start,end} of grouped.get(resource)){
+        const bar=document.createElement('div'); bar.className='gantt-bar '+(job.status==='late'?'late':'ok');
+        bar.dataset.status=job.status; bar.dataset.jobId=job.job_id;
+        bar.style.left=(start/scale*100)+'%'; bar.style.width=((end-start)/scale*100)+'%';
+        bar.title=job.job_id+' (д'+job.start_day+':'+job.start_minute+' – д'+job.finish_day+':'+job.finish_minute+')';
+        bar.textContent=job.job_id; track.append(bar);
       }
-    });
-    var prev = sel.value;
-    sel.innerHTML = '<option value="">Все участки</option>' + Object.keys(resMap).sort().map(function(r){ return '<option value="'+r+'">'+r+'</option>'; }).join('');
-    if(resMap[prev]) sel.value = prev;
-    gantt.innerHTML = Object.keys(resMap).sort().map(function(res){
-      var bars = resMap[res].map(function(it){
-        var left = (it.s / maxEnd * 100).toFixed(2);
-        var width = Math.max(3, ((it.e - it.s) / maxEnd * 100)).toFixed(2);
-        return '<div class="gantt-bar '+(it.late?'late':'ok')+'" style="left:'+left+'%;width:'+width+'%" title="'+it.label+'">'+it.jobId+'</div>';
-      }).join('');
-      return '<div class="gantt-row"><div class="gantt-label">'+res+'</div><div class="gantt-track">'+bars+'</div></div>';
-    }).join('');
+      row.append(label,track); gantt.append(row);
+    }
     applyF8();
-  }
+  };
   function applyF8(){
-    var tw = document.getElementById('table-wrap');
-    var tbl = tw ? tw.querySelector('table') : null;
-    if(!tbl) return;
-    var resVal = document.getElementById('p08-res-filter').value;
-    Array.from(tbl.querySelectorAll('tbody tr')).forEach(function(tr){
-      var txt = tr.textContent.toLowerCase();
-      var res = tr.cells[1] ? tr.cells[1].textContent.trim() : '';
-      var isInv = txt.includes('invalid') || txt.includes('ошиб') || txt.includes('некорр');
-      var isLate = !isInv && (txt.includes('late') || txt.includes('просроч') || (tr.cells[7] && parseInt(tr.cells[7].textContent,10) > 0));
-      var okRes = !resVal || res === resVal;
-      var okMode = (f8==='all') || (f8==='late'&&isLate) || (f8==='invalid'&&isInv);
-      tr.hidden = !(okRes && okMode);
-    });
+    const resVal=document.getElementById('p08-res-filter').value;
+    for(const tr of document.querySelectorAll('#table-wrap tbody tr')){
+      tr.hidden= !((!resVal||tr.dataset.resource===resVal) && (f8==='all'||tr.dataset.status===f8));
+    }
+    for(const row of document.querySelectorAll('.gantt-row')){
+      let visible=false;
+      for(const bar of row.querySelectorAll('.gantt-bar')){
+        bar.hidden=f8!=='all' && bar.dataset.status!==f8;
+        if(!bar.hidden) visible=true;
+      }
+      row.hidden=!(visible && (!resVal||row.dataset.resource===resVal));
+    }
   }
-  var obs = new MutationObserver(buildGanttAndFilters);
-  obs.observe(document.getElementById('table-wrap'), {childList:true, subtree:true});
   document.getElementById('p08-res-filter').addEventListener('change', applyF8);
   document.querySelectorAll('[data-f8]').forEach(function(b){
     b.addEventListener('click', function(){
@@ -651,14 +663,21 @@ document.getElementById('download-button').addEventListener('click', () => {
     });
   });
   function clearStale8(){
+    runGeneration++;
     currentCSV = null; window.capacityApp = null;
     document.getElementById('download-button').disabled = true;
     document.getElementById('download-button').style.display = 'none';
     document.getElementById('results-card').style.display = 'none';
     document.getElementById('summary-card').style.display = 'none';
-    document.getElementById('p08-gantt').innerHTML = '';
+    document.getElementById('disclaimer-box').style.display = 'none';
+    document.getElementById('info-box').style.display = 'none';
+    document.getElementById('p08-gantt').replaceChildren();
+    document.getElementById('table-wrap').replaceChildren();
+    document.getElementById('summary-grid').replaceChildren();
+    document.getElementById('p08-res-filter').replaceChildren(new Option('Все участки',''));
     document.getElementById('error-box').textContent = '';
   }
+  window.clearCapacityRun = clearStale8;
   ['jobs-file','resources-file'].forEach(function(id){
     document.getElementById(id).addEventListener('change', clearStale8);
   });
