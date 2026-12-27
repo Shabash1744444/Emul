@@ -1,0 +1,11 @@
+{
+  "sample/catalog.csv": "6fce515076b3d01365cc09f60e8008099249c86f29e674dcf28cf862f5909a8f",
+  "sample/quotes.csv": "11f66e013714d21ff25f58b56f1c4abb88cc717148a2af68cf5a85d64761fc2f",
+  "sample/expected.json": "7ba9c6fc9b097e764468f85a300ba4857cd7bc393faa48d4b8d8cfb6af953fc8",
+  "holdout/catalog.csv": "24460e20cb37632870497ac64e36cfb181f5b3ec59d279fbc370379a093decf3",
+  "holdout/quotes.csv": "3924f75b3d03ecf00786ce2fca37096595ef081b1c33d61d3444afb96fc15be6",
+  "holdout/expected.json": "a6832793bb3b71a1ac6359dcd66230f52a5272673197e3643b3f88cc17221191",
+  "edge/catalog.csv": "d096dbec03af97d354210ab96e9bc7fd461c81553e88afd488a45328c9a88bd2",
+  "edge/quotes.csv": "727d7e0da3bec2b1e52166ee8a225e6f190fa1137fe5174a1e35f0b57d981d21",
+  "edge/expected.json": "dd01676d46bbbb61ce7829f4e63383c1baea7dac82a8c346a001129b5234072f"
+}

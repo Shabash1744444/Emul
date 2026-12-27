@@ -1,0 +1,11 @@
+quote_line,sku,qty,net_unit_cents,min_unit_cents,margin_bp,line_revenue_cents,line_profit_cents,status
+A1,X9,1,1,2,0,1,0,below_margin
+B1,Z2,1,999999,1000000,9998,999999,999899,below_margin
+B2,Z2,3,1000000,1000000,9999,3000000,2999700,approved
+C10,X9,12,2,2,5000,24,12,approved
+E1,N,2,150,150,0,300,0,approved
+E2,N,4,99,150,-5152,396,-204,below_margin
+F1,M,1,1,0,10000,1,1,approved
+F2,M,2,0,0,,0,0,zero_net
+G,H,2,0,18,,0,-26,inactive_sku
+H,NONE,1,0,,,0,,unknown_sku

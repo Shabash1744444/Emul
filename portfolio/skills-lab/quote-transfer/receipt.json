@@ -1,0 +1,18 @@
+{
+  "scope": "synthetic independent quote / margin task; actual installed J758 normal chat; explicit owner read-only grant; no weights training or real sales",
+  "archive_sha256": "10c06ccfb4b684195343b189e78f08a5f64d9af02a2ff1e467645d6c24ec3dfa",
+  "pack_sha256": "3e5293686b9d7f4287adaa8852b93e7adcf687ccafc7cdf8cf5d3bacee4546a9",
+  "pack_entries": 146,
+  "actual_exact_skill_read": "recipe_business_invoice_reconciliation_transfer",
+  "context": 32768,
+  "wall_seconds": 271.38,
+  "turn_seconds": 256.013,
+  "first_visible_seconds": 116.44,
+  "reasoning_item_seconds": 194.709,
+  "source_sha256": "8115350595aa9d134bc3f7756c0bc089a9c0837864ba8d4faa62b02a297dbfb0",
+  "verification_sha256": "07966303ac60ff6538bca8bcd08f3b3aa2678d3af5257218779864748ac3ce01",
+  "frozen_inputs_sha256": "ada45f6f58231ba521913bbef3383a8283670067b8a44802548865583b20c24c",
+  "all_six_pass": true,
+  "gpu_released_gib": 3.113,
+  "manual_code_edits": false
+}

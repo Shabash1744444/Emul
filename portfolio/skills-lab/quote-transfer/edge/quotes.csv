@@ -1,0 +1,14 @@
+quote_line,sku,qty,list_unit_cents,discount_bp
+SAME,GOOD,1,4,0
+SAME,GOOD,1,4,0
+VOID,GOOD,0,4,0
+X,DUP,3,4,0
+R1,GOOD,1,4,0
+R2,GOOD,2,3,0
+R3,GOOD,2,4,1250
+R4,ZER,2,1,1
+R5,LEAD,2,4,0
+R6,GOOD,2,4,10001
+R7,GOOD,2,1.2,0
+R8,GOOD,01,6,0
+R9,GOOD,2,7,5000

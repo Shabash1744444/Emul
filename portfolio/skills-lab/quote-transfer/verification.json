@@ -1,0 +1,131 @@
+{
+  "source_sha256": "8115350595aa9d134bc3f7756c0bc089a9c0837864ba8d4faa62b02a297dbfb0",
+  "scope": "independent synthetic fixtures frozen before actual installed-Qwen model call; no manual code changes; read-only input, isolated output, no network",
+  "cases": {
+    "sample": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.066,
+      "stderr": "",
+      "stdout": "",
+      "before": {},
+      "after": {
+        "quote_actions.csv": "0ea04694c3dfcf70243f9a123c3ff6442ed5ffb0f915d1feb0d3a6eb9494bdc5",
+        "audit.json": "0745b88bd51f437e389320adc9742a72a460ba272de9cf09119418a3a8155a17"
+      },
+      "matches": {
+        "quote_actions.csv": true,
+        "rejected_catalog_rows": true,
+        "rejected_quote_rows": true,
+        "approved_revenue_cents": true,
+        "approved_profit_cents": true,
+        "source_sha256": true,
+        "disclaimer": true,
+        "output_file_set": true
+      },
+      "preserved": null,
+      "error": null
+    },
+    "holdout": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.071,
+      "stderr": "",
+      "stdout": "",
+      "before": {},
+      "after": {
+        "quote_actions.csv": "5e49d634652e3243c6dfa0e43bcf00a17d15a7ad19c13b221ec484e2d35eb36f",
+        "audit.json": "cb84f9daa0a793c68ca2647de967f6212bf3746042a37bcd768163cf28ae380e"
+      },
+      "matches": {
+        "quote_actions.csv": true,
+        "rejected_catalog_rows": true,
+        "rejected_quote_rows": true,
+        "approved_revenue_cents": true,
+        "approved_profit_cents": true,
+        "source_sha256": true,
+        "disclaimer": true,
+        "output_file_set": true
+      },
+      "preserved": null,
+      "error": null
+    },
+    "edge": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0706,
+      "stderr": "",
+      "stdout": "",
+      "before": {},
+      "after": {
+        "quote_actions.csv": "15ffd5eab4ba26adebabc2ebb4f0303688c9ff3339db52ab3a4f5a2fbc1f9bd1",
+        "audit.json": "9ad92fb3a4b3cfb50d4208c75ec769df848fa2884dc1d7c665aab7a48961af6a"
+      },
+      "matches": {
+        "quote_actions.csv": true,
+        "rejected_catalog_rows": true,
+        "rejected_quote_rows": true,
+        "approved_revenue_cents": true,
+        "approved_profit_cents": true,
+        "source_sha256": true,
+        "disclaimer": true,
+        "output_file_set": true
+      },
+      "preserved": null,
+      "error": null
+    },
+    "malformed-fresh": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0704,
+      "stderr": "quotes.csv has a broken header\n",
+      "stdout": "",
+      "before": {},
+      "after": {},
+      "matches": {},
+      "preserved": true,
+      "error": null
+    },
+    "reused-valid": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0728,
+      "stderr": "output directory is not empty\n",
+      "stdout": "",
+      "before": {
+        "owner-note.txt": "a8d83e411cc0efc2205d544bcffd2f0afd89ebf7846caa96a3c6b5372c5b8dc4",
+        "quote_actions.csv": "0ea04694c3dfcf70243f9a123c3ff6442ed5ffb0f915d1feb0d3a6eb9494bdc5",
+        "audit.json": "0745b88bd51f437e389320adc9742a72a460ba272de9cf09119418a3a8155a17"
+      },
+      "after": {
+        "owner-note.txt": "a8d83e411cc0efc2205d544bcffd2f0afd89ebf7846caa96a3c6b5372c5b8dc4",
+        "quote_actions.csv": "0ea04694c3dfcf70243f9a123c3ff6442ed5ffb0f915d1feb0d3a6eb9494bdc5",
+        "audit.json": "0745b88bd51f437e389320adc9742a72a460ba272de9cf09119418a3a8155a17"
+      },
+      "matches": {},
+      "preserved": true,
+      "error": null
+    },
+    "reused-malformed": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0617,
+      "stderr": "output directory is not empty\n",
+      "stdout": "",
+      "before": {
+        "owner-note.txt": "a8d83e411cc0efc2205d544bcffd2f0afd89ebf7846caa96a3c6b5372c5b8dc4",
+        "quote_actions.csv": "0ea04694c3dfcf70243f9a123c3ff6442ed5ffb0f915d1feb0d3a6eb9494bdc5",
+        "audit.json": "0745b88bd51f437e389320adc9742a72a460ba272de9cf09119418a3a8155a17"
+      },
+      "after": {
+        "owner-note.txt": "a8d83e411cc0efc2205d544bcffd2f0afd89ebf7846caa96a3c6b5372c5b8dc4",
+        "quote_actions.csv": "0ea04694c3dfcf70243f9a123c3ff6442ed5ffb0f915d1feb0d3a6eb9494bdc5",
+        "audit.json": "0745b88bd51f437e389320adc9742a72a460ba272de9cf09119418a3a8155a17"
+      },
+      "matches": {},
+      "preserved": true,
+      "error": null
+    }
+  },
+  "all_pass": true
+}

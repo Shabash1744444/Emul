@@ -1,0 +1,85 @@
+{
+  "quote_actions.csv": [
+    {
+      "quote_line": "Q1",
+      "sku": "A",
+      "qty": "2",
+      "net_unit_cents": "900",
+      "min_unit_cents": "800",
+      "margin_bp": "3333",
+      "line_revenue_cents": "1800",
+      "line_profit_cents": "600",
+      "status": "approved"
+    },
+    {
+      "quote_line": "Q2",
+      "sku": "A",
+      "qty": "1",
+      "net_unit_cents": "799",
+      "min_unit_cents": "800",
+      "margin_bp": "2490",
+      "line_revenue_cents": "799",
+      "line_profit_cents": "199",
+      "status": "below_margin"
+    },
+    {
+      "quote_line": "Q3",
+      "sku": "B",
+      "qty": "7",
+      "net_unit_cents": "155",
+      "min_unit_cents": "157",
+      "margin_bp": "1935",
+      "line_revenue_cents": "1085",
+      "line_profit_cents": "210",
+      "status": "below_margin"
+    },
+    {
+      "quote_line": "Q4",
+      "sku": "C",
+      "qty": "3",
+      "net_unit_cents": "100",
+      "min_unit_cents": "56",
+      "margin_bp": "5000",
+      "line_revenue_cents": "300",
+      "line_profit_cents": "150",
+      "status": "inactive_sku"
+    },
+    {
+      "quote_line": "Q5",
+      "sku": "X",
+      "qty": "1",
+      "net_unit_cents": "100",
+      "min_unit_cents": "",
+      "margin_bp": "",
+      "line_revenue_cents": "100",
+      "line_profit_cents": "",
+      "status": "unknown_sku"
+    },
+    {
+      "quote_line": "Q6",
+      "sku": "D",
+      "qty": "5",
+      "net_unit_cents": "0",
+      "min_unit_cents": "0",
+      "margin_bp": "",
+      "line_revenue_cents": "0",
+      "line_profit_cents": "0",
+      "status": "zero_net"
+    },
+    {
+      "quote_line": "Q7",
+      "sku": "D",
+      "qty": "1",
+      "net_unit_cents": "1",
+      "min_unit_cents": "0",
+      "margin_bp": "10000",
+      "line_revenue_cents": "1",
+      "line_profit_cents": "1",
+      "status": "approved"
+    }
+  ],
+  "rejected_catalog_rows": [],
+  "rejected_quote_rows": [],
+  "approved_revenue_cents": 1801,
+  "approved_profit_cents": 601
+}

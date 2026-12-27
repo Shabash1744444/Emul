@@ -1,0 +1,5 @@
+sku,unit_cost_cents,min_margin_bp,active
+A,600,2500,1
+B,125,2000,1
+C,50,1000,0
+D,0,0,1

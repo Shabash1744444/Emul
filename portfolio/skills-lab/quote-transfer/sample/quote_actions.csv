@@ -1,0 +1,8 @@
+quote_line,sku,qty,net_unit_cents,min_unit_cents,margin_bp,line_revenue_cents,line_profit_cents,status
+Q1,A,2,900,800,3333,1800,600,approved
+Q2,A,1,799,800,2490,799,199,below_margin
+Q3,B,7,155,157,1935,1085,210,below_margin
+Q4,C,3,100,56,5000,300,150,inactive_sku
+Q5,X,1,100,,,100,,unknown_sku
+Q6,D,5,0,0,,0,0,zero_net
+Q7,D,1,1,0,10000,1,1,approved

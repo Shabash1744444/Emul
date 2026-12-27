@@ -1,0 +1,118 @@
+{
+  "quote_actions.csv": [
+    {
+      "quote_line": "A1",
+      "sku": "X9",
+      "qty": "1",
+      "net_unit_cents": "1",
+      "min_unit_cents": "2",
+      "margin_bp": "0",
+      "line_revenue_cents": "1",
+      "line_profit_cents": "0",
+      "status": "below_margin"
+    },
+    {
+      "quote_line": "B1",
+      "sku": "Z2",
+      "qty": "1",
+      "net_unit_cents": "999999",
+      "min_unit_cents": "1000000",
+      "margin_bp": "9998",
+      "line_revenue_cents": "999999",
+      "line_profit_cents": "999899",
+      "status": "below_margin"
+    },
+    {
+      "quote_line": "B2",
+      "sku": "Z2",
+      "qty": "3",
+      "net_unit_cents": "1000000",
+      "min_unit_cents": "1000000",
+      "margin_bp": "9999",
+      "line_revenue_cents": "3000000",
+      "line_profit_cents": "2999700",
+      "status": "approved"
+    },
+    {
+      "quote_line": "C10",
+      "sku": "X9",
+      "qty": "12",
+      "net_unit_cents": "2",
+      "min_unit_cents": "2",
+      "margin_bp": "5000",
+      "line_revenue_cents": "24",
+      "line_profit_cents": "12",
+      "status": "approved"
+    },
+    {
+      "quote_line": "E1",
+      "sku": "N",
+      "qty": "2",
+      "net_unit_cents": "150",
+      "min_unit_cents": "150",
+      "margin_bp": "0",
+      "line_revenue_cents": "300",
+      "line_profit_cents": "0",
+      "status": "approved"
+    },
+    {
+      "quote_line": "E2",
+      "sku": "N",
+      "qty": "4",
+      "net_unit_cents": "99",
+      "min_unit_cents": "150",
+      "margin_bp": "-5152",
+      "line_revenue_cents": "396",
+      "line_profit_cents": "-204",
+      "status": "below_margin"
+    },
+    {
+      "quote_line": "F1",
+      "sku": "M",
+      "qty": "1",
+      "net_unit_cents": "1",
+      "min_unit_cents": "0",
+      "margin_bp": "10000",
+      "line_revenue_cents": "1",
+      "line_profit_cents": "1",
+      "status": "approved"
+    },
+    {
+      "quote_line": "F2",
+      "sku": "M",
+      "qty": "2",
+      "net_unit_cents": "0",
+      "min_unit_cents": "0",
+      "margin_bp": "",
+      "line_revenue_cents": "0",
+      "line_profit_cents": "0",
+      "status": "zero_net"
+    },
+    {
+      "quote_line": "G",
+      "sku": "H",
+      "qty": "2",
+      "net_unit_cents": "0",
+      "min_unit_cents": "18",
+      "margin_bp": "",
+      "line_revenue_cents": "0",
+      "line_profit_cents": "-26",
+      "status": "inactive_sku"
+    },
+    {
+      "quote_line": "H",
+      "sku": "NONE",
+      "qty": "1",
+      "net_unit_cents": "0",
+      "min_unit_cents": "",
+      "margin_bp": "",
+      "line_revenue_cents": "0",
+      "line_profit_cents": "",
+      "status": "unknown_sku"
+    }
+  ],
+  "rejected_catalog_rows": [],
+  "rejected_quote_rows": [],
+  "approved_revenue_cents": 3000325,
+  "approved_profit_cents": 2999713
+}

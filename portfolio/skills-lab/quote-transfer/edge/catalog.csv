@@ -1,0 +1,10 @@
+sku,unit_cost_cents,min_margin_bp,active
+DUP,100,0,1
+DUP,101,0,1
+BAD,-1,0,1
+GOOD,3,1667,1
+LEAD,002,0,1
+FLAG,10,0,2
+ZER,0,9999,1
+A B,1,0,1
+MAX,1,10000,1

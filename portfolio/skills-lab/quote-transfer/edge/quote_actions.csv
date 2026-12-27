@@ -1,0 +1,8 @@
+quote_line,sku,qty,net_unit_cents,min_unit_cents,margin_bp,line_revenue_cents,line_profit_cents,status
+R1,GOOD,1,4,4,2500,4,1,approved
+R2,GOOD,2,3,4,0,6,0,below_margin
+R3,GOOD,2,4,4,2500,8,2,approved
+R4,ZER,2,1,0,10000,2,2,approved
+R5,LEAD,2,4,,,8,,unknown_sku
+R9,GOOD,2,4,4,2500,8,2,approved
+X,DUP,3,4,,,12,,unknown_sku

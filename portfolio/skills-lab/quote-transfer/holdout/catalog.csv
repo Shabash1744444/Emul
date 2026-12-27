@@ -1,0 +1,6 @@
+sku,unit_cost_cents,min_margin_bp,active
+X9,1,3333,1
+Z2,100,9999,1
+M,0,3333,1
+N,150,0,1
+H,13,2500,0

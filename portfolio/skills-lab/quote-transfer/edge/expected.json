@@ -1,0 +1,100 @@
+{
+  "quote_actions.csv": [
+    {
+      "quote_line": "R1",
+      "sku": "GOOD",
+      "qty": "1",
+      "net_unit_cents": "4",
+      "min_unit_cents": "4",
+      "margin_bp": "2500",
+      "line_revenue_cents": "4",
+      "line_profit_cents": "1",
+      "status": "approved"
+    },
+    {
+      "quote_line": "R2",
+      "sku": "GOOD",
+      "qty": "2",
+      "net_unit_cents": "3",
+      "min_unit_cents": "4",
+      "margin_bp": "0",
+      "line_revenue_cents": "6",
+      "line_profit_cents": "0",
+      "status": "below_margin"
+    },
+    {
+      "quote_line": "R3",
+      "sku": "GOOD",
+      "qty": "2",
+      "net_unit_cents": "4",
+      "min_unit_cents": "4",
+      "margin_bp": "2500",
+      "line_revenue_cents": "8",
+      "line_profit_cents": "2",
+      "status": "approved"
+    },
+    {
+      "quote_line": "R4",
+      "sku": "ZER",
+      "qty": "2",
+      "net_unit_cents": "1",
+      "min_unit_cents": "0",
+      "margin_bp": "10000",
+      "line_revenue_cents": "2",
+      "line_profit_cents": "2",
+      "status": "approved"
+    },
+    {
+      "quote_line": "R5",
+      "sku": "LEAD",
+      "qty": "2",
+      "net_unit_cents": "4",
+      "min_unit_cents": "",
+      "margin_bp": "",
+      "line_revenue_cents": "8",
+      "line_profit_cents": "",
+      "status": "unknown_sku"
+    },
+    {
+      "quote_line": "R9",
+      "sku": "GOOD",
+      "qty": "2",
+      "net_unit_cents": "4",
+      "min_unit_cents": "4",
+      "margin_bp": "2500",
+      "line_revenue_cents": "8",
+      "line_profit_cents": "2",
+      "status": "approved"
+    },
+    {
+      "quote_line": "X",
+      "sku": "DUP",
+      "qty": "3",
+      "net_unit_cents": "4",
+      "min_unit_cents": "",
+      "margin_bp": "",
+      "line_revenue_cents": "12",
+      "line_profit_cents": "",
+      "status": "unknown_sku"
+    }
+  ],
+  "rejected_catalog_rows": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8,
+    9
+  ],
+  "rejected_quote_rows": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+  ],
+  "approved_revenue_cents": 22,
+  "approved_profit_cents": 7
+}

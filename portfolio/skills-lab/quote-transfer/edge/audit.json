@@ -1,0 +1,26 @@
+{
+  "rejected_catalog_rows": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8,
+    9
+  ],
+  "rejected_quote_rows": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+  ],
+  "source_sha256": {
+    "catalog.csv": "d096dbec03af97d354210ab96e9bc7fd461c81553e88afd488a45328c9a88bd2",
+    "quotes.csv": "727d7e0da3bec2b1e52166ee8a225e6f190fa1137fe5174a1e35f0b57d981d21"
+  },
+  "approved_revenue_cents": 22,
+  "approved_profit_cents": 7,
+  "disclaimer": "Synthetic commercial offer validation. No real sales, payments, or ERP data."
+}

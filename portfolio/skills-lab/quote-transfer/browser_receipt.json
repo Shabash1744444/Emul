@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "initial": 7,
+      "overflow": false,
+      "sample": {
+        "actions": 7,
+        "files": 5,
+        "overflow": false
+      },
+      "holdout": {
+        "actions": 10,
+        "files": 5,
+        "overflow": false
+      },
+      "edge": {
+        "actions": 7,
+        "files": 5,
+        "overflow": false
+      },
+      "approved": 4,
+      "review": 3,
+      "english": true,
+      "russian": true
+    },
+    {
+      "width": 390,
+      "initial": 7,
+      "overflow": false,
+      "sample": {
+        "actions": 7,
+        "files": 5,
+        "overflow": false
+      },
+      "holdout": {
+        "actions": 10,
+        "files": 5,
+        "overflow": false
+      },
+      "edge": {
+        "actions": 7,
+        "files": 5,
+        "overflow": false
+      },
+      "approved": 4,
+      "review": 3,
+      "english": true,
+      "russian": true
+    }
+  ],
+  "errors": [],
+  "pass": true
+}
