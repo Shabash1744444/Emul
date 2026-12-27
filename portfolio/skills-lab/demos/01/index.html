@@ -406,6 +406,17 @@ const ChainEngine = (() => {
     let row = [];
     let field = '';
     let inQuotes = false;
+    let fieldStarted = false;
+    let recordStarted = false;
+    // Match csv.DictReader's default dialect for these CSVs. A quote opens a
+    // quoted field only at its start; quotes embedded in an unquoted value are
+    // literal data, never silently stripped. Physical empty records after the
+    // header are skipped, but a quoted empty field is a real record.
+    const endRecord = () => {
+      if (recordStarted) { row.push(field); records.push(row); }
+      else if (records.length === 0) { records.push([]); }
+      row = []; field = ''; fieldStarted = false; recordStarted = false;
+    };
     for (let i = 0; i < text.length; i++) {
       const c = text[i];
       if (inQuotes) {
@@ -416,31 +427,27 @@ const ChainEngine = (() => {
           field += c;
         }
       } else {
-        if (c === '"') { inQuotes = true; }
-        else if (c === ',') { row.push(field); field = ''; }
-        else if (c === '\r') {
-          if (text[i + 1] === '\n') i++;
-          row.push(field); records.push(row); row = []; field = '';
-        } else if (c === '\n') {
-          row.push(field); records.push(row); row = []; field = '';
+        if (c === '"' && !fieldStarted) {
+          inQuotes = true; fieldStarted = true; recordStarted = true;
+        } else if (c === ',') {
+          row.push(field); field = ''; fieldStarted = false; recordStarted = true;
+        } else if (c === '\r' || c === '\n') {
+          if (c === '\r' && text[i + 1] === '\n') i++;
+          endRecord();
         } else {
-          field += c;
+          field += c; fieldStarted = true; recordStarted = true;
         }
       }
     }
-    if (field.length > 0 || row.length > 0) {
-      row.push(field);
-      records.push(row);
-    }
+    if (recordStarted) endRecord();
     if (records.length === 0) return { headers: [], rows: [] };
     const headers = records[0];
     const rows = [];
     for (let i = 1; i < records.length; i++) {
       const rec = records[i];
-      if (rec.length === 1 && rec[0] === '' && i === records.length - 1) continue;
       const obj = {};
       for (let j = 0; j < headers.length; j++) {
-        obj[headers[j]] = j < rec.length ? rec[j] : undefined;
+        obj[headers[j]] = j < rec.length ? rec[j] : null;
       }
       if (rec.length > headers.length) {
         obj['__extra__'] = rec.slice(headers.length);
