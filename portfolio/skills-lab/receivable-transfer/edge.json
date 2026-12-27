@@ -1,0 +1,91 @@
+{
+  "invoices": [
+    {
+      "invoice_id": "Z",
+      "customer": "X",
+      "due": "2026-02-01",
+      "amount_cents": 100
+    },
+    {
+      "invoice_id": "A",
+      "customer": "X",
+      "due": "2026-02-01",
+      "amount_cents": 100
+    },
+    {
+      "invoice_id": "D",
+      "customer": "X",
+      "due": "2026-03-01",
+      "amount_cents": 29
+    },
+    {
+      "invoice_id": "D",
+      "customer": "X",
+      "due": "bad",
+      "amount_cents": 30
+    },
+    {
+      "invoice_id": "T",
+      "customer": "Y",
+      "due": "2026-02-29",
+      "amount_cents": 10
+    },
+    {
+      "invoice_id": "B",
+      "customer": "X",
+      "due": "2026-01-01",
+      "amount_cents": true
+    },
+    {},
+    {
+      "invoice_id": "C",
+      "customer": "Y",
+      "due": "2024-02-29",
+      "amount_cents": 30
+    }
+  ],
+  "receipts": [
+    {
+      "receipt_id": "B",
+      "customer": "X",
+      "received": "2026-01-01",
+      "amount_cents": 125
+    },
+    {
+      "receipt_id": "A",
+      "customer": "X",
+      "received": "2026-01-01",
+      "amount_cents": 25
+    },
+    {
+      "receipt_id": "P",
+      "customer": "Z",
+      "received": "2026-01-01",
+      "amount_cents": 50
+    },
+    {
+      "receipt_id": "D",
+      "customer": "X",
+      "received": "2026-01-01",
+      "amount_cents": 12
+    },
+    {
+      "receipt_id": "D",
+      "customer": "X",
+      "received": "bad",
+      "amount_cents": 8
+    },
+    {
+      "receipt_id": "Q",
+      "customer": "Y",
+      "received": "2026-01-01",
+      "amount_cents": true
+    },
+    {
+      "receipt_id": "R",
+      "customer": "Y",
+      "received": "2026-01-02",
+      "amount_cents": 40
+    }
+  ]
+}

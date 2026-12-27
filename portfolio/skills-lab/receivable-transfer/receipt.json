@@ -1,0 +1,18 @@
+{
+  "scope": "synthetic receipt-to-invoice FIFO, independent pre-frozen fixtures; no real payments, no ERP",
+  "actual_model": "local Qwen, normal installed Studio chat, optional 64K",
+  "pack_entries": 150,
+  "actual_exact_recipe_read": true,
+  "wall_seconds": 217.88,
+  "turn_seconds": 194.436,
+  "first_visible_seconds": 183.683,
+  "tool_seconds": 0.138,
+  "tool_count": 1,
+  "source_sha256": "be0f3c6a8d383e690dd4ed9f614e376a48c83ab79012be428334310190543799",
+  "verification_sha256": "97882caebe2ae889ebc1be7ff63fb45c97d016e89d8a011404a3e1b20976c7bc",
+  "frozen_sha256": "d34f031875f43a34e2e5d27238435d64fa984302ee27ec57650e137b3a038fb5",
+  "gpu_after_gib": 3.113,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "manual_source_edits": false
+}

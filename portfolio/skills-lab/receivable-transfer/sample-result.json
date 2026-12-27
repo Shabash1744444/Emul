@@ -1,0 +1,63 @@
+{
+  "allocations": [
+    {
+      "receipt_id": "R1",
+      "invoice_id": "I1",
+      "amount_cents": 70
+    },
+    {
+      "receipt_id": "R1",
+      "invoice_id": "I2",
+      "amount_cents": 20
+    },
+    {
+      "receipt_id": "R3",
+      "invoice_id": "I3",
+      "amount_cents": 40
+    },
+    {
+      "receipt_id": "R2",
+      "invoice_id": "I2",
+      "amount_cents": 80
+    }
+  ],
+  "invoice_balances": [
+    {
+      "invoice_id": "I1",
+      "open_cents": 0
+    },
+    {
+      "invoice_id": "I2",
+      "open_cents": 0
+    },
+    {
+      "invoice_id": "I3",
+      "open_cents": 50
+    }
+  ],
+  "receipt_balances": [
+    {
+      "receipt_id": "R1",
+      "unallocated_cents": 0
+    },
+    {
+      "receipt_id": "R2",
+      "unallocated_cents": 20
+    },
+    {
+      "receipt_id": "R3",
+      "unallocated_cents": 0
+    }
+  ],
+  "rejected_invoices": [],
+  "rejected_receipts": [],
+  "source_sha256": "8ed14edee004229a87b1182c3362497fbb00d590953d93253623d172a190a27c",
+  "totals": {
+    "valid_invoice_cents": 260,
+    "valid_receipt_cents": 230,
+    "allocated_cents": 210,
+    "open_cents": 50,
+    "unallocated_cents": 20
+  },
+  "disclaimer": "Синтетическое демонстрационное задание: все данные вымышлены; вывод не является финансовой рекомендацией и не связан с реальными платежами, ERP или бухгалтерией."
+}

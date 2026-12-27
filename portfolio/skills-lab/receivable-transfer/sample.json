@@ -1,0 +1,42 @@
+{
+  "invoices": [
+    {
+      "invoice_id": "I3",
+      "customer": "B",
+      "due": "2026-02-01",
+      "amount_cents": 90
+    },
+    {
+      "invoice_id": "I2",
+      "customer": "A",
+      "due": "2026-01-03",
+      "amount_cents": 100
+    },
+    {
+      "invoice_id": "I1",
+      "customer": "A",
+      "due": "2026-01-01",
+      "amount_cents": 70
+    }
+  ],
+  "receipts": [
+    {
+      "receipt_id": "R2",
+      "customer": "A",
+      "received": "2026-01-04",
+      "amount_cents": 100
+    },
+    {
+      "receipt_id": "R3",
+      "customer": "B",
+      "received": "2026-01-03",
+      "amount_cents": 40
+    },
+    {
+      "receipt_id": "R1",
+      "customer": "A",
+      "received": "2026-01-02",
+      "amount_cents": 90
+    }
+  ]
+}

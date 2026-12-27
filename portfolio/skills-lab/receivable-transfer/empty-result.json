@@ -1,0 +1,16 @@
+{
+  "allocations": [],
+  "invoice_balances": [],
+  "receipt_balances": [],
+  "rejected_invoices": [],
+  "rejected_receipts": [],
+  "source_sha256": "84f14662dbcc69c26558844d544cee6e1567c039267385fd01303e676bace430",
+  "totals": {
+    "valid_invoice_cents": 0,
+    "valid_receipt_cents": 0,
+    "allocated_cents": 0,
+    "open_cents": 0,
+    "unallocated_cents": 0
+  },
+  "disclaimer": "Синтетическое демонстрационное задание: все данные вымышлены; вывод не является финансовой рекомендацией и не связан с реальными платежами, ERP или бухгалтерией."
+}

@@ -1,0 +1,98 @@
+{
+  "source_sha256": "be0f3c6a8d383e690dd4ed9f614e376a48c83ab79012be428334310190543799",
+  "frozen_sha256": "d34f031875f43a34e2e5d27238435d64fa984302ee27ec57650e137b3a038fb5",
+  "scope": "independent synthetic fixtures, no manual edits, isolated read-only inputs",
+  "cases": {
+    "sample": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0954,
+      "matches": {
+        "allocations": true,
+        "invoice_balances": true,
+        "receipt_balances": true,
+        "rejected_invoices": true,
+        "rejected_receipts": true,
+        "source_sha256": true,
+        "totals": true,
+        "disclaimer": true,
+        "keys": true,
+        "output": true
+      },
+      "error": null,
+      "stderr": ""
+    },
+    "edge": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.0634,
+      "matches": {
+        "allocations": true,
+        "invoice_balances": true,
+        "receipt_balances": true,
+        "rejected_invoices": true,
+        "rejected_receipts": true,
+        "source_sha256": true,
+        "totals": true,
+        "disclaimer": true,
+        "keys": true,
+        "output": true
+      },
+      "error": null,
+      "stderr": ""
+    },
+    "empty": {
+      "pass": true,
+      "rc": 0,
+      "seconds": 0.062,
+      "matches": {
+        "allocations": true,
+        "invoice_balances": true,
+        "receipt_balances": true,
+        "rejected_invoices": true,
+        "rejected_receipts": true,
+        "source_sha256": true,
+        "totals": true,
+        "disclaimer": true,
+        "keys": true,
+        "output": true
+      },
+      "error": null,
+      "stderr": ""
+    },
+    "broken": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0607,
+      "matches": {
+        "preserved": true,
+        "stderr": true
+      },
+      "error": null,
+      "stderr": "error: invoices \u0438 receipts \u0434\u043e\u043b\u0436\u043d\u044b \u0431\u044b\u0442\u044c \u043c\u0430\u0441\u0441\u0438\u0432\u0430\u043c\u0438\n"
+    },
+    "missing": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0691,
+      "matches": {
+        "preserved": true,
+        "stderr": true
+      },
+      "error": null,
+      "stderr": "error: \u0432\u0445\u043e\u0434\u043d\u043e\u0439 \u0444\u0430\u0439\u043b \u043e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u0438\u043b\u0438 \u043d\u0435 \u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044f\n"
+    },
+    "used": {
+      "pass": true,
+      "rc": 1,
+      "seconds": 0.0698,
+      "matches": {
+        "preserved": true,
+        "stderr": true
+      },
+      "error": null,
+      "stderr": "error: \u043a\u0430\u0442\u0430\u043b\u043e\u0433 \u0432\u044b\u0445\u043e\u0434\u0430 \u043d\u0435\u043f\u0443\u0441\u0442\u043e\u0439\n"
+    }
+  },
+  "all_pass": true
+}
