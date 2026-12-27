@@ -1,0 +1,17 @@
+{
+  "scope": "Natural-language query, no supplied skill ID or numeric answers; fresh installed J758 v4 64K, pack151.",
+  "actual_search": true,
+  "actual_hybrid": true,
+  "actual_read": true,
+  "chosen_skill": "recipe_business_receivable_fifo_transfer",
+  "checks_passed": 7,
+  "checks_total": 7,
+  "with_full_seconds": 217.88,
+  "without_full_seconds": 291.59,
+  "both_tests_passed": "6/6",
+  "turn_seconds": 44.708,
+  "tool_seconds": 10.349,
+  "actual_search_events": 1,
+  "actual_read_events": 1,
+  "limits": "One successful natural-language query, no general search or causal skill claim; model explicitly stated both passed equally and no weight training."
+}
