@@ -33,3 +33,6 @@ body.panel-open{overflow:hidden}.project-panel{position:fixed;inset:0 0 0 auto;m
 @media(max-width:620px){.comparison-preview .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.comparison-preview figcaption{font-size:11px;padding:7px;line-height:1.35}.comparison-preview p{margin:10px 0 0}.comparison-preview h3{margin-bottom:10px}}
 
 .project-catalog{display:flex;flex-direction:column;gap:26px}.catalog-group{min-width:0;scroll-margin-top:72px}.catalog-group h2{font-size:clamp(20px,2.4vw,27px);margin:0 0 12px}.featured-grid{margin:0}.catalog-group+.catalog-group{border-top:1px solid var(--line);padding-top:18px}@media(max-width:620px){.project-catalog{gap:20px}.catalog-group h2{font-size:20px;margin-bottom:9px}.catalog-group+.catalog-group{padding-top:14px}}
+
+
+.locale-toggle{font-size:12px;font-weight:700;letter-spacing:.03em;white-space:nowrap;min-width:36px}@media(max-width:620px){.locale-toggle{min-width:36px;min-height:36px}}
