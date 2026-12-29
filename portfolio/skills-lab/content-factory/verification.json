@@ -70,7 +70,65 @@
       ],
       "publish": false,
       "host_dispatch_requested": false,
-      "scope": "Coordination and receipt checks; direct n8n-to-FFmpeg dispatch unverified."
+      "scope": "First round: coordination and receipt checks; this particular workflow did not execute FFmpeg. See separately verified native follow-up."
     }
+  },
+  "native_followup": {
+    "date_local": "2026-12-29 17:41",
+    "environment": "isolated J758 candidate, not public release",
+    "model": "Qwen4-35B-A3B",
+    "runtime": "Carnelian+DFlash2",
+    "tool": "game_studio.n8n_video",
+    "native_tool_invocations": 1,
+    "replayed_receipt_only": false,
+    "actual_ffmpeg": true,
+    "nodes": [
+      "Manual Trigger",
+      "Inspect Inputs",
+      "Deduplicate",
+      "Apply Qwen Timeline",
+      "Report"
+    ],
+    "inputs": 3,
+    "unique": 2,
+    "duplicates": {
+      "C": "A"
+    },
+    "action": "create_wide_preview",
+    "native_n8n_seconds": 28.592,
+    "native_n8n_and_ffmpeg_seconds": 34.173,
+    "desk_full_seconds": 44.41,
+    "cold_total_seconds": 72.14,
+    "guard_exit": 0,
+    "gpu_released": true,
+    "cap_unchanged_mhz": 1500,
+    "output": {
+      "file": "native-preview.mp4",
+      "bytes": 92411,
+      "sha256": "b20ccb7504d3b8620c6d1f0d7e7c26342bf7d63dd13e9ac991e52c08051ac9db",
+      "codec": "H264",
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frames": 120,
+      "duration_seconds": 5
+    },
+    "approval": "awaiting_owner",
+    "publish": false,
+    "analytics": "not tested"
+  },
+  "private_install_readonly_smoke": {
+    "date_local": "2026-12-29 17:43",
+    "installed": true,
+    "native_tools": [
+      "n8n_video"
+    ],
+    "test_workspace_bound": true,
+    "native_ready_at_readonly_smoke": false,
+    "prior_artifact_sha256": "b20ccb7504d3b8620c6d1f0d7e7c26342bf7d63dd13e9ac991e52c08051ac9db",
+    "main_workspace_unchanged": true,
+    "automatic_execution": false,
+    "new_end_to_end_run_after_install": false,
+    "distribution": "private local integration, not public release"
   }
 }
