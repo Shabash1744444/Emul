@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-29",
+  "scope": "One local trial on own CAD material; no social publication or analytics",
+  "media_v2": {
+    "file": "v2.mp4",
+    "bytes": 92519,
+    "sha256": "792f2f6bbb4127c9f2a7adb3a5bd15cac9eeffc6f9111bf3b1a7be675fd4166f",
+    "codec": "h264",
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "frames": 120,
+    "seconds": 5.0,
+    "audio": "AAC technical silence; original silent"
+  },
+  "reported_trial": {
+    "source_seconds": 6,
+    "derived_seconds_each": 3,
+    "derived_clips": 2,
+    "sha_duplicates_excluded": 1,
+    "frames_reviewed": 6,
+    "qwen_turns": 3,
+    "input_tokens": 5044,
+    "output_tokens": 1130,
+    "model_seconds": 23.97,
+    "first_plan_errors": [
+      "B local/source timestamp",
+      "subtitle exceeds length"
+    ],
+    "second_plan_error": "92 chars vs 80 limit, deterministic typography applied",
+    "source_montage_v1_hash_unchanged": true,
+    "ssim_cad_region": 1.0,
+    "stage_counts": {
+      "ingest": 1,
+      "montage": 1,
+      "export_v1": 1,
+      "export_v2": 2
+    },
+    "controlled_failure_exit": 254,
+    "approval": "awaiting_owner",
+    "publication": "not tested",
+    "analytics": "not tested",
+    "n8n": {
+      "version": "3.7.6",
+      "imported_workflows": 1,
+      "workflow": "local_n8n_safe_pipeline",
+      "node_count": 9,
+      "nodes": [
+        "Manual Trigger",
+        "Bind Receipts",
+        "Dedup SHA256",
+        "Validate Timeline",
+        "Inspect Failed Step",
+        "Validate Versions",
+        "Decide Next Step",
+        "Approval Guard",
+        "Report"
+      ],
+      "model_tokens": 873,
+      "model_seconds": 3.935,
+      "cli_execution_seconds": 1.663,
+      "status": "success",
+      "finished": true,
+      "output_items": 3,
+      "checks_per_item": 7,
+      "outcomes": [
+        "await_review",
+        "historical failure snapshot export_v2",
+        "duplicate retry none"
+      ],
+      "publish": false,
+      "host_dispatch_requested": false,
+      "scope": "Coordination and receipt checks; direct n8n-to-FFmpeg dispatch unverified."
+    }
+  }
+}
